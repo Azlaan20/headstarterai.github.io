@@ -94,7 +94,7 @@ p { margin: 0 0 0.9em; }
 }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
 .hero__name {
-  font-size: var(--s4); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98;
+  font-size: var(--s4); font-weight: 700; letter-spacing: -0.022em; line-height: 0.98;
   font-variation-settings: "opsz" 96;
   margin-bottom: 1.4rem;
 }
