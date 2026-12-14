@@ -1,9 +1,13 @@
-# Azlaan Ranjha Portfolio Website
+# azlaan20.github.io/headstarterai.github.io
 
-This package preserves the original website layout and assets, but updates the portfolio content to reflect the current profile: University of Stuttgart M.Sc. Electrical Engineering, machine learning and signal processing, A*STAR SIPGA research attachment, Engro/EPCL industrial systems experience, Yokogawa automation internship, selected credentials, and flagship engineering projects.
+Source of my portfolio site: **https://azlaan20.github.io/headstarterai.github.io/**
 
-## Privacy note
-Raw GRE, IELTS, bachelor degree, transcript, and confidential employment documents are not intended for public upload. The site uses redacted or selected proof documents where appropriate.
+A single static page (HTML, CSS and a little JavaScript, no framework or build step) with my projects, experience, education and a contact form.
 
-## GitHub Pages
-Upload the extracted folder contents to the existing GitHub Pages repository root. Keep `index.html`, `assets/`, `images/`, and `documents/` in the root.
+- `index.html`: all content
+- `css/style.css`: layout and typography (Bricolage Grotesque and Hanken Grotesk from Google Fonts)
+- `js/main.js`: draws the signal trace in the header and sends the contact form through EmailJS
+- `img/`: portrait, project figures (exported from the project repositories) and social preview image
+- `documents/`: project reports and selected certificates linked from the page
+
+To preview locally, run `python -m http.server` in this folder and open http://localhost:8000.

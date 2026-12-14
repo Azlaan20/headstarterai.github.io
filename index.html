@@ -1,538 +1,397 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>Azlaan Ranjha Portfolio Website</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		<link rel="stylesheet" href = "assets/css/experience_style.css" />
-		<link rel="stylesheet" href = "assets/css/skills_style.css" />
-		<link rel="stylesheet" href = "assets/css/education.css" />
-		<link rel="stylesheet" href = "assets/css/footer.css" />
-		<link rel="stylesheet" href = "assets/css/contactme.css" />
-		<link rel="stylesheet" href = "assets/css/project.css" />
-		<link rel="stylesheet" href = "assets/css/resume_button.css" />
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azlaan Ranjha · Electrical Engineer, Signal Processing &amp; State Estimation</title>
+  <meta name="description" content="Azlaan Ranjha, M.Sc. Electrical Engineering student at the University of Stuttgart. Radar signal processing, Kalman filtering, vehicle and battery state estimation. Open to Werkstudent, HiWi and internship roles in Stuttgart from January 2027.">
+  <link rel="canonical" href="https://azlaan20.github.io/headstarterai.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Azlaan Ranjha · Signal processing &amp; state estimation">
+  <meta property="og:description" content="M.Sc. Electrical Engineering, University of Stuttgart. Radar, Kalman filtering, vehicle and battery state estimation. Available from January 2027.">
+  <meta property="og:url" content="https://azlaan20.github.io/headstarterai.github.io/">
+  <meta property="og:image" content="https://azlaan20.github.io/headstarterai.github.io/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Azlaan Ranjha",
+    "jobTitle": "M.Sc. Electrical Engineering student",
+    "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Stuttgart"},
+    "address": {"@type": "PostalAddress", "addressLocality": "Stuttgart", "addressCountry": "DE"},
+    "url": "https://azlaan20.github.io/headstarterai.github.io/",
+    "sameAs": ["https://www.linkedin.com/in/azlaan-ranjha/", "https://github.com/Azlaan20", "https://orcid.org/0009-0009-8501-7664"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
-				
+  <header class="topbar">
+    <nav class="wrap topbar__inner" aria-label="Main">
+      <a class="monogram" href="#top" aria-label="Azlaan Ranjha, back to top">AR</a>
+      <ul class="nav">
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-				<!-- Header -->						
-				 	<a href="https://drive.google.com/drive/folders/1viXUoE8DvyUz2pzEN75_w9C9r2CTBXaO?usp=sharing" class="resume-button" target="_blank">View Resume</a>
-					<header id="header">
-						<div class="logo" style="width:130px; height:130px; overflow:hidden; border-radius:50%;">
-							<img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" style="width:100%; height:100%; object-fit:cover; object-position:center top;">
-						</div>
-						<div class="content">
-							<div class="inner">
-								<h1>Azlaan Ranjha</h1>
-								<p>M.Sc. Electrical Engineering student at the University of Stuttgart specializing in Machine Learning, Signal Processing, embedded intelligence, biomedical systems, and industrial automation.</p>
-							</div>
-						</div>
-						<nav>
-							<ul>
-								<li><a href="#about">About</a></li>
-								<li><a href="#skills">Skills</a></li>
-								<li><a href="#experience">Experience</a></li>
-								<li><a href="#projects">Projects</a></li>
-								<li><a href="https://drive.google.com/drive/folders/1r1B_cMclqSeJwvah9Pmc_BgUqq_ixi6D?usp=drive_link" target="_blank">Certificates</a></li>
-								<li><a href ="#education">Education</a></li>
-								<li><a href = "#contactme">Contact Me</a></li>
-							</ul>
-						</nav>
-					</header>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="hero__status"><span class="dot" aria-hidden="true"></span>Available from January 2027 in the Stuttgart region</p>
+          <h1 class="hero__name">Azlaan Ranjha</h1>
+          <p class="hero__lede">I turn noisy sensor signals into estimates you can trust: radar detections and tracks, vehicle sideslip, battery state of charge, ECG beats.</p>
+          <p class="hero__meta">M.Sc. Electrical Engineering (Smart Information Processing), University of Stuttgart. Member of Rennteam Stuttgart Autonomous. Looking for a Werkstudent, HiWi or internship role in signal processing, sensor data, testing or state estimation.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#work">See projects</a>
+            <a class="btn" href="https://drive.google.com/drive/folders/1viXUoE8DvyUz2pzEN75_w9C9r2CTBXaO?usp=sharing" target="_blank" rel="noopener">View CV</a>
+            <a class="btn btn--quiet" href="#contact">Get in touch</a>
+          </div>
+          <ul class="links" aria-label="Profiles">
+            <li><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/Azlaan20" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://arxiv.org/abs/2310.13965" target="_blank" rel="noopener">arXiv preprint</a></li>
+            <li><a href="https://orcid.org/0009-0009-8501-7664" target="_blank" rel="noopener">ORCID</a></li>
+            <li><a href="https://www.kaggle.com/azlaanranjha" target="_blank" rel="noopener">Kaggle</a></li>
+          </ul>
+        </div>
+        <figure class="hero__portrait">
+          <img src="img/portrait.jpg" width="640" height="800" alt="Portrait of Azlaan Ranjha">
+        </figure>
+      </div>
+      <div class="trace" aria-hidden="true">
+        <svg id="trace" viewBox="0 0 1200 120" preserveAspectRatio="none"><path id="trace-path" d=""/></svg>
+        <div class="wrap trace__caption"><span>ECG beat</span><span>FMCW chirp</span></div>
+      </div>
+    </section>
 
-				<!-- Main -->
-					<div id="main">
-						<!-- Intro -->
-												<article id="about">
-							<h2 class="major">About</h2>
-							<span class="image main"><img src="images/SIPGA_Orientation.jpeg" alt="A*STAR SIPGA Orientation" /></span>
-							<p>I am an M.Sc. Electrical Engineering student at the University of Stuttgart, specializing in Machine Learning and Signal Processing within Smart Information Processing. My work sits at the intersection of AI, signal processing, embedded systems, biomedical engineering, and industrial automation.</p>
-							<p>I completed my B.E. Electrical Engineering from NUST College of EME with a final CGPA of 3.16 and degree award date of 06 June 2025. My academic and project work includes ECG acquisition and filtering, embedded systems, computer vision, FPGA-based design, power electronics, control systems, RF/antenna work, and applied machine learning.</p>
-							<p>Professionally, I worked as a Graduate Engineering Trainee at Engro Polymer & Chemicals Ltd. in electrical utilities, protection systems, automation, commissioning, and operational readiness. I also completed a funded A*STAR SIPGA research attachment at the Bioinformatics Institute in Singapore, where I worked with biomedical data workflows, Python, Docker, Linux, imaging tools, and machine-learning-oriented data preparation.</p>
-							<p>My current focus is building intelligent engineering systems for real-world applications: biomedical signal processing, industrial AI, embedded intelligence, automation analytics, and reliable data-driven engineering workflows.</p>
-						</article>
-												<article id="skills">
-							<h2 class="major">Skills</h2>
-							<span class="image main"><img src="images/skills-background.avif" alt="Skills Background" /></span>
-							<div class="skills-container">
-								<div class="skills-section">
-									<h3>Programming & Software</h3>
-									<div class="skill-item"><img src="images/python-logo.png" alt="Python Logo" class="skill-logo"/><p><br>Python</p></div>
-									<div class="skill-item"><img src="images/cpp-logo.png" alt="C++ Logo" class="skill-logo"/><p><br>C++</p></div>
-									<div class="skill-item"><img src="images/matlab-logo.png" alt="MATLAB Logo" class="skill-logo"/><p><br>MATLAB/Simulink</p></div>
-									<div class="skill-item"><img src="images/github-logo-white.png" alt="GitHub Logo" class="skill-logo"/><p><br>Git/GitHub</p></div>
-								</div>
-								<div class="skills-section">
-									<h3>Machine Learning & AI</h3>
-									<div class="skill-item"><img src="images/tensorflow-logo.jpg" alt="TensorFlow Logo" class="skill-logo"/><p><br>TensorFlow/Keras</p></div>
-									<div class="skill-item"><img src="images/scikit-learn-logo.jpg" alt="Scikit-learn Logo" class="skill-logo"/><p><br>scikit-learn</p></div>
-									<div class="skill-item"><img src="images/computer-vision-logo.png" alt="Computer Vision Logo" class="skill-logo"/><p><br>Computer Vision</p></div>
-									<div class="skill-item"><img src="images/keras-logo.png" alt="Deep Learning Logo" class="skill-logo"/><p><br>Deep Learning</p></div>
-								</div>
-								<div class="skills-section">
-									<h3>Data & Research Workflows</h3>
-									<div class="skill-item"><img src="images/pandas-logo.png" alt="Pandas Logo" class="skill-logo"/><p><br>Pandas/NumPy</p></div>
-									<div class="skill-item"><img src="images/jupyter-logo.jpg" alt="Jupyter Logo" class="skill-logo"/><p><br>Jupyter</p></div>
-									<div class="skill-item"><img src="images/docker-logo.jpg" alt="Docker Logo" class="skill-logo"/><p><br>Docker/Linux</p></div>
-									<div class="skill-item"><img src="images/data-analysis-logo.png" alt="Data Analysis Logo" class="skill-logo"/><p><br>Data Processing</p></div>
-								</div>
-								<div class="skills-section">
-									<h3>Electrical & Industrial Systems</h3>
-									<div class="skill-item"><img src="images/circuit-design.png" alt="Electrical Logo" class="skill-logo"/><p><br>Power Systems</p></div>
-									<div class="skill-item"><img src="images/plc-logo.avif" alt="PLC Logo" class="skill-logo"/><p><br>PLC/SCADA</p></div>
-									<div class="skill-item"><img src="images/scada-logo.png" alt="Automation Logo" class="skill-logo"/><p><br>ABB 800xA / DCS</p></div>
-									<div class="skill-item"><img src="images/embedded-systems.png" alt="Embedded Logo" class="skill-logo"/><p><br>Embedded Systems</p></div>
-								</div>
-								<div class="skills-section">
-									<h3>Signal Processing & Control</h3>
-									<div class="skill-item"><img src="images/matlab-logo.png" alt="Signal Processing Logo" class="skill-logo"/><p><br>ECG/EEG DSP</p></div>
-									<div class="skill-item"><img src="images/circuit-design.png" alt="Control Logo" class="skill-logo"/><p><br>PID Control</p></div>
-									<div class="skill-item"><img src="images/embedded-c-logo.png" alt="FPGA Logo" class="skill-logo"/><p><br>FPGA / HDL</p></div>
-									<div class="skill-item"><img src="images/ecg_badge.png" alt="ECG Logo" class="skill-logo"/><p><br>Biomedical Signals</p></div>
-								</div>
-								<div class="skills-section">
-									<h3>Operations & Communication</h3>
-									<div class="skill-item"><img src="images/data-analysis-logo.png" alt="Operations Logo" class="skill-logo"/><p><br>Power BI / Excel</p></div>
-									<div class="skill-item"><img src="images/scada-logo.png" alt="Process Logo" class="skill-logo"/><p><br>PSM / PTW</p></div>
-									<div class="skill-item"><img src="images/python-logo.png" alt="Writing Logo" class="skill-logo"/><p><br>Technical Writing</p></div>
-									<div class="skill-item"><img src="images/robotics.png" alt="Project Logo" class="skill-logo"/><p><br>Project Coordination</p></div>
-								</div>
-							</div>
-						</article>
-										<article id="experience">
-							<h2 class="major">Experience</h2>
-							<div class="experience-gallery">
-								<span class="close">&times;</span>
-								<div class="experience-item" data-target="experience1">
-									<img src="images/epcl_badge.png" alt="Engro Polymer & Chemicals">
-									<p>Engro Polymer & Chemicals</p>
-								</div>
-								<div class="experience-item" data-target="experience2">
-									<img src="images/a_star_logo.jpeg" alt="Bioinformatics Institute, A*STAR">
-									<p>Bioinformatics Institute, A*STAR</p>
-								</div>
-								<div class="experience-item" data-target="experience3">
-									<img src="images/headstarter_ai_logo.png" alt="Headstarter AI">
-									<p>Headstarter AI</p>
-								</div>
-								<div class="experience-item" data-target="experience4">
-									<img src="images/yokogawa_logo.jpeg" alt="Yokogawa">
-									<p>Yokogawa</p>
-								</div>
-								<div class="experience-item" data-target="experience5">
-									<img src="images/codeclause_logo.jpeg" alt="CodeClause">
-									<p>CodeClause</p>
-								</div>
-								<div class="experience-item" data-target="experience6">
-									<img src="images/codsoft_logo.jpeg" alt="CodSoft">
-									<p>CodSoft</p>
-								</div>
-								<div class="experience-item" data-target="experience7">
-									<img src="images/quantium-logo.png" alt="Quantium">
-									<p>Quantium</p>
-								</div>
-								<div class="experience-item" data-target="experience8">
-									<img src="images/nustagofficial_logo.jpeg" alt="NUSTAG AV Team">
-									<p>NUSTAG AV Team</p>
-								</div>
-								<div class="experience-item" data-target="experience9">
-									<img src="images/rac_ceme_logo.jpeg" alt="Robotics & Automation Club">
-									<p>Robotics & Automation Club</p>
-								</div>
-							</div>
+    <!-- Featured projects -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title" class="section__title">Projects</h2>
+        <p class="section__intro">Three recent projects, each with tests, CI and every number reproducible from one script. The code is on GitHub.</p>
 
-							<div id="experienceModal" class="modal">
-								<div class="modal-content">
-										<span class="close">&times;</span>
-									<div class = "experience-details">
+        <article class="project">
+          <div class="project__figure">
+            <img src="img/projects/radar-birdseye.webp" width="1144" height="1232" loading="lazy" alt="Bird's-eye plot of radar points, ground-truth paths and confirmed tracks for four road users">
+          </div>
+          <div class="project__body">
+            <h3 class="project__title">FMCW MIMO radar pipeline</h3>
+            <p class="project__what">A 77 GHz automotive radar chain in Python, from raw ADC samples to object tracks: range-Doppler FFT, CA- and OS-CFAR, angle estimation on an 8-element virtual array, DBSCAN clustering and a Doppler-aided EKF tracker scored with OSPA.</p>
+            <dl class="results">
+              <div><dt>7.2° → 0.09°</dt><dd>azimuth error of a 10 m/s target after TDM Doppler compensation</dd></div>
+              <div><dt>100 %</dt><dd>of weak targets found next to a 23 dB stronger one with OS-CFAR; CA-CFAR finds none</dd></div>
+              <div><dt>±0.005</dt><dd>CA-CFAR detection probability vs. closed-form theory</dd></div>
+            </dl>
+            <p class="project__tags">Python, NumPy/SciPy, radar DSP, CFAR, Kalman filtering, pytest, GitHub Actions</p>
+            <a class="textlink" href="https://github.com/Azlaan20/fmcw-radar-pipeline" target="_blank" rel="noopener">Code and write-up on GitHub</a>
+          </div>
+        </article>
 
-											<div id="experience1" class="experience-details-content">
-												<h2>Engro Polymer & Chemicals Ltd.</h2>
-												<h3>Graduate Engineering Trainee - Electrical / Utilities</h3>
-												<p><b>Duration:</b> July 2025 - February 2026</p>
-												<p><b>Location:</b> Karachi, Pakistan · On-site</p>
-												<ul>
-													<li>Worked in electrical utilities and industrial plant systems with exposure to approximately 67 MW of plant generation capacity.</li>
-													<li>Worked around Hitachi H25 gas turbines, Brush generators, steam turbine generation, auxiliary systems, plant SLDs, motors, drives, protection philosophy, ACBs, VCBs, MCCBs, OLTCs, Buchholz protection, Is-limiters, soft starters, VFDs, and thyristor-based rectiformers.</li>
-													<li>Gained practical exposure to GE/ABB protection relays including G60, T60, REC670, REF541, REX541 and LV relay systems including M102.</li>
-													<li>Worked with ABB 800xA-based automation and load-management environments, MOCs, commissioning support, operational readiness, Power BI reporting, and safety-critical execution through PSM/PTW discipline.</li>
-													<li>Received an EPCL Spot Award for contribution to Effluent Treatment Plant commissioning, operational readiness, environmental compliance, risk mitigation, quality execution, and timely delivery.</li>
-												</ul>
-												<p><b>Skills:</b> Power Systems · Protection Relays · Industrial Automation · ABB 800xA · Commissioning · MOC · PSM/PTW · Power BI</p>
-												<a href="documents/EPCL_Spot_Award_Recognition.pdf" target="_blank">View Spot Award</a><br>
-												<a href="documents/EPCL_GTE_Selection_Letter_Redacted.pdf" target="_blank">View Redacted GTE Proof</a>
-											</div>
+        <article class="project project--flip">
+          <div class="project__figure">
+            <img src="img/projects/vse-beta-mu.webp" width="1600" height="1440" loading="lazy" alt="Time series of sideslip angle and road friction estimates against ground truth across a dry to wet surface change">
+          </div>
+          <div class="project__body">
+            <h3 class="project__title">Vehicle state and road-friction estimation</h3>
+            <p class="project__what">EKF and UKF for a Formula Student car on a single-track model with Pacejka tyres. They estimate sideslip, yaw rate, gyro bias and the tyre–road friction coefficient from IMU, wheel speeds, steering angle and GNSS.</p>
+            <dl class="results">
+              <div><dt>0.11°</dt><dd>sideslip RMS error on a wet surface; a fixed-friction filter reaches 1.44°</dd></div>
+              <div><dt>0.2 s</dt><dd>for the friction estimate to settle after the first wet manoeuvre</dd></div>
+              <div><dt>NEES 2.76</dt><dd>over 25 Monte Carlo runs (ideal: 3), so the filter's uncertainty is honest</dd></div>
+            </dl>
+            <p class="project__tags">Vehicle dynamics, EKF/UKF, sensor fusion, Monte Carlo validation</p>
+            <a class="textlink" href="https://github.com/Azlaan20/vehicle-state-estimation" target="_blank" rel="noopener">Code and write-up on GitHub</a>
+          </div>
+        </article>
 
-											<div id="experience2" class="experience-details-content">
-												<h2>Bioinformatics Institute, A*STAR</h2>
-												<h3>SIPGA Research Intern</h3>
-												<p><b>Duration:</b> 24 June 2024 - 6 September 2024</p>
-												<p><b>Location:</b> Singapore · On-site</p>
-												<ul>
-													<li>Selected for the Singapore International Pre-Graduate Award (SIPGA) for a funded attachment at A*STAR Bioinformatics Institute under Dr Bhanu Prakash KN.</li>
-													<li>Worked with biomedical and imaging data workflows, including DICOM handling, dcm2bids concepts, ITK-SNAP visualization, structured dataset preparation, and Python-based processing across CSV, JSON, and medical imaging formats.</li>
-													<li>Used Linux/Ubuntu environments, Docker, reproducible workflows, and computational tools relevant to medical AI and representation learning.</li>
-													<li>Explored AI methods and research concepts including computer vision, contrastive learning, RAG, neural representations, and deep-learning-based biomedical analysis.</li>
-												</ul>
-												<p><b>Skills:</b> Python · Biomedical Data · DICOM · ITK-SNAP · Docker · Linux · Data Processing · Machine Learning</p>
-												<a href="documents/A_STAR_SIPGA_Award_Letter.pdf" target="_blank">View SIPGA Award Letter</a><br>
-												<a href="documents/A_STAR_SIPGA_Completion_Letter.pdf" target="_blank">View Completion Letter</a>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_researchinternship-bioinformatics-aiinhealthcare-activity-7345542778375798785-FS_O?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank">View SIPGA Certificate of Merit</a>
-						
-											</div>
+        <article class="project">
+          <div class="project__figure">
+            <img src="img/projects/soc-aged.webp" width="1600" height="853" loading="lazy" alt="SOC error of a standard EKF, an adaptive EKF and coulomb counting on an aged cell, with the estimated resistance factor converging to 1.5">
+          </div>
+          <div class="project__body">
+            <h3 class="project__title">Li-ion state-of-charge estimation</h3>
+            <p class="project__what">The full battery-management workflow: identify a 2RC equivalent-circuit model from an HPPC pulse test, then estimate SOC on a 5-hour EV drive cycle with coulomb counting, EKF, UKF and an adaptive EKF that tracks resistance growth.</p>
+            <dl class="results">
+              <div><dt>0.25 %</dt><dd>SOC error on an aged cell with the adaptive EKF; a standard EKF reaches 1.3 %</dd></div>
+              <div><dt>1.52×</dt><dd>estimated resistance growth (true value 1.50×)</dd></div>
+              <div><dt>5.6 mV</dt><dd>maximum OCV error of the identified model between 10 and 95 % SOC</dd></div>
+            </dl>
+            <p class="project__tags">Battery modelling, system identification, Kalman filtering</p>
+            <a class="textlink" href="https://github.com/Azlaan20/battery-soc-estimation" target="_blank" rel="noopener">Code and write-up on GitHub</a>
+          </div>
+        </article>
 
-											<div id="experience3" class="experience-details-content">
-												<h2>Headstarter AI</h2>
-												<h3>Software Engineering Fellow</h3>
-												<p><b>Duration:</b> July 2024 - September 2024</p>
-												<p><b>Location:</b> Remote · New York, United States</p>
-												<ul>
-													<li>Built full-stack applications and AI-oriented systems through project-based development.</li>
-													<li>Developed a Flashcard SaaS platform, pantry-management app, chatbot prototypes, and deployment workflows using React, Next.js, Firebase, AWS EC2, authentication, UI components, and cloud-based hosting.</li>
-													<li>Practiced software engineering fundamentals including debugging, integration, backend services, deployment, and user-facing design.</li>
-												</ul>
-												<p><b>Skills:</b> Full-Stack Development · React · Next.js · Firebase · AWS EC2 · LLM/RAG Concepts · Deployment</p>
-												<a href="images/Acceptance.png" target="_blank">View Acceptance Image</a>
-											</div>
+        <h3 class="subhead">Earlier work</h3>
+        <ul class="ledger">
+          <li>
+            <span class="ledger__year">2024–25</span>
+            <div>
+              <p class="ledger__title">Wireless Holter monitor <span class="ledger__note">final-year project, team of four</span></p>
+              <p>ECG analogue front end, ESP32 acquisition, denoising, R-peak detection, HRV and a live Python/PyQt viewer. I'm first author of a related preprint on wireless ECG acquisition and neural-network classification.</p>
+              <p class="ledger__links"><a href="https://arxiv.org/abs/2310.13965" target="_blank" rel="noopener">arXiv:2310.13965</a><a href="https://www.linkedin.com/posts/azlaan-ranjha_ecg-realtimesystems-wearabletech-activity-7345546664583032833-KG1b" target="_blank" rel="noopener">Demo video</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="ledger__year">2025</span>
+            <div>
+              <p class="ledger__title">Real-time pose estimation and gesture recognition</p>
+              <p>Webcam pipeline with MediaPipe keypoints, MiDaS monocular depth and SIFT benchmarking, plus a rule-based gesture engine and test UI.</p>
+              <p class="ledger__links"><a href="https://github.com/Azlaan20/Computer_Vision_Project" target="_blank" rel="noopener">Code</a><a href="documents/CS_Project_Report.pdf" target="_blank" rel="noopener">Report (PDF)</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="ledger__year">2024</span>
+            <div>
+              <p class="ledger__title">RISC microcontroller on FPGA</p>
+              <p>A 16-bit Harvard-architecture microcontroller built around the PicoBlaze soft core, validated with testbenches in Xilinx ISE.</p>
+              <p class="ledger__links"><a href="https://www.linkedin.com/posts/azlaan-ranjha_riscdesign-fpga-picoblaze-activity-7285375468504014849-YkwV" target="_blank" rel="noopener">Project post</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="ledger__year">2024</span>
+            <div>
+              <p class="ledger__title">Closed-loop buck converter</p>
+              <p>Analogue PID controller designed in MATLAB/Simulink, PWM from a TL494 and verified in Proteus and on hardware.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ledger__year">2024</span>
+            <div>
+              <p class="ledger__title">EEG filtering and band analysis</p>
+              <p>Notch, high-, low- and band-pass filters in MATLAB to remove line noise and separate EEG bands, checked with FFT and PSD.</p>
+              <p class="ledger__links"><a href="https://github.com/Azlaan20/DSP_Semester_Project" target="_blank" rel="noopener">Code</a><a href="documents/DSP_Project_Report.pdf" target="_blank" rel="noopener">Report (PDF)</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="ledger__year">2024</span>
+            <div>
+              <p class="ledger__title">DC motor position control</p>
+              <p>Shaft-encoder feedback, H-bridge drive and Arduino PWM, with the PID controller designed by root locus in MATLAB/Simulink.</p>
+              <p class="ledger__links"><a href="documents/LCS_Project_Report.pdf" target="_blank" rel="noopener">Report (PDF)</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="ledger__year">2024</span>
+            <div>
+              <p class="ledger__title">2.4 GHz microstrip patch antenna</p>
+              <p>Inset-fed patch designed in HFSS, fabricated on PCB and measured for return loss, bandwidth and gain.</p>
+              <p class="ledger__links"><a href="documents/WP&amp;A%20Project%20Report.pdf" target="_blank" rel="noopener">Report (PDF)</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="ledger__year">2023</span>
+            <div>
+              <p class="ledger__title">Line-following robot car</p>
+              <p>Arduino firmware that follows a line with infrared sensors and handles junctions.</p>
+              <p class="ledger__links"><a href="https://github.com/Azlaan20/Arduino_Self_Driving_Car" target="_blank" rel="noopener">Code</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-											<div id="experience4" class="experience-details-content">
-												<h2>Yokogawa</h2>
-												<h3>Engineering Intern</h3>
-												<p><b>Duration:</b> July 2023 - September 2023</p>
-												<p><b>Location:</b> Muscat, Oman · Hybrid</p>
-												<ul>
-													<li>Gained practical exposure to industrial automation and process-control environments.</li>
-													<li>Worked with concepts related to PLC, SCADA, RTU, HMI, Distributed Control Systems, industrial instrumentation, signal flow, and control-room / remote-monitoring workflows.</li>
-													<li>Built a foundation for later industrial automation and power-plant systems work at EPCL.</li>
-												</ul>
-												<p><b>Skills:</b> PLC · SCADA · RTU · HMI · DCS · Industrial Automation · Instrumentation</p>
-												<a href="documents/Internship letter - Azlaan Ranjha.pdf" target="_blank">View Internship Letter</a>
-											</div>
+    <!-- Experience -->
+    <section class="section section--tint" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <h2 id="exp-title" class="section__title">Experience</h2>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__date">Oct 2026 – now</p>
+            <div class="timeline__body">
+              <h3>Autonomous systems team member, Rennteam Uni Stuttgart e.V.</h3>
+              <p class="timeline__place">Formula Student · Stuttgart</p>
+              <ul>
+                <li>Build repeatable Python and ROS 2 workflows that compare simulation runs with logged vehicle data.</li>
+                <li>Work with C++ simulation components and document test setups and results so teammates can reproduce them.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">Sep – Dec 2026</p>
+            <div class="timeline__body">
+              <h3>Student assistant (HiWi), University of Stuttgart</h3>
+              <p class="timeline__place">Faculty of Computer Science, Electrical Engineering and Information Technology</p>
+              <ul>
+                <li>Wrote scripts and video concepts for the faculty's electrical-engineering outreach project.</li>
+                <li>Planned and coordinated video shoots at several institutes, including a cleanroom and the Rennteam workshop.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">Jul 2025 – Feb 2026</p>
+            <div class="timeline__body">
+              <h3>Graduate engineering trainee, Engro Polymer &amp; Chemicals</h3>
+              <p class="timeline__place">Electrical utilities · Karachi, Pakistan</p>
+              <ul>
+                <li>Worked across ~67 MW of on-site generation: gas and steam turbine generators, distribution, protection relays (GE G60/T60, ABB REC670/REF541) and ABB 800xA load management.</li>
+                <li>Prepared and tracked management-of-change cases and built Power BI progress reports.</li>
+                <li>Tracked commissioning actions for the effluent treatment plant and received an EPCL Spot Award for it.</li>
+              </ul>
+              <p class="timeline__proof"><a href="documents/EPCL_Spot_Award_Recognition.pdf" target="_blank" rel="noopener">Spot Award (PDF)</a></p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">Jul – Sep 2024</p>
+            <div class="timeline__body">
+              <h3>Software engineering fellow, Headstarter AI</h3>
+              <p class="timeline__place">Remote · New York</p>
+              <ul>
+                <li>Built a Next.js and Firebase pantry tracker, an AI flashcard app and a support chatbot.</li>
+              </ul>
+              <p class="timeline__proof"><a href="https://github.com/Azlaan20/pantryTracker_app" target="_blank" rel="noopener">Pantry tracker</a><a href="https://github.com/Azlaan20/flashcard_saas" target="_blank" rel="noopener">Flashcards</a><a href="https://github.com/Azlaan20/customer-support-chatbot" target="_blank" rel="noopener">Chatbot</a></p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">Jun – Sep 2024</p>
+            <div class="timeline__body">
+              <h3>SIPGA research intern, Bioinformatics Institute, A*STAR</h3>
+              <p class="timeline__place">Funded research attachment · Singapore</p>
+              <ul>
+                <li>Supported a cardiac MRI research project: prepared imaging data (DICOM, ITK-SNAP), checked processing outputs in Python on Linux and Docker, and documented the workflow.</li>
+                <li>Awarded a Certificate of Merit by NUST for the attachment.</li>
+              </ul>
+              <p class="timeline__proof"><a href="documents/A_STAR_SIPGA_Award_Letter.pdf" target="_blank" rel="noopener">Award letter (PDF)</a><a href="documents/A_STAR_SIPGA_Completion_Letter.pdf" target="_blank" rel="noopener">Completion letter (PDF)</a></p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">Jul – Sep 2023</p>
+            <div class="timeline__body">
+              <h3>Engineering intern, Yokogawa</h3>
+              <p class="timeline__place">Industrial automation · Muscat, Oman</p>
+              <ul>
+                <li>Worked with distributed control systems, PLCs and SCADA, following signals from field instruments through controllers to operator displays.</li>
+              </ul>
+              <p class="timeline__proof"><a href="documents/Internship%20letter%20-%20Azlaan%20Ranjha.pdf" target="_blank" rel="noopener">Internship letter (PDF)</a></p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">2023</p>
+            <div class="timeline__body">
+              <h3>Short remote programmes</h3>
+              <p>AI intern at CodeClause, AI/ML intern at CodSoft, and Quantium's data analytics virtual experience. These were project-based training in classification, NLP, computer vision and data analysis.</p>
+              <p class="timeline__proof"><a href="documents/CodeClause%20Internship%20Completion%20Letter.pdf" target="_blank" rel="noopener">CodeClause (PDF)</a><a href="documents/CodSoft%20ML%20Internship%20Completion%20Certificate.pdf" target="_blank" rel="noopener">CodSoft (PDF)</a><a href="documents/Quantium_Data%20Analytics%20Virtual%20Programme_Completion_Certificate.pdf" target="_blank" rel="noopener">Quantium (PDF)</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-											<div id="experience5" class="experience-details-content">
-												<h2>CodeClause</h2><h3>Artificial Intelligence Intern</h3><p><b>Duration:</b> September 2023 - October 2023</p><ul><li>Developed AI and computer-vision projects including spam classification, mask detection, blindness detection, and structured ML workflows.</li><li>Applied Python, TensorFlow/Keras, NumPy, Pandas, OpenCV, preprocessing, training, and evaluation across multiple datasets.</li></ul><p><b>Skills:</b> Machine Learning · Python · Computer Vision · TensorFlow · OpenCV</p><a href="documents/CodeClause Internship Completion Letter.pdf" target="_blank">View Certificate</a>
-											</div>
+    <!-- Education -->
+    <section class="section" id="education" aria-labelledby="edu-title">
+      <div class="wrap">
+        <h2 id="edu-title" class="section__title">Education</h2>
+        <div class="edu">
+          <div class="edu__item">
+            <img src="images/stuttgart_badge.png" width="64" height="64" alt="">
+            <div>
+              <h3>M.Sc. Electrical Engineering, University of Stuttgart</h3>
+              <p class="edu__meta">Smart Information Processing · expected March 2028</p>
+              <p>Completed modules include Detection and Pattern Recognition, Communication Networks Architecture and Design, and Industrial Automation Systems.</p>
+            </div>
+          </div>
+          <div class="edu__item">
+            <img src="images/nust-logo.jpeg" width="64" height="64" alt="">
+            <div>
+              <h3>B.E. Electrical Engineering, NUST College of E&amp;ME</h3>
+              <p class="edu__meta">Rawalpindi, Pakistan · 2021 – 2025 · CGPA 3.16 / 4.00</p>
+              <p>Member of the NUSTAG autonomous-vehicle team (2022–2025) and the Robotics &amp; Automation Club.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-											<div id="experience6" class="experience-details-content">
-												<h2>CodSoft</h2><h3>AI / Machine Learning Intern</h3><p><b>Duration:</b> August 2023 - September 2023</p><ul><li>Built applied ML projects including customer churn prediction, fraud detection, SMS classification, movie genre classification, recommender systems, rule-based chatbots, and game AI.</li><li>Used Python, scikit-learn, TensorFlow/Keras, Pandas, NumPy, feature engineering, TF-IDF, classification models, and evaluation metrics.</li></ul><p><b>Skills:</b> Machine Learning · NLP · Python · Data Analysis · Model Evaluation</p><a href="documents/CodSoft ML Internship Completion Certificate.pdf" target="_blank">View ML Certificate</a>
-											</div>
+    <!-- Skills -->
+    <section class="section section--tint" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title" class="section__title">Skills</h2>
+        <div class="skills">
+          <div>
+            <h3>Signal processing and estimation</h3>
+            <p>Digital filtering and spectral analysis, radar processing (FMCW, CFAR, MIMO angle estimation), Kalman filtering (EKF, UKF), system identification, biomedical signals</p>
+          </div>
+          <div>
+            <h3>Programming</h3>
+            <p>Python (NumPy, SciPy, pandas, scikit-learn, Matplotlib), MATLAB/Simulink, C/C++ (working knowledge), ROS 2, Git, Linux, Docker, pytest, GitHub Actions</p>
+          </div>
+          <div>
+            <h3>ML and computer vision</h3>
+            <p>OpenCV, MediaPipe, TensorFlow/Keras, PyTorch (working knowledge), classical ML</p>
+          </div>
+          <div>
+            <h3>Engineering</h3>
+            <p>Vehicle dynamics, battery modelling, embedded systems (ESP32, Arduino), FPGA/VHDL, PID control, power systems and protection, ABB 800xA, PLC/SCADA/DCS</p>
+          </div>
+          <div>
+            <h3>Languages</h3>
+            <p>English (fluent), German (A1, learning)</p>
+          </div>
+          <div>
+            <h3>Certificates</h3>
+            <p>OpenCV (Coursera), Edge Impulse embedded ML, MathWorks MATLAB Fundamentals, PSM and PTW safety. <a class="textlink" href="https://drive.google.com/drive/folders/1r1B_cMclqSeJwvah9Pmc_BgUqq_ixi6D?usp=drive_link" target="_blank" rel="noopener">All certificates</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-											<div id="experience7" class="experience-details-content">
-												<h2>Quantium</h2><h3>Data Analytics Virtual Experience Program</h3><p><b>Duration:</b> July 2023 - August 2023</p><ul><li>Completed a structured analytics program focused on data cleaning, exploratory analysis, customer behavior insights, and business communication.</li><li>Used Python and Jupyter Notebook for data handling, visualization, and insight reporting.</li></ul><p><b>Skills:</b> Data Analysis · Python · Business Analytics · Visualization</p><a href="documents/Quantium_Data Analytics Virtual Programme_Completion_Certificate.pdf" target="_blank">View Certificate</a>
-											</div>
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact">
+        <div>
+          <h2 id="contact-title" class="section__title">Contact</h2>
+          <p class="contact__lede">If your team needs a student to build test tools, analyse sensor data or validate estimation algorithms, send me a message.</p>
+          <p>Up to 20 hours a week during the semester for Werkstudent and HiWi roles; full-time for internships.</p>
+          <ul class="links links--stack">
+            <li><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank" rel="noopener">Message me on LinkedIn</a></li>
+            <li><a href="https://github.com/Azlaan20" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </div>
+        <form id="contact-form" class="form" novalidate>
+          <div class="form__row">
+            <label for="name">Name</label>
+            <input id="name" name="from_name" type="text" autocomplete="name" required>
+          </div>
+          <div class="form__row">
+            <label for="email">Email</label>
+            <input id="email" name="reply_to" type="email" autocomplete="email" required>
+          </div>
+          <div class="form__row">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required>
+          </div>
+          <div class="form__row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">Send message</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-											<div id="experience8" class="experience-details-content">
-												<h2>NUSTAG AV Team</h2><h3>Member</h3><p><b>Duration:</b> November 2022 - June 2025</p><ul><li>Participated in a student engineering team focused on autonomous vehicles, electric mobility, embedded systems, and LiDAR-based self-driving vehicle concepts.</li><li>Supported interdisciplinary prototyping, technical discussion, sensor-oriented systems thinking, and team-based engineering work.</li></ul><p><b>Skills:</b> Autonomous Vehicles · LiDAR · Embedded Systems · Robotics · Teamwork</p>
-											</div>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>Azlaan Ranjha · Stuttgart</p>
+      <p><a href="https://github.com/Azlaan20/headstarterai.github.io" target="_blank" rel="noopener">Source of this site</a></p>
+    </div>
+  </footer>
 
-											<div id="experience9" class="experience-details-content">
-												<h2>Robotics & Automation Club - CEME NUST</h2><h3>Team Associate</h3><p><b>Duration:</b> September 2023 - January 2024</p><ul><li>Contributed to student-led robotics, automation, AI, and biomedical engineering initiatives.</li><li>Supported team activities across technical projects and competition-oriented learning.</li></ul><p><b>Skills:</b> Robotics · Automation · AI · Embedded Systems · Team Coordination</p>
-											</div>
-
-									</div>
-								</div>
-							</div>
-						</article>
-												<article id="projects">
-							<h2 class="major">Projects</h2>
-							<div class="project-gallery">
-								<span class="close">&times;</span>
-								<div class="project-item" data-target="project1">
-									<h3>Low-Cost Holter Monitor for Real-Time ECG Monitoring</h3>
-									<p><b>Project Duration:</b> Sep 2024 - Jun 2025</p>
-									<p><b>Project Description:</b> Portable ECG acquisition and visualization system using analog front-end filtering, ESP32 sampling, Python/PyQt visualization, digital filtering, QRS detection and HRV analysis.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project2">
-									<h3>Cloud-Connected ECG Analysis with Neural Networks</h3>
-									<p><b>Project Duration:</b> Oct 2023 - Jun 2025</p>
-									<p><b>Project Description:</b> Research-oriented cardiac monitoring pipeline combining wearable ECG acquisition, wireless transmission, cloud-connected storage and neural-network-based ECG classification.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project3">
-									<h3>Real-Time Pose Estimation for Human-Computer Interaction</h3>
-									<p><b>Project Duration:</b> Mar 2025 - Jun 2025</p>
-									<p><b>Project Description:</b> Computer vision project combining MediaPipe keypoints, MiDaS monocular depth estimation, SIFT benchmarking, rule-based gesture recognition and a live testing UI.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project4">
-									<h3>Closed-Loop Control for Buck Converter</h3>
-									<p><b>Project Duration:</b> Dec 2024</p>
-									<p><b>Project Description:</b> Designed and validated an analog PID-controlled buck converter with MATLAB/Simulink modelling, SISOTool verification, TL494 PWM generation, Proteus simulation and hardware testing.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project5">
-									<h3>RISC Microcontroller Design on FPGA</h3>
-									<p><b>Project Duration:</b> Dec 2024</p>
-									<p><b>Project Description:</b> Designed and simulated a RISC-style microcontroller using PicoBlaze, VHDL/Verilog, assembly code generation, program memory integration and testbench-based validation.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project6">
-									<h3>EEG Signal Filtering and Analysis using MATLAB</h3>
-									<p><b>Project Duration:</b> May 2024 - Jun 2024</p>
-									<p><b>Project Description:</b> Implemented notch, high-pass, low-pass and band-pass filters to isolate EEG bands and reduce line noise using PSD/FFT-based analysis.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project7">
-									<h3>DC Motor Position Control with Shaft Encoder</h3>
-									<p><b>Project Duration:</b> May 2024 - Jun 2024</p>
-									<p><b>Project Description:</b> Designed a closed-loop position-control system using shaft encoder feedback, H-bridge drive, Arduino PWM, MATLAB/Simulink modelling and PID/root-locus controller design.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project8">
-									<h3>Microstrip Inset Feedline Patch Antenna at 2.4 GHz</h3>
-									<p><b>Project Duration:</b> May 2024 - Jun 2024</p>
-									<p><b>Project Description:</b> Designed, simulated and fabricated a 2.4 GHz microstrip patch antenna; validated return loss, bandwidth and far-field gain using HFSS and PCB fabrication techniques.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project9">
-									<h3>Headstarter AI Full-Stack Applications</h3>
-									<p><b>Project Duration:</b> Jul 2024 - Sep 2024</p>
-									<p><b>Project Description:</b> Built a portfolio website, Flashcard SaaS, pantry-management app and chatbot prototypes using modern web stacks, Firebase, deployment workflows and AI-oriented application patterns.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project10">
-									<h3>Industrial Operations Analytics Practice</h3>
-									<p><b>Project Duration:</b> 2025 - 2026</p>
-									<p><b>Project Description:</b> Built operations-analysis capability through Engro/EPCL work and Philips interview preparation: KPI tracking, Excel/Power BI reporting, workflow documentation, stakeholder communication and AI-assisted process improvement.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project11">
-									<h3>Edge AI and Embedded Machine Learning Learning Track</h3>
-									<p><b>Project Duration:</b> 2023 - 2024</p>
-									<p><b>Project Description:</b> Developed foundational capability in embedded AI through NVIDIA Jetson Nano, Edge Impulse Embedded ML, Raspberry Pi Python programming and Arm Cortex-M coursework.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-								<div class="project-item" data-target="project12">
-									<h3>Core Electrical Engineering Project Archive</h3>
-									<p><b>Project Duration:</b> 2021 - 2025</p>
-									<p><b>Project Description:</b> Additional NUST engineering projects include BMS, audio equalizer, FM transmitter, multi-tap transformer, discrete audio amplifier, ALU, PIC18F452 evaluator, power supply and metal detector.</p>
-									<div class="team-members"><a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank"><img src="images/LinkedIn Profile.jpeg" alt="Azlaan Ranjha" class="member-photo"><caption>Azlaan Ranjha</caption></a></div>
-								</div>
-							</div>
-
-							<div id="projectModal" class="modal">
-								<div class="modal-content">
-									<span class="close">&times;</span>
-									<div class="project-details">
-											<div id="project1" class="project-detail-content">
-												<h2>Low-Cost Holter Monitor for Real-Time ECG Monitoring</h2>
-												<p><b>Project Duration:</b> Sep 2024 - Jun 2025</p>
-												<p>Portable ECG acquisition and visualization system using analog front-end filtering, ESP32 sampling, Python/PyQt visualization, digital filtering, QRS detection and HRV analysis.</p>
-												<p><b>Technologies / Methods:</b> ESP32 · Python · PyQt · Analog Filters · ECG DSP</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_ecg-realtimesystems-wearabletech-activity-7345546664583032833-KG1b?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">Project Working</a>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_ecg-embeddedsystems-healthtech-activity-7345545648059875331-WZge?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">View Proof</a>
-
-											</div>
-											<div id="project2" class="project-detail-content">
-												<h2>Cloud-Connected ECG Analysis with Neural Networks</h2>
-												<p><b>Project Duration:</b> Oct 2023 - Jun 2025</p>
-												<p>Research-oriented cardiac monitoring pipeline combining wearable ECG acquisition, wireless transmission, cloud-connected storage and neural-network-based ECG classification.</p>
-												<p><b>Technologies / Methods:</b> TensorFlow/Keras · ECG · Cloud IoT · Signal Processing</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_research-healthcare-cardiacscreening-activity-7207659757552209921-rZvm?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">View Proof</a>
-
-											</div>
-											<div id="project3" class="project-detail-content">
-												<h2>Real-Time Pose Estimation for Human-Computer Interaction</h2>
-												<p><b>Project Duration:</b> Mar 2025 - Jun 2025</p>
-												<p>Computer vision project combining MediaPipe keypoints, MiDaS monocular depth estimation, SIFT benchmarking, rule-based gesture recognition and a live testing UI.</p>
-												<p><b>Technologies / Methods:</b> Python · OpenCV · MediaPipe · MiDaS · SIFT</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="documents/CS_Project_Report.pdf" target="_blank" class="button">View Proof</a>
-											</div>
-											<div id="project4" class="project-detail-content">
-												<h2>Closed-Loop Control for Buck Converter</h2>
-												<p><b>Project Duration:</b> Dec 2024</p>
-												<p>Designed and validated an analog PID-controlled buck converter with MATLAB/Simulink modelling, SISOTool verification, TL494 PWM generation, Proteus simulation and hardware testing.</p>
-												<p><b>Technologies / Methods:</b> MATLAB/Simulink · SISOTool · TL494 · Proteus · PID Control</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="documents/CS_Project_Report.pdf" target="_blank" class="button">View Proof</a>
-											</div>
-											<div id="project5" class="project-detail-content">
-												<h2>RISC Microcontroller Design on FPGA</h2>
-												<p><b>Project Duration:</b> Dec 2024</p>
-												<p>Designed and simulated a RISC-style microcontroller using PicoBlaze, VHDL/Verilog, assembly code generation, program memory integration and testbench-based validation.</p>
-												<p><b>Technologies / Methods:</b> VHDL · Verilog · Xilinx ISE · PicoBlaze · FPGA</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_riscdesign-fpga-picoblaze-activity-7285375468504014849-YkwV?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">View Proof</a>
-
-											</div>
-											<div id="project6" class="project-detail-content">
-												<h2>EEG Signal Filtering and Analysis using MATLAB</h2>
-												<p><b>Project Duration:</b> May 2024 - Jun 2024</p>
-												<p>Implemented notch, high-pass, low-pass and band-pass filters to isolate EEG bands and reduce line noise using PSD/FFT-based analysis.</p>
-												<p><b>Technologies / Methods:</b> MATLAB · DSP · EEG · FFT · Filter Design</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="documents/DSP_Project_Report.pdf" target="_blank" class="button">View Proof</a>
-											</div>
-											<div id="project7" class="project-detail-content">
-												<h2>DC Motor Position Control with Shaft Encoder</h2>
-												<p><b>Project Duration:</b> May 2024 - Jun 2024</p>
-												<p>Designed a closed-loop position-control system using shaft encoder feedback, H-bridge drive, Arduino PWM, MATLAB/Simulink modelling and PID/root-locus controller design.</p>
-												<p><b>Technologies / Methods:</b> MATLAB · Simulink · Arduino · PID · Control Systems</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="documents/LCS_Project_Report.pdf" target="_blank" class="button">View Proof</a>
-											</div>
-											<div id="project8" class="project-detail-content">
-												<h2>Microstrip Inset Feedline Patch Antenna at 2.4 GHz</h2>
-												<p><b>Project Duration:</b> May 2024 - Jun 2024</p>
-												<p>Designed, simulated and fabricated a 2.4 GHz microstrip patch antenna; validated return loss, bandwidth and far-field gain using HFSS and PCB fabrication techniques.</p>
-												<p><b>Technologies / Methods:</b> HFSS · RF Engineering · PCB Fabrication · Antenna Design</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="documents/WP&A Project Report.pdf" target="_blank" class="button">View Proof</a>
-											</div>
-											<div id="project9" class="project-detail-content">
-												<h2>Headstarter AI Full-Stack Applications</h2>
-												<p><b>Project Duration:</b> Jul 2024 - Sep 2024</p>
-												<p>Built a portfolio website, Flashcard SaaS, pantry-management app and chatbot prototypes using modern web stacks, Firebase, deployment workflows and AI-oriented application patterns.</p>
-												<p><b>Technologies / Methods:</b> React · Next.js · Firebase · AWS EC2 · LLM/RAG Concepts</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_webdevelopment-headstarterai-html-activity-7223114567684395010-Gu2q?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">View Project 1</a>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_headstarterfellows-webdevelopment-fullstack-activity-7225784954461331456-Zn28?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">View Project 2</a>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_projectcompletion-aws-ec2-activity-7230828623635636224-k5fc?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">View Project 3</a>
-												<a href="https://www.linkedin.com/posts/azlaan-ranjha_edtech-saas-ai-activity-7234592314164150272-HkcU?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABrov5QBEGvvCFny84OznIMyNkP8NhCN85A" target="_blank" class="button">View Project 4</a>
-
-											</div>
-											<div id="project10" class="project-detail-content">
-												<h2>Industrial Operations Analytics Practice</h2>
-												<p><b>Project Duration:</b> 2025 - 2026</p>
-												<p>Built operations-analysis capability through Engro/EPCL work and Philips interview preparation: KPI tracking, Excel/Power BI reporting, workflow documentation, stakeholder communication and AI-assisted process improvement.</p>
-												<p><b>Technologies / Methods:</b> Power BI · Excel · KPI Tracking · Workflow Analysis · Communication</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<ul><li>Relevant certifications and proofs can be send selectively upon request.</li></ul>
-
-											</div>
-											<div id="project11" class="project-detail-content">
-												<h2>Edge AI and Embedded Machine Learning Learning Track</h2>
-												<p><b>Project Duration:</b> 2023 - 2024</p>
-												<p>Developed foundational capability in embedded AI through NVIDIA Jetson Nano, Edge Impulse Embedded ML, Raspberry Pi Python programming and Arm Cortex-M coursework.</p>
-												<p><b>Technologies / Methods:</b> Jetson Nano · Edge Impulse · Raspberry Pi · Arm Cortex-M · Embedded ML</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<ul><li>Relevant certifications and proofs can be send selectively upon request.</li></ul>
-
-											</div>
-											<div id="project12" class="project-detail-content">
-												<h2>Core Electrical Engineering Project Archive</h2>
-												<p><b>Project Duration:</b> 2021 - 2025</p>
-												<p>Additional NUST engineering projects include BMS, audio equalizer, FM transmitter, multi-tap transformer, discrete audio amplifier, ALU, PIC18F452 evaluator, power supply and metal detector.</p>
-												<p><b>Technologies / Methods:</b> Circuit Design · Embedded Systems · Power Electronics · PCB Design</p>
-												<ul><li>Focused on reproducible engineering, clear documentation, and measurable technical outputs.</li><li>Selected to support a coherent portfolio around AI/ML, signal processing, embedded systems, industrial automation and biomedical engineering.</li></ul>
-												<ul><li>Relevant certifications and proofs can be send selectively upon request.</li></ul>
-
-											</div>
-									</div>
-								</div>
-							</div>
-						</article>
-												<article id="education">
-							<h4 class="major">Education</h4>
-							<section class="education-section">
-								<div class="institution-header">
-									<img src="images/stuttgart_badge.png" alt="University of Stuttgart" class="institution-logo">
-									<p class="institution-name"><b><br>University of Stuttgart</b></p>
-								</div>
-								<p><strong>Master of Science, Electrical Engineering</strong></p>
-								<p><em>Apr 2026 - Mar 2028</em></p>
-								<p>Specialization: Smart Information Processing - Machine Learning and Signal Processing.</p>
-								<p>Focus areas: detection and pattern recognition, signal processing, data-driven systems, intelligent engineering applications, and research/HiWi-oriented development.</p>
-							</section>
-							<section class="education-section">
-								<div class="institution-header">
-									<img src="images/nust-logo.jpeg" alt="National University of Sciences and Technology (NUST) Logo" class="institution-logo">
-									<p class="institution-name"><b><br>National University of Sciences and Technology (NUST)</b></p>
-								</div>
-								<p><strong>Bachelor of Electrical Engineering</strong></p>
-								<p><em>Nov 2021 - Jun 2025</em></p>
-								<p>Final CGPA: 3.16 / 4.00. Degree awarded on 06 June 2025.</p>
-								<p>Relevant coursework and projects: Digital Signal Processing, Machine Learning, Computer Vision, Control Systems, Power Electronics, Communication Systems, Industrial Control Systems, FPGA/microcontroller systems, ECG/EEG signal processing, and embedded systems.</p>
-							</section>
-							<section class="education-section">
-								<div class="institution-header">
-									<img src="images/beaconhouse-logo.jpeg" alt="Beaconhouse Logo" class="institution-logo">
-									<p class="institution-name"><b><br>Beaconhouse</b></p>
-								</div>
-								<p><strong>O Levels and A Levels</strong></p>
-								<p><em>School / College Education</em></p>
-								<p>Academic scholarships and leadership activities; kept concise to prioritize current engineering and research profile.</p>
-							</section>
-						</article>
-
-						<article id="contactme">
-							<h2 class="major">Contact Me</h2>
-							<p>For working-student roles, HiWi opportunities, collaborations, or technical discussions, you can reach me through LinkedIn, GitHub, or the contact form below.</p>
-
-							<form id="contact-form">
-								<div class="fields">
-									<div class="field half first">
-										<label for="name">Name</label>
-										<input type="text" name="from_name" id="name" required />
-									</div>
-
-									<div class="field half">
-										<label for="email">Email</label>
-										<input type="email" name="reply_to" id="email" required />
-									</div>
-
-									<div class="field">
-										<label for="subject">Subject</label>
-										<input type="text" name="subject" id="subject" required />
-									</div>
-
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="6" required></textarea>
-									</div>
-								</div>
-
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" class="primary" /></li>
-								</ul>
-							</form>
-						</article>
-					</div>
-
-				<!-- Footer -->
-				<footer id="footer">
-					<p class="copyright">&copy; Azlaan Ranjha</p>
-					<div class="social-icons">
-						<a href="https://www.linkedin.com/in/azlaan-ranjha/" target="_blank" class="social-icon">
-							<img src="images/linkedin-logo-white.jpg" alt="LinkedIn">
-						</a>
-						<a href="https://www.kaggle.com/azlaanranjha" target="_blank" class="social-icon">
-							<img src="images/kaggle-logo-white.png" alt="Kaggle">
-						</a>
-						<a href="https://github.com/Azlaan20" target="_blank" class="social-icon">
-							<img src="images/github-logo-white.png" alt="GitHub">
-						</a>
-						<a href = "https://leetcode.com/u/azlaanranjha15/" target="_blank" class="social-icon">
-							<img src="images/leetcode-logo-white.png" alt="LeetCode">
-						</a>
-					</div>
-				</footer>
-				
-			</div>
-
-		<!-- BG -->
-			<div id="bg"></div>
-
-		<!-- Scripts -->
-			<script src="assets/js/experiences.js"></script>
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-			<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-			<script src="assets/js/contactme.js"></script>
-
-			<script src="assets/js/project.js"></script>
-	</body>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
 </html>
