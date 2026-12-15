@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import { profile } from '../data/profile';
 import { u } from '../lib/util';
 ---
-<Base title="Contact" description="Contact Azlaan Ranjha about Werkstudent, HiWi or internship roles in signal processing, state estimation and automotive sensing in the Stuttgart region." current="">
+<Base title="Contact" description="Contact Azlaan Ranjha about technical Werkstudent and HiWi roles in signal processing, state estimation and autonomous systems in the Stuttgart region." current="">
   <PageHead title="Contact" lede={profile.availability} crumbs={[{ href: 'contact/', label: 'Contact' }]} />
   <section class="section">
     <div class="wrap cgrid">
@@ -20,7 +20,7 @@ import { u } from '../lib/util';
           <button class="btn primary" type="submit">Send message</button>
           <p class="status" role="status" aria-live="polite" data-status></p>
         </div>
-        <p class="small muted">Your name, email and message are sent once through EmailJS to my inbox and are not stored on this site. No cookies or analytics are used.</p>
+        <p class="small muted">When you send the form, your name, email address, subject and message are transmitted to EmailJS (EmailJS Pte. Ltd.), a third-party service that processes them to deliver the message to my inbox and keeps request metadata and message history under its own <a href="https://www.emailjs.com/legal/privacy-policy/">privacy policy</a>. This site itself stores nothing, sets no cookies and uses no analytics. If you prefer not to use the form, write to me on LinkedIn.</p>
       </form>
       <aside class="other">
         <h2>Other ways to reach me</h2>
@@ -42,18 +42,19 @@ import { u } from '../lib/util';
   const form = document.querySelector('[data-form]') as HTMLFormElement;
   const status = document.querySelector('[data-status]') as HTMLElement;
   const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+  // EmailJS is bundled with the site (no CDN request). If loading fails, the
+  // cached promise is cleared so the next attempt retries instead of reusing
+  // the rejection.
   let lib: Promise<any> | null = null;
   function loadLib() {
-    if (!lib) lib = new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-      s.onload = () => { (window as any).emailjs.init({ publicKey: PUBLIC_KEY }); res((window as any).emailjs); };
-      s.onerror = rej;
-      document.head.appendChild(s);
-    });
+    if (!lib) {
+      lib = import('@emailjs/browser')
+        .then((m) => { const ej = (m as any).default ?? m; ej.init({ publicKey: PUBLIC_KEY }); return ej; })
+        .catch((err) => { lib = null; throw err; });
+    }
     return lib;
   }
-  form.addEventListener('focusin', () => loadLib(), { once: true });
+  form.addEventListener('focusin', () => { loadLib().catch(() => {}); }, { once: true });
   function last(): number { try { return Number(sessionStorage.getItem('sent') || 0); } catch { return 0; } }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
