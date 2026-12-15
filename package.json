@@ -13,7 +13,7 @@
     "assets": "python3 scripts/make-assets.py"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
+    "@emailjs/browser": "^4.4.1",
     "astro": "^7.5.1",
     "d3-geo": "^3.1.2",
     "three": "^0.187.0",
@@ -24,9 +24,14 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.8",
     "@axe-core/playwright": "^4.14.1",
+    "@types/d3-geo": "^3.1.1",
     "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
     "playwright-core": "^1.66.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

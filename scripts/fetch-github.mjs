@@ -5,7 +5,7 @@
 // from the environment and never written to the output.
 // If the API is unreachable or rate-limited, the previous snapshot is kept so
 // that builds never fail because of GitHub.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -45,7 +45,7 @@ async function paginate(url) {
 }
 
 async function main() {
-  let overrides = { hidden: [], featured: [], notes: {} };
+  let overrides = { hidden: [], featured: [], notes: {}, contributions: [] };
   try { overrides = JSON.parse(await readFile(OVERRIDES, 'utf8')); } catch {}
 
   const user = (await get(`${API}/users/${USER}`)).data;
@@ -104,7 +104,15 @@ async function main() {
     repos: list,
     commitWeeks: weeks,
   };
-  await writeFile(OUT, JSON.stringify(snapshot, null, 2) + '\n');
+  // Never replace a good snapshot with an empty or malformed one.
+  if (!Array.isArray(list) || list.length === 0) throw new Error('API returned no public repositories');
+  for (const r of list) {
+    if (!r.name || !r.url || Number.isNaN(Date.parse(r.pushed))) throw new Error(`Malformed repository record: ${r.name}`);
+  }
+  snapshot.source = 'GitHub REST API via scripts/fetch-github.mjs';
+  const tmp = OUT + '.tmp';
+  await writeFile(tmp, JSON.stringify(snapshot, null, 2) + '\n');
+  await rename(tmp, OUT); // atomic replace
   console.log(`github.json: ${list.length} repositories, ${Object.values(weeks).reduce((a, b) => a + b, 0)} commits in the last year`);
 }
 

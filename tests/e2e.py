@@ -31,7 +31,9 @@ checked = set()
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for width in (1440, 390):
-        ctx = b.new_context(viewport={'width': width, 'height': 900})
+        # Desktop pass injects axe-core, which the site's CSP would block, so it bypasses CSP;
+        # the mobile pass keeps CSP on and records any violation as a console error.
+        ctx = b.new_context(viewport={'width': width, 'height': 900}, bypass_csp=(width == 1440))
         pg = ctx.new_page()
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -61,7 +63,8 @@ with sync_playwright() as p:
         ctx.close()
 
     # interactions
-    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    pg = b.new_context(viewport={'width': 1280, 'height': 900}, accept_downloads=True).new_page()
+    pg.on('console', lambda m: report.setdefault('interaction_console', []).append(m.text) if m.type == 'error' else None)
     pg.goto(SITE + 'projects/?cat=Biomedical'); pg.wait_for_timeout(300)
     report['interactions']['projects_cat_param'] = pg.inner_text('[data-count]')
     pg.goto(SITE + 'projects/'); pg.fill('input[name=q]', 'kalman'); pg.wait_for_timeout(200)
@@ -81,6 +84,48 @@ with sync_playwright() as p:
     report['interactions']['contact_empty_submit'] = pg.inner_text('[data-status]')
     st, _ = fetch(SITE + 'does-not-exist/')
     report['interactions']['unknown_url_status'] = st
+    # focus pathway filter
+    pg.goto(SITE + 'projects/?focus=biomedical'); pg.wait_for_timeout(300)
+    report['interactions']['projects_focus_biomedical'] = pg.inner_text('[data-count]')
+    # old SIPGA URL redirects to the corrected page
+    pg.goto(SITE + 'research/astar-cardiac-mri/'); pg.wait_for_timeout(1500)
+    report['interactions']['old_sipga_url_redirects_to'] = pg.url.split('headstarterai.github.io')[-1]
+    # Holter gallery: every image decodes
+    pg.goto(SITE + 'projects/holter-monitor/')
+    pg.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); pg.wait_for_timeout(1500)
+    report['interactions']['holter_images_loaded'] = pg.evaluate("(() => { const a=[...document.querySelectorAll('main img')]; return a.filter(i=>i.complete&&i.naturalWidth>0).length + ' of ' + a.length })()")
+    # CSV export from each lab demo
+    for slug in ['kalman-tracker', 'fmcw-radar', 'filter-designer', 'pid-motor']:
+        pg.goto(SITE + f'lab/{slug}/'); pg.wait_for_timeout(1200)
+        with pg.expect_download() as d:
+            pg.click('[data-export]')
+        path = d.value.path(); txt = open(path).read()
+        report['interactions'][f'csv_{slug}'] = f"{d.value.suggested_filename}: {len([l for l in txt.splitlines() if l and not l.startswith('#')]) - 1} rows, {len([l for l in txt.splitlines() if l.startswith('#')])} parameter lines"
+    # PID instability is reported, not crashed
+    pg.goto(SITE + 'lab/pid-motor/'); pg.wait_for_timeout(600)
+    pg.uncheck('input[name=sat]')
+    for name, val in (('kp', '10'), ('ki', '300'), ('kd', '0')):
+        pg.fill(f'input[name={name}]', val); pg.dispatch_event(f'input[name={name}]', 'input')
+    pg.wait_for_timeout(400)
+    report['interactions']['pid_extreme_gains'] = pg.inner_text('[data-stat=over]') + ' / warning shown: ' + str(pg.is_visible('[data-warn]'))
+    # contact form: first module load fails, retry succeeds; EmailJS API call is intercepted (no email is sent)
+    ctx2 = b.new_context(); pc = ctx2.new_page(); state = {'failed': 0, 'api': 0}
+    import glob
+    ej = [os.path.basename(f) for f in glob.glob(os.path.join(ROOT, '..', 'dist', '_astro', '*.js')) if 'emailjs' in open(f, errors='ignore').read() and 'sendForm' in open(f, errors='ignore').read()]
+    def chunk(route):
+        if state['failed'] == 0 and any(route.request.url.endswith(n) for n in ej):
+            state['failed'] = 1; return route.abort()
+        return route.continue_()
+    pc.route('**/_astro/*.js', chunk)
+    pc.route('https://api.emailjs.com/**', lambda r: (state.__setitem__('api', state['api'] + 1), r.fulfill(status=200, body='OK'))[1])
+    pc.goto(SITE + 'contact/'); pc.wait_for_timeout(500)
+    pc.fill('input[name=from_name]', 'Test'); pc.fill('input[name=reply_to]', 'test@example.com'); pc.fill('input[name=subject]', 'Test'); pc.fill('textarea[name=message]', 'Retry test')
+    pc.wait_for_timeout(500)
+    pc.click('button[type=submit]'); pc.wait_for_timeout(1500)
+    first = pc.inner_text('[data-status]')
+    pc.click('button[type=submit]'); pc.wait_for_timeout(2000)
+    report['interactions']['contact_retry'] = {'module_load_failed_first': bool(state['failed']), 'first_status': first, 'second_status': pc.inner_text('[data-status]'), 'emailjs_api_calls_intercepted': state['api']}
+    ctx2.close()
     b.close()
 
 os.makedirs(os.path.join(ROOT, 'results'), exist_ok=True)

@@ -1,8 +1,29 @@
 {
-  "hidden": ["linedesk", "it-cert-automation-practice", "ws-eng-conduit-ai-assessment"],
-  "featured": ["fmcw-radar-pipeline", "vehicle-state-estimation", "battery-soc-estimation", "Computer_Vision_Project", "DSP_Semester_Project", "Arduino_Self_Driving_Car"],
+  "hidden": [
+    "linedesk",
+    "it-cert-automation-practice",
+    "ws-eng-conduit-ai-assessment"
+  ],
+  "featured": [
+    "fmcw-radar-pipeline",
+    "vehicle-state-estimation",
+    "battery-soc-estimation",
+    "Computer_Vision_Project",
+    "DSP_Semester_Project",
+    "Arduino_Self_Driving_Car"
+  ],
   "notes": {
     "headstarterai.github.io": "Source of this website.",
     "Azlaan20": "Profile README."
-  }
+  },
+  "contributions": [
+    {
+      "repo": "linedesk/linedesk",
+      "number": 214,
+      "title": "feat(web): open matching inbox calls from Insights",
+      "url": "https://github.com/linedesk/linedesk/pull/214",
+      "state": "open, not merged",
+      "checked": "2026-12-15"
+    }
+  ]
 }
