@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+tests/results/*.json
+!tests/results/e2e.json
+.env
+.env.*

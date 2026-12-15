@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { research, reports } from '../../data/content';
+import { u, file } from '../../lib/util';
+---
+<Base title="Research" description="Research by Azlaan Ranjha: an arXiv preprint on neural-network ECG classification for a wireless Holter monitor, an A*STAR research attachment, and published course reports." current="research/">
+  <PageHead title="Research" lede="A first-author preprint, a funded research attachment and eight technical reports. Each is labelled with its real status." crumbs={[{ href: 'research/', label: 'Research' }]} />
+  <section class="section">
+    <div class="wrap">
+      <ol class="rlist">
+        {research.map((r) => (
+          <li>
+            <a href={u(`research/${r.slug}/`)}>
+              <span class="r-meta"><span class="r-kind">{r.kind}</span><span>{r.date}</span></span>
+              <span class="r-title">{r.title}</span>
+              <span class="r-venue">{r.venue}. {r.authors}.</span>
+              <span class="r-status">{r.status}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Technical reports</h2>
+        <p>Team reports from NUST courses, published as PDFs with document metadata removed. Each links to its project page.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Report</th><th scope="col">Course</th><th scope="col">Date</th><th scope="col">Files</th></tr></thead>
+          <tbody>
+            {reports.map((r) => (
+              <tr>
+                <td><a href={u(`projects/${r.project}/`)}>{r.title}</a></td>
+                <td>{r.course}</td>
+                <td>{r.date}</td>
+                <td><a href={file(r.file)}>PDF</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .rlist { list-style: none; margin: 0; padding: 0; }
+  .rlist li { margin: 0; border-top: 1px solid var(--line); }
+  .rlist li:last-child { border-bottom: 1px solid var(--line); }
+  .rlist a { display: grid; gap: 0.4rem; padding: 1.8rem 0; text-decoration: none; max-width: 80ch; }
+  .r-meta { display: flex; gap: 1rem; font-size: var(--step--1); color: var(--ink-2); }
+  .r-kind { color: var(--cobalt-ink); font-weight: 650; }
+  .r-title { font-size: var(--step-2); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+  .rlist a:hover .r-title { color: var(--cobalt-ink); }
+  .r-venue { color: var(--ink-2); }
+  .r-status { font-size: var(--step--1); color: var(--amber-ink); font-weight: 600; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  th, td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
+  th { background: var(--paper-2); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+</style>

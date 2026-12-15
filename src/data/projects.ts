@@ -1,0 +1,631 @@
+// Projects. Sources: GitHub repositories, LinkedIn projects, NUST course reports
+// in /documents, and the CV. Results are copied from each repository's
+// docs/figures/results.json or from the report; nothing is estimated here.
+export type ProjectType =
+  | 'Independent'
+  | 'Final-year team project'
+  | 'Course team project'
+  | 'Course project'
+  | 'Fellowship'
+  | 'Competition team'
+  | 'Guided training';
+
+export type Category =
+  | 'Signal processing'
+  | 'State estimation'
+  | 'Radar and sensing'
+  | 'Control'
+  | 'Embedded systems'
+  | 'Power and energy'
+  | 'RF and communications'
+  | 'Biomedical'
+  | 'Computer vision'
+  | 'Analog electronics'
+  | 'Digital design'
+  | 'Software';
+
+export interface Media {
+  src: string; // relative to /media/projects/<slug>/
+  alt: string;
+  caption: string;
+  kind: 'photo' | 'plot' | 'schematic' | 'screenshot' | 'simulation';
+}
+
+export interface Project {
+  slug: string;
+  title: string;
+  short: string;
+  summary: string;
+  year: number;
+  period: string;
+  type: ProjectType;
+  categories: Category[];
+  tech: string[];
+  status: 'Complete' | 'Ongoing';
+  featured?: boolean;
+  flagship?: boolean;
+  org?: string;
+  team?: string;
+  contribution: string;
+  problem?: string;
+  approach?: string[];
+  pipeline?: string[];
+  results?: { value: string; label: string }[];
+  limitations?: string[];
+  links?: { label: string; href: string }[];
+  media?: Media[];
+  cover?: string;
+  evidence: 'Code and reproducible figures' | 'Code' | 'Report with photos' | 'Report' | 'Live demo and code' | 'Description only';
+}
+
+const GH = 'https://github.com/Azlaan20/';
+
+export const projects: Project[] = [
+  {
+    slug: 'fmcw-radar-pipeline',
+    title: 'FMCW MIMO radar: raw ADC data to object tracks',
+    short: 'A 77 GHz TDM-MIMO automotive radar chain built from the beat signal up to a multi-target tracker.',
+    summary:
+      'A Python implementation of the complete processing chain of an automotive radar: IF-signal simulation with extended targets, range-Doppler processing, CA- and OS-CFAR detection, angle estimation on the virtual array with TDM Doppler compensation, DBSCAN clustering and a Doppler-aided EKF tracker scored with OSPA.',
+    year: 2026,
+    period: 'December 2026',
+    type: 'Independent',
+    categories: ['Radar and sensing', 'Signal processing', 'State estimation'],
+    tech: ['Python', 'NumPy', 'SciPy', 'pytest', 'GitHub Actions'],
+    status: 'Complete',
+    featured: true,
+    flagship: true,
+    org: 'Independent, during M.Sc. at the University of Stuttgart',
+    contribution: 'Sole author: signal model, every processing stage, tests and evaluation.',
+    problem:
+      'A radar data sheet lists resolution and range, but whether a detection chain actually meets them depends on the threshold logic, the MIMO timing and the tracker. The aim was to build each stage, then check it against theory instead of eyeballing plots.',
+    approach: [
+      'Simulated the de-chirped IF signal of a 77 GHz chirp sequence with 2 TX and 4 RX antennas (8 virtual channels) and extended targets made of several scatterers.',
+      'Range and Doppler FFTs with windowing, then cell-averaging and ordered-statistic CFAR. False-alarm rate and detection probability were measured by Monte Carlo and compared with the closed-form expressions.',
+      'Corrected the phase error that time-division multiplexing introduces for moving targets before angle FFT on the virtual array.',
+      'Clustered detections with DBSCAN and tracked them with an EKF that uses radial velocity as a measurement. Scored against ground truth with the OSPA metric.',
+    ],
+    pipeline: ['IF signal', 'Range FFT', 'Doppler FFT', 'CFAR', 'TDM phase fix', 'Angle FFT', 'DBSCAN', 'Doppler EKF'],
+    results: [
+      { value: '0.005', label: 'largest gap between measured CA-CFAR detection probability and theory' },
+      { value: '7.24° → 0.09°', label: 'azimuth error of a 10 m/s target before and after TDM Doppler compensation' },
+      { value: '100 % vs 0 %', label: 'OS-CFAR vs CA-CFAR detection of a weak target 23 dB below its neighbour' },
+      { value: '1.29 m', label: 'OSPA of the Doppler-aided EKF, against 1.38 m for a position-only filter' },
+    ],
+    limitations: [
+      'All data is simulated. The model has no multipath, antenna coupling or hardware phase noise, so real sensor data would need calibration first.',
+      'The tracker uses nearest-neighbour association, which is fine for the tested scenes but not for dense traffic.',
+    ],
+    links: [{ label: 'Source code', href: GH + 'fmcw-radar-pipeline' }],
+    media: [
+      { src: 'birdseye-tracks.webp', alt: 'Bird’s-eye plot of three vehicle tracks with radar detections and estimated paths', caption: 'Estimated tracks against ground truth for three extended targets.', kind: 'plot' },
+      { src: 'range-doppler.webp', alt: 'Range-Doppler map with bright target returns and CFAR detections marked', caption: 'Range-Doppler map with CFAR detections.', kind: 'plot' },
+      { src: 'cfar-pd-vs-snr.webp', alt: 'Detection probability against SNR for CA- and OS-CFAR with theory curves', caption: 'Measured detection probability follows the theoretical curves.', kind: 'plot' },
+      { src: 'tdm-angle-error.webp', alt: 'Angle error against target velocity with and without TDM compensation', caption: 'TDM Doppler compensation removes the velocity-dependent angle bias.', kind: 'plot' },
+      { src: 'ospa.webp', alt: 'OSPA distance over time for two trackers', caption: 'OSPA distance over the scenario.', kind: 'plot' },
+    ],
+    cover: 'birdseye-tracks.webp',
+    evidence: 'Code and reproducible figures',
+  },
+  {
+    slug: 'vehicle-state-estimation',
+    title: 'Vehicle state and road-friction estimation (EKF vs UKF)',
+    short: 'Sideslip, yaw rate, gyro bias and tyre-road friction for a Formula Student car from standard sensors.',
+    summary:
+      'EKF and UKF estimators built on a nonlinear single-track model with Pacejka Magic-Formula tyres. They fuse IMU, wheel speeds, steering angle and GNSS and estimate the friction coefficient online, with updates gated on tyre excitation.',
+    year: 2026,
+    period: 'December 2026',
+    type: 'Independent',
+    categories: ['State estimation', 'Control'],
+    tech: ['Python', 'NumPy', 'SciPy', 'pytest', 'GitHub Actions'],
+    status: 'Complete',
+    featured: true,
+    flagship: true,
+    org: 'Independent, during M.Sc. at the University of Stuttgart',
+    contribution: 'Sole author: vehicle and tyre model, both filters, Monte Carlo evaluation and tests.',
+    problem:
+      'Sideslip angle decides how close a car is to its grip limit, but no affordable sensor measures it. It has to be estimated, and the estimate breaks when the road friction changes and the model does not know.',
+    approach: [
+      'Nonlinear single-track model with Pacejka tyres, simulated through a dry-to-wet transition with realistic accelerometer bias and roll.',
+      'EKF and UKF with friction as a state. The friction update is frozen when the tyres are barely loaded, because then the measurements carry no information about it.',
+      'Tuned with Monte Carlo NEES so the filters report honest uncertainty, then stressed with a GNSS outage and ±20 % tyre-stiffness error.',
+    ],
+    pipeline: ['IMU + wheel speeds', 'Single-track model', 'Pacejka tyres', 'EKF / UKF', 'Excitation gate', 'β, r, μ'],
+    results: [
+      { value: '0.08°', label: 'sideslip RMSE on the wet section with friction estimation (1.44° with fixed friction)' },
+      { value: '0.2 s', label: 'friction estimate convergence after the first wet manoeuvre' },
+      { value: '2.76', label: 'average NEES over 25 Monte Carlo runs, expected value 3' },
+      { value: '0.30°', label: 'sideslip RMSE through a 10 s GNSS outage' },
+    ],
+    limitations: [
+      'Validated in simulation only. A real car adds load transfer, camber and suspension effects that the single-track model ignores.',
+      'Friction is observable only during cornering or braking; on straights the estimate holds its last value by design.',
+    ],
+    links: [{ label: 'Source code', href: GH + 'vehicle-state-estimation' }],
+    media: [
+      { src: 'beta-mu-timeseries.webp', alt: 'Time series of sideslip and friction estimates against truth through a dry-to-wet change', caption: 'Sideslip and friction estimates through a dry-to-wet transition.', kind: 'plot' },
+      { src: 'gnss-outage.webp', alt: 'Sideslip error of three filters during a GNSS outage', caption: 'Behaviour during a 10 s GNSS outage.', kind: 'plot' },
+      { src: 'nees-consistency.webp', alt: 'Average NEES over time with 95 % confidence bounds', caption: 'Monte Carlo NEES stays inside its confidence bounds.', kind: 'plot' },
+    ],
+    cover: 'beta-mu-timeseries.webp',
+    evidence: 'Code and reproducible figures',
+  },
+  {
+    slug: 'battery-soc-estimation',
+    title: 'Li-ion battery SOC estimation: HPPC identification to adaptive EKF',
+    short: 'Identify a 2RC cell model from a pulse test, then estimate state of charge on a fresh and an aged cell.',
+    summary:
+      'A battery-management workflow in Python. A 2RC equivalent-circuit model is identified from a simulated HPPC test, then drives coulomb counting, an EKF, a UKF and an adaptive EKF on a five-hour EV drive cycle with realistic sensor errors.',
+    year: 2026,
+    period: 'December 2026',
+    type: 'Independent',
+    categories: ['State estimation', 'Power and energy'],
+    tech: ['Python', 'NumPy', 'SciPy', 'pytest', 'GitHub Actions'],
+    status: 'Complete',
+    featured: true,
+    flagship: true,
+    org: 'Independent, during M.Sc. at the University of Stuttgart',
+    contribution: 'Sole author: test simulation, parameter identification, four estimators and evaluation.',
+    problem:
+      'State of charge cannot be measured directly. Counting current drifts, and a model-based filter is only as good as its parameters, which change as the cell ages.',
+    approach: [
+      'Simulated an HPPC pulse test and fitted the OCV curve and SOC-dependent R0, R1, τ1, R2, τ2 by nonlinear least squares.',
+      'Ran coulomb counting, EKF and UKF on a drive cycle with current-sensor bias and voltage noise, starting from a 30 % wrong initial SOC.',
+      'Added an adaptive EKF that also estimates resistance growth, and tested all filters on a cell with 10 % less capacity and 50 % more resistance.',
+    ],
+    pipeline: ['HPPC test', 'Least-squares fit', '2RC model', 'EKF / UKF', 'Adaptive EKF', 'SOC ± 3σ'],
+    results: [
+      { value: '5.6 mV', label: 'largest OCV identification error between 10 and 95 % SOC' },
+      { value: '0.10 %', label: 'SOC RMS error of the adaptive EKF on a fresh cell' },
+      { value: '0.25 % vs 1.27 %', label: 'aged-cell SOC RMS error: adaptive EKF against a standard EKF' },
+      { value: '1.52×', label: 'estimated resistance growth, true value 1.50×' },
+    ],
+    limitations: [
+      'Temperature is held constant and the cell data is simulated, so thermal effects and real cell-to-cell spread are not covered.',
+      'R1 and τ1 are identified less precisely (12 % and 19 %) because the pulse test excites the fast branch only briefly.',
+    ],
+    links: [{ label: 'Source code', href: GH + 'battery-soc-estimation' }],
+    media: [
+      { src: 'soc-aged-cell.webp', alt: 'SOC error of four estimators on an aged cell with 3-sigma bounds', caption: 'Aged cell: only the adaptive EKF stays inside its bounds.', kind: 'plot' },
+      { src: 'soc-fresh-cell.webp', alt: 'SOC estimates on a fresh cell converging from a wrong initial guess', caption: 'Fresh cell, starting from a 30 % wrong guess.', kind: 'plot' },
+      { src: 'identification.webp', alt: 'Identified OCV curve and RC parameters against SOC', caption: 'Identified OCV curve and RC parameters.', kind: 'plot' },
+      { src: 'drive-cycle.webp', alt: 'Current and voltage of the five-hour drive cycle', caption: 'Five-hour EV drive cycle used for evaluation.', kind: 'plot' },
+    ],
+    cover: 'soc-aged-cell.webp',
+    evidence: 'Code and reproducible figures',
+  },
+  {
+    slug: 'holter-monitor',
+    title: 'Low-cost wireless Holter monitor for real-time ECG',
+    short: 'Final-year prototype: analog front end, ESP32 sampling and a Python desktop app with live filtering and heart-rate estimation.',
+    summary:
+      'A team prototype for low-cost ECG acquisition and live monitoring. The system combined an analog front end, ESP32 sampling and a Python/PyQt desktop interface for visualisation and recording. It grew out of an earlier study on neural-network ECG classification that became an arXiv preprint.',
+    year: 2025,
+    period: 'September 2024 to June 2025',
+    type: 'Final-year team project',
+    categories: ['Biomedical', 'Embedded systems', 'Signal processing'],
+    tech: ['ESP32', 'Python', 'PyQt', 'Analog front end', 'TensorFlow'],
+    status: 'Complete',
+    featured: true,
+    org: 'NUST College of Electrical and Mechanical Engineering',
+    team: 'Final-year team with Bilal Younas and others, supervised by Ms Sobia Hayee.',
+    contribution: 'Software and signal processing: filtering, R-peak detection, heart-rate estimation and the desktop interface.',
+    problem: 'Conventional Holter monitors are expensive and tie the patient to a recorder that is read out only afterwards.',
+    approach: [
+      'Tested the signal chain in stages, from electrodes and analog front end to ESP32 sampling.',
+      'Implemented filtering, R-peak detection and heart-rate estimation in the Python application.',
+      'Built a PyQt interface for live display and recording.',
+    ],
+    pipeline: ['Electrodes', 'Analog front end', 'ESP32 ADC', 'Wi-Fi link', 'Filtering', 'R-peak detection', 'Heart rate'],
+    results: [
+      { value: 'Working prototype', label: 'live ECG acquisition and heart-rate display, demonstrated at the end of the project' },
+      { value: '88 %', label: 'test accuracy of the neural-network classifier in the earlier preprint study' },
+    ],
+    limitations: [
+      'A student prototype, not a certified medical device; it was not evaluated in a clinical setting.',
+      'The 88 % figure comes from a public dataset in the preprint study, not from recordings made with this hardware.',
+    ],
+    links: [{ label: 'Preprint on arXiv', href: 'https://arxiv.org/abs/2310.13965' }],
+    media: [
+      { src: 'ecg-beat.webp', alt: 'Line plot of one normalised ECG beat from the training dataset', caption: 'One normalised beat from the dataset used in the classification study.', kind: 'plot' },
+    ],
+    cover: 'ecg-beat.webp',
+    evidence: 'Description only',
+  },
+  {
+    slug: 'pose-estimation',
+    title: 'Real-time pose estimation for human-computer interaction',
+    short: 'Webcam gesture interface with MediaPipe landmarks, MiDaS depth and rule-based gesture logic.',
+    summary:
+      'A webcam-based gesture interface in Python. MediaPipe detected 2D body landmarks, MiDaS estimated relative depth, and rule-based logic recognised gestures such as a T-pose and raised hands. OpenCV displayed the camera feed and depth maps, and landmark tracking was compared with SIFT keypoints.',
+    year: 2025,
+    period: 'March to June 2025',
+    type: 'Course team project',
+    categories: ['Computer vision'],
+    tech: ['Python', 'OpenCV', 'MediaPipe', 'MiDaS', 'PyTorch'],
+    status: 'Complete',
+    org: 'NUST, Computer Vision (CS447)',
+    team: 'Two-person team with Adnan Sami.',
+    contribution: 'Shared implementation of the landmark, depth and gesture pipeline and the report.',
+    pipeline: ['Webcam frame', 'MediaPipe landmarks', 'MiDaS depth', 'Gesture rules', 'Overlay'],
+    limitations: ['Gestures are recognised with hand-written rules, so new gestures need new rules rather than training data.'],
+    links: [
+      { label: 'Source code', href: GH + 'Computer_Vision_Project' },
+      { label: 'Project report (PDF)', href: GH + 'Computer_Vision_Project/blob/main/Project_Report.pdf' },
+    ],
+    media: [{ src: 'depth-map.webp', alt: 'Relative depth map of a person in front of a webcam, bright near and dark far', caption: 'MiDaS relative depth of the webcam scene.', kind: 'screenshot' }],
+    cover: 'depth-map.webp',
+    evidence: 'Code',
+  },
+  {
+    slug: 'buck-converter',
+    title: 'Closed-loop control of a buck converter',
+    short: 'Analog PID regulation of a buck converter, designed in SISOTool and tested in hardware.',
+    summary:
+      'A team power-electronics project combining analog PID control, simulation and hardware validation of output-voltage regulation.',
+    year: 2024,
+    period: 'December 2024',
+    type: 'Course team project',
+    categories: ['Power and energy', 'Control', 'Analog electronics'],
+    tech: ['MATLAB', 'Simulink', 'SISOTool', 'Proteus', 'TL494'],
+    status: 'Complete',
+    org: 'NUST',
+    team: 'With Bilal Younas and Rana Abdullah.',
+    contribution: 'Shared design, simulation and hardware testing.',
+    approach: [
+      'Derived the controller transfer function and evaluated closed-loop behaviour in MATLAB SISOTool and Simulink.',
+      'Designed an RC-based analog PID controller and a converter stage with a 150 µH inductor; the TL494 generated the PWM.',
+      'Simulated the converter in Proteus, then built and tested the circuit for regulation and transient response.',
+    ],
+    pipeline: ['Reference', 'Analog PID (RC)', 'TL494 PWM', 'Buck stage, 150 µH', 'Output voltage', 'Feedback divider'],
+    evidence: 'Description only',
+  },
+  {
+    slug: 'risc-fpga',
+    title: 'RISC microcontroller on an FPGA',
+    short: 'A 16-bit Harvard-architecture processor described in HDL and verified with testbenches.',
+    summary:
+      'Design of a 16-bit Harvard-architecture RISC microcontroller inspired by PicoBlaze, described in HDL and verified with Xilinx ISE testbenches.',
+    year: 2024,
+    period: 'December 2024',
+    type: 'Course team project',
+    categories: ['Digital design', 'Embedded systems'],
+    tech: ['Verilog', 'Xilinx ISE', 'FPGA'],
+    status: 'Complete',
+    org: 'NUST, Digital System Design (EE421)',
+    team: 'With Bilal Younas and Rana Abdullah.',
+    contribution: 'Shared datapath design and testbench verification.',
+    pipeline: ['Program memory', 'Instruction decode', 'Register file', 'ALU', 'Data memory', 'I/O ports'],
+    evidence: 'Description only',
+  },
+  {
+    slug: 'dc-motor-pid',
+    title: 'DC motor position control',
+    short: 'Motor identified from measurements, P/PI/PD/PID designed by root locus and run on an Arduino through Simulink.',
+    summary:
+      'Position control of a geared DC motor with encoder feedback. The motor constant was measured, controllers were designed with root locus in SISOTool, and the loop was closed in hardware through an Arduino Uno and an H-bridge driven from Simulink.',
+    year: 2024,
+    period: 'May to June 2024',
+    type: 'Course team project',
+    categories: ['Control', 'Embedded systems'],
+    tech: ['MATLAB', 'Simulink', 'SISOTool', 'Arduino Uno', 'H-bridge'],
+    status: 'Complete',
+    org: 'NUST, Linear Control Systems (EE371)',
+    team: 'Three-person team with Bilal Younas Chaudhary and Rana Abdullah Azhar.',
+    contribution: 'Shared modelling, controller design and hardware testing; co-author of the report.',
+    approach: [
+      'Measured the motor at 24 V and 1 A (23 Ω winding, 87.2 rev/s no-load) to obtain a motor constant of 0.688.',
+      'Calibrated encoder counts to angle and compared P, PI, PD and PID designs by root locus.',
+      'Closed the loop in hardware with PWM from an Arduino Uno through an H-bridge, monitored from Simulink.',
+    ],
+    pipeline: ['Set-point', 'PID', 'PWM (Arduino)', 'H-bridge', 'DC motor', 'Encoder'],
+    links: [{ label: 'Project report (PDF)', href: 'documents/LCS_Project_Report.pdf' }],
+    media: [
+      { src: 'hardware.webp', alt: 'Arduino Uno, motor driver board and geared DC motor wired on a bench', caption: 'Test bench: Arduino Uno, H-bridge and encoder motor.', kind: 'photo' },
+      { src: 'step-response.webp', alt: 'Closed-loop step response settling quickly without overshoot', caption: 'Simulated closed-loop step response.', kind: 'plot' },
+      { src: 'simulink.webp', alt: 'Simulink block diagram of the closed position loop', caption: 'Simulink model used to run the loop.', kind: 'schematic' },
+      { src: 'scope.webp', alt: 'Simulink scope showing measured motor angle rising over time', caption: 'Measured angle on the Simulink scope.', kind: 'screenshot' },
+    ],
+    cover: 'hardware.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'eeg-filtering',
+    title: 'Multichannel EEG filtering and band separation',
+    short: 'Mains-notch and band-pass IIR filters that split recorded EEG into delta to beta bands.',
+    summary:
+      'Processing of a recorded multichannel EEG dataset in MATLAB: power-spectral analysis to find line interference, an IIR notch filter, and fourth-order IIR band-pass filters for the delta, theta, alpha, sigma and beta bands, applied across channels.',
+    year: 2024,
+    period: 'May to June 2024',
+    type: 'Course team project',
+    categories: ['Signal processing', 'Biomedical'],
+    tech: ['MATLAB', 'Signal Processing Toolbox'],
+    status: 'Complete',
+    org: 'NUST, Digital Signal Processing (EE330)',
+    team: 'Three-person team with Bilal Younas Chaudhary and Rana Abdullah Azhar.',
+    contribution: 'Shared filter design and analysis; co-author of the report.',
+    pipeline: ['Raw EEG, 500 Hz', 'Welch PSD', 'IIR notch', 'Band-pass bank', 'δ θ α σ β'],
+    links: [
+      { label: 'Source code', href: GH + 'DSP_Semester_Project' },
+      { label: 'Project report (PDF)', href: 'documents/DSP_Project_Report.pdf' },
+    ],
+    media: [
+      { src: 'notch.webp', alt: 'EEG channel and its spectrum before and after notch filtering', caption: 'One channel before and after the notch filter.', kind: 'plot' },
+      { src: 'filter-bank.webp', alt: 'Magnitude responses of the five band-pass filters and the notch', caption: 'Frequency responses of the designed filters.', kind: 'plot' },
+      { src: 'raw-channel.webp', alt: 'Raw EEG channel with baseline drift', caption: 'Raw channel with baseline drift.', kind: 'plot' },
+    ],
+    cover: 'filter-bank.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'patch-antenna',
+    title: '2.4 GHz inset-fed microstrip patch antenna',
+    short: 'Designed and simulated in HFSS, etched on FR4 and compared against the simulation.',
+    summary:
+      'Design of an inset-fed rectangular patch on 1.6 mm FR4 for 2.4 GHz: analytical dimensions, HFSS simulation of return loss, gain and fields, then PCB fabrication.',
+    year: 2024,
+    period: 'May to June 2024',
+    type: 'Course team project',
+    categories: ['RF and communications'],
+    tech: ['Ansys HFSS', 'FR4 PCB etching'],
+    status: 'Complete',
+    org: 'NUST, Wave Propagation and Antennas',
+    team: 'Course team.',
+    contribution: 'Shared design, simulation and fabrication; co-author of the report.',
+    results: [
+      { value: '≈ 60 MHz', label: 'simulated −10 dB bandwidth around 2.4 GHz' },
+      { value: '2.23 dB', label: 'simulated peak gain, below the 4–5 dBi target' },
+    ],
+    limitations: ['Simulated gain fell short of the 4–5 dBi target, so the design met the bandwidth requirement but not the gain requirement.'],
+    pipeline: ['Target 2.4 GHz', 'Patch dimensions', 'Inset feed match', 'HFSS sweep', 'PCB etch'],
+    links: [{ label: 'Project report (PDF)', href: 'documents/WP&A Project Report.pdf' }],
+    media: [
+      { src: 'fabricated.webp', alt: 'Etched copper patch antenna on a green FR4 board with connector', caption: 'Fabricated antenna on FR4.', kind: 'photo' },
+      { src: 'hfss-model.webp', alt: 'HFSS 3D model of the inset-fed patch', caption: 'HFSS model.', kind: 'simulation' },
+      { src: 's11.webp', alt: 'Return loss S11 against frequency with a dip near 2.4 GHz', caption: 'Simulated return loss.', kind: 'plot' },
+      { src: 'gain-3d.webp', alt: '3D radiation pattern of the patch antenna', caption: 'Simulated 3D gain pattern.', kind: 'simulation' },
+      { src: 'e-field.webp', alt: 'Electric field magnitude across the patch surface', caption: 'Simulated E-field on the patch.', kind: 'simulation' },
+    ],
+    cover: 'fabricated.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'fm-transmitter',
+    title: 'FM transmitter',
+    short: 'Discrete FM transmitter for the 88–108 MHz band, designed, simulated and built on a breadboard.',
+    summary:
+      'The transmitter half of a six-student FM link: a transmitter circuit chosen from textbook designs, component values calculated, simulated in Proteus and built on a breadboard, then checked for carrier frequency and modulation.',
+    year: 2024,
+    period: 'May 2024',
+    type: 'Course team project',
+    categories: ['RF and communications', 'Analog electronics'],
+    tech: ['Proteus', 'Breadboard prototyping', 'Oscilloscope'],
+    status: 'Complete',
+    org: 'NUST, Communication Systems',
+    team: 'Three-student transmitter sub-group.',
+    contribution: 'Shared design, build and testing; co-author of the report.',
+    pipeline: ['Microphone', 'Transistor stage', 'LC tank (air coil, trimmer)', 'FM carrier 88–108 MHz', 'Antenna'],
+    links: [{ label: 'Project report (PDF)', href: 'documents/CS_Project_Report.pdf' }],
+    media: [
+      { src: 'hardware.webp', alt: 'Breadboard FM transmitter next to a phone tuned to an FM station', caption: 'Breadboard transmitter during testing.', kind: 'photo' },
+      { src: 'schematic.webp', alt: 'Proteus schematic of the FM transmitter', caption: 'Proteus schematic.', kind: 'schematic' },
+    ],
+    cover: 'hardware.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'graphic-equalizer',
+    title: 'Five-band graphic equalizer',
+    short: 'Octave band-pass filters at the ISO centre frequencies, run in Simulink with a MATLAB GUI.',
+    summary:
+      'Five one-octave Butterworth band-pass filters at 63 Hz, 250 Hz, 1 kHz, 4 kHz and 16 kHz with ±12 dB gain per band, checked in Simulink and wrapped in a MATLAB GUI for live audio.',
+    year: 2024,
+    period: 'Fall 2023 semester (report February 2024)',
+    type: 'Course team project',
+    categories: ['Signal processing'],
+    tech: ['MATLAB', 'Simulink', 'App Designer'],
+    status: 'Complete',
+    org: 'NUST, Signals and Systems',
+    team: 'Course team.',
+    contribution: 'Shared filter design and GUI; author of the report file.',
+    pipeline: ['Audio in', '5 octave filters', 'Band gains ±12 dB', 'Sum', 'Audio out'],
+    links: [
+      { label: 'Project report (PDF)', href: 'documents/S&S_Project_Report.pdf' },
+      { label: 'Signals and Systems labs', href: GH + 'Signals-and-Systems' },
+    ],
+    media: [
+      { src: 'gui.webp', alt: 'MATLAB GUI with five gain sliders, input and output waveforms and frequency response', caption: 'Equalizer GUI.', kind: 'screenshot' },
+      { src: 'filter-bank.webp', alt: 'Combined frequency response of the five octave band-pass filters', caption: 'Combined response of the filter bank.', kind: 'plot' },
+      { src: 'simulink.webp', alt: 'Simulink model with five parallel filter branches feeding a speaker block', caption: 'Simulink model.', kind: 'schematic' },
+    ],
+    cover: 'gui.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'audio-amplifier',
+    title: 'Discrete audio amplifier',
+    short: 'Microphone-to-speaker amplifier from discrete transistors only, no op-amps allowed.',
+    summary:
+      'A three-stage 2N3904 pre-amplifier followed by a Class AB TIP122/TIP127 power stage, designed for 1–3 W into 8 Ω, 100 Hz to 12 kHz and an overall gain of 60 dB.',
+    year: 2024,
+    period: 'Fall 2023 semester (report January 2024)',
+    type: 'Course team project',
+    categories: ['Analog electronics'],
+    tech: ['Proteus', 'BJT design', 'Breadboard prototyping'],
+    status: 'Complete',
+    org: 'NUST, Electrical Devices and Circuits (EE313)',
+    team: 'Course team.',
+    contribution: 'Shared stage design, simulation and build; co-author of the report.',
+    pipeline: ['Condenser mic', 'Pre-amp stage 1', 'Stage 2', 'Stage 3', 'Class AB output', '8 Ω speaker'],
+    links: [{ label: 'Project report (PDF)', href: 'documents/ECD_Project_Report.pdf' }],
+    media: [
+      { src: 'hardware.webp', alt: 'Breadboard with transistors, capacitors, potentiometers and a heat sink', caption: 'Breadboard build with heat-sunk output stage.', kind: 'photo' },
+      { src: 'schematic.webp', alt: 'Proteus schematic of the multi-stage amplifier', caption: 'Proteus schematic.', kind: 'schematic' },
+      { src: 'frequency-response.webp', alt: 'Simulated frequency response on a Proteus graph', caption: 'Simulated frequency response.', kind: 'screenshot' },
+    ],
+    cover: 'hardware.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'battery-management-system',
+    title: 'Battery management system for a 12 V Li-ion pack',
+    short: 'Arduino-based monitoring, balancing and protection for a three-cell pack.',
+    summary:
+      'Monitoring and balancing of three Li-ion cells: voltage and current sensing, relay-based balancing driven by voltage differences, an LCD readout and cut-off on over-temperature or over-current.',
+    year: 2024,
+    period: 'November 2023 to January 2024',
+    type: 'Course team project',
+    categories: ['Power and energy', 'Embedded systems'],
+    tech: ['Arduino', 'ACS712', 'Relays', 'Proteus'],
+    status: 'Complete',
+    org: 'NUST, Instrumentation and Measurements (EE383)',
+    team: 'Course team.',
+    contribution: 'Shared sensing, firmware and testing; co-author of the report.',
+    pipeline: ['3 Li-ion cells', 'Voltage / current sensing', 'Arduino', 'Relay balancing', 'Protection cut-off', 'LCD'],
+    links: [{ label: 'Project report (PDF)', href: 'documents/I&M Project Report.pdf' }],
+    media: [
+      { src: 'hardware.webp', alt: 'Breadboard BMS prototype with relay module, Arduino and LCD', caption: 'Working prototype with relay bank and LCD.', kind: 'photo' },
+      { src: 'schematic.webp', alt: 'Proteus schematic of the sensing and balancing circuit', caption: 'Proteus schematic of the sensing stage.', kind: 'schematic' },
+      { src: 'lcd-sim.webp', alt: 'Proteus simulation of Arduino driving an LCD', caption: 'LCD readout in simulation.', kind: 'simulation' },
+    ],
+    cover: 'hardware.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'transformer',
+    title: 'Tapped single-phase transformer',
+    short: 'A 48 VA, 12 V to 24 V transformer with taps at 8, 16 and 24 V, wound by hand.',
+    summary:
+      'Design and construction of a single-phase transformer: turns-per-volt and core-area calculations for 12 V primary, 24 V secondary at 2 A (48 VA), with extra taps at 8 V and 16 V.',
+    year: 2024,
+    period: 'Fall 2023 semester (report January 2024)',
+    type: 'Course team project',
+    categories: ['Power and energy'],
+    tech: ['Transformer design', 'Hand winding'],
+    status: 'Complete',
+    org: 'NUST, Electrical Machines (EE260)',
+    team: 'Course team.',
+    contribution: 'Shared calculations and winding; co-author of the report.',
+    pipeline: ['12 V primary', 'Laminated core', 'Secondary taps', '8 / 16 / 24 V'],
+    links: [{ label: 'Project report (PDF)', href: 'documents/EM_Project_Report.pdf' }],
+    media: [{ src: 'hardware.webp', alt: 'Hand-wound transformer on a laminated core with lead wires', caption: 'The finished transformer.', kind: 'photo' }],
+    cover: 'hardware.webp',
+    evidence: 'Report with photos',
+  },
+  {
+    slug: 'pic18-embedded-system',
+    title: 'PIC18F452 multi-function embedded system',
+    short: 'Keypad and LCD system with a calculator, two-player Tic-Tac-Toe, PWM waveforms and a PIN lock.',
+    summary:
+      'Firmware for a PIC18F452 board with keypad and LCD: arithmetic, a two-player Tic-Tac-Toe game, waveform generation by PWM and filtering, and a four-digit PIN lock, written in Embedded C.',
+    year: 2024,
+    period: '2024',
+    type: 'Course project',
+    categories: ['Embedded systems'],
+    tech: ['Embedded C', 'PIC18F452', 'MikroC Pro', 'MPLAB X'],
+    status: 'Complete',
+    org: 'NUST',
+    contribution: 'Firmware and testing.',
+    pipeline: ['Keypad', 'PIC18F452', 'Mode logic', 'LCD / PWM out'],
+    evidence: 'Description only',
+  },
+  {
+    slug: 'line-follower',
+    title: 'Line-follower robot',
+    short: 'Arduino robot with a sensor array that qualified in the first round of the NERC “Ready to Race” event.',
+    summary:
+      'An Arduino line follower with an IR sensor array and motor driver, built for the National Engineering Robotics Contest (NERC) “Ready to Race” category, where it qualified in the first round.',
+    year: 2023,
+    period: '2023',
+    type: 'Competition team',
+    categories: ['Embedded systems', 'Control'],
+    tech: ['Arduino', 'IR sensor array', 'Motor driver'],
+    status: 'Complete',
+    team: 'With Laiba Jabbar and Muneeb Arshad.',
+    contribution: 'Shared build and firmware.',
+    pipeline: ['IR array', 'Error from line', 'Steering control', 'Motor driver'],
+    links: [{ label: 'Source code and videos', href: GH + 'Arduino_Self_Driving_Car' }],
+    evidence: 'Code',
+  },
+  {
+    slug: 'pantry-tracker',
+    title: 'PantryTracker',
+    short: 'Next.js and Firestore inventory app with live updates and search.',
+    summary: 'A pantry inventory app built during the Headstarter AI fellowship: add, edit, search and organise items with live Firestore updates and a Material UI interface.',
+    year: 2024,
+    period: 'August 2024',
+    type: 'Fellowship',
+    categories: ['Software'],
+    tech: ['Next.js', 'React', 'Firebase', 'Material UI'],
+    status: 'Complete',
+    org: 'Headstarter AI',
+    contribution: 'Sole developer.',
+    links: [
+      { label: 'Live demo', href: 'https://pantry-tracker-app-ruddy.vercel.app' },
+      { label: 'Source code', href: GH + 'pantryTracker_app' },
+    ],
+    evidence: 'Live demo and code',
+  },
+  {
+    slug: 'flashcard-saas',
+    title: 'AI flashcard generator',
+    short: 'Generates study cards from pasted text, with saved decks per user.',
+    summary: 'A Next.js app from the Headstarter AI fellowship that turns pasted text into flashcards and stores decks in Firebase.',
+    year: 2024,
+    period: 'August to September 2024',
+    type: 'Fellowship',
+    categories: ['Software'],
+    tech: ['Next.js', 'React', 'Firebase'],
+    status: 'Complete',
+    org: 'Headstarter AI',
+    contribution: 'Sole developer.',
+    links: [
+      { label: 'Live demo', href: 'https://flashcard-saas-alpha-one.vercel.app' },
+      { label: 'Source code', href: GH + 'flashcard_saas' },
+    ],
+    evidence: 'Live demo and code',
+  },
+  {
+    slug: 'customer-support-chatbot',
+    title: 'Customer support chatbot',
+    short: 'Conversational support interface prototype in Next.js.',
+    summary: 'A Headstarter AI fellowship prototype of a conversational support interface. I worked on the chat interface and message flow.',
+    year: 2024,
+    period: 'August 2024',
+    type: 'Fellowship',
+    categories: ['Software'],
+    tech: ['Next.js', 'React', 'Firebase'],
+    status: 'Complete',
+    org: 'Headstarter AI',
+    contribution: 'Chat interface and message flow.',
+    links: [{ label: 'Source code', href: GH + 'customer-support-chatbot' }],
+    evidence: 'Code',
+  },
+];
+
+// Guided exercises from 2023 internships and online courses. Listed for
+// completeness; they are training work on supplied datasets, not original projects.
+export const archive: { title: string; context: string; year: number; tech: string }[] = [
+  { title: 'Rule-based chatbot', context: 'CodSoft AI internship', year: 2023, tech: 'Python' },
+  { title: 'Movie recommendation system', context: 'CodSoft AI internship', year: 2023, tech: 'Python, pandas' },
+  { title: 'Face detection and recognition', context: 'CodSoft AI internship', year: 2023, tech: 'OpenCV' },
+  { title: 'Tic-Tac-Toe with minimax search', context: 'CodSoft AI internship', year: 2023, tech: 'Python' },
+  { title: 'Movie-genre classification', context: 'CodSoft ML internship', year: 2023, tech: 'scikit-learn, TF-IDF' },
+  { title: 'SMS spam detection', context: 'CodSoft ML internship', year: 2023, tech: 'scikit-learn' },
+  { title: 'Customer churn prediction', context: 'CodSoft ML internship', year: 2023, tech: 'scikit-learn' },
+  { title: 'Credit-card fraud detection', context: 'CodSoft ML internship', year: 2023, tech: 'scikit-learn' },
+  { title: 'Mask detection', context: 'CodeClause AI internship', year: 2023, tech: 'TensorFlow, OpenCV' },
+  { title: 'Customer-behaviour analysis', context: 'Quantium virtual programme', year: 2023, tech: 'Python, pandas' },
+  { title: 'Disaster risk monitoring from satellite imagery', context: 'NVIDIA DLI course', year: 2023, tech: 'Deep learning' },
+  { title: 'Video AI applications on Jetson Nano', context: 'NVIDIA DLI course', year: 2023, tech: 'Jetson, DeepStream' },
+  { title: 'Machine learning capstone', context: 'IBM course', year: 2023, tech: 'Python' },
+  { title: 'Embedded machine learning', context: 'Edge Impulse course', year: 2024, tech: 'TinyML' },
+  { title: 'Raspberry Pi and Python', context: 'UC Irvine course', year: 2024, tech: 'Raspberry Pi' },
+  { title: 'Siemens TIA Portal PLC, HMI and SCADA', context: 'Professional training', year: 2023, tech: 'TIA Portal' },
+  { title: 'Signals and Systems lab series (14 labs)', context: 'NUST coursework', year: 2023, tech: 'MATLAB' },
+];
+
+export const allCategories: Category[] = [
+  'Signal processing', 'State estimation', 'Radar and sensing', 'Control', 'Embedded systems', 'Power and energy',
+  'RF and communications', 'Biomedical', 'Computer vision', 'Analog electronics', 'Digital design', 'Software',
+];

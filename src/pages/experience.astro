@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { roles, kindLabel, type Kind } from '../data/experience';
+import { u, range, duration, months } from '../lib/util';
+
+const kinds = [...new Set(roles.map((r) => r.kind))] as Kind[];
+// Timeline geometry: months since Jul 2023
+const startYM = '2023-06';
+const total = months(startYM, null);
+const pos = (ym: string) => ((months(startYM, ym) - 1) / total) * 100;
+const years = [2023, 2024, 2025, 2026];
+---
+<Base title="Experience" description="Professional experience of Azlaan Ranjha: A*STAR research attachment, Engro Polymer & Chemicals, Yokogawa, Headstarter AI, Rennteam Stuttgart and more." current="experience/">
+  <PageHead title="Experience" lede="Research, industry, software and a student race team, in that rough order of how they shaped my engineering. Each role is labelled by type so training programmes are not mistaken for jobs." crumbs={[{ href: 'experience/', label: 'Experience' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <figure class="gantt" aria-labelledby="gantt-cap">
+        <div class="g-years" aria-hidden="true">
+          {years.map((y) => <span style={`left:${pos(`${y}-01`)}%`}>{y}</span>)}
+        </div>
+        <ol class="g-rows">
+          {roles.map((r) => (
+            <li data-kind={r.kind}>
+              <a href={`#${r.id}`}>
+                <span class="g-label">{r.orgShort}</span>
+                <span class="g-track"><span class="g-bar" style={`left:${pos(r.start)}%;width:${Math.max(1.2, (months(r.start, r.end) / total) * 100)}%`}></span></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <figcaption id="gantt-cap">Roles on one time axis, June 2023 to today. Overlaps are real: several internships ran in parallel during university breaks.</figcaption>
+        <ul class="g-key">{kinds.map((k) => <li data-kind={k}>{kindLabel[k]}</li>)}</ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="roles">
+        {roles.map((r) => (
+          <li id={r.id} class="role" data-kind={r.kind}>
+            <div class="r-when">
+              <p class="r-dates">{range(r.start, r.end)}</p>
+              <p class="muted small">{duration(r.start, r.end)}{r.end === null ? ', ongoing' : ''}</p>
+              <p class="r-kind">{kindLabel[r.kind]}</p>
+            </div>
+            <div class="r-body">
+              <h2>{r.title}</h2>
+              <p class="r-org">{r.org}{r.unit ? `, ${r.unit}` : ''} <span class="muted">{r.place} ({r.mode})</span></p>
+              <p>{r.summary}</p>
+              <ul>{r.points.map((pt) => <li>{pt}</li>)}</ul>
+              {r.tools.length > 0 && <ul class="tags">{r.tools.map((t) => <li>{t}</li>)}</ul>}
+              {r.evidence && (
+                <div class="r-ev">
+                  {r.evidence.map((e) => <p class="small"><strong>{e.label}.</strong> {e.note}</p>)}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="after"><a class="btn" href={u('education/')}>Continue to education</a> <a class="btn" href={u('leadership/')}>Leadership and volunteering</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  [data-kind='research'] { --k: var(--cobalt-ink); }
+  [data-kind='industry'] { --k: #0f766e; }
+  [data-kind='student-team'] { --k: var(--amber-ink); }
+  [data-kind='software'] { --k: #3b6ea8; }
+  [data-kind='training'] { --k: #8a949e; }
+  [data-kind='other'] { --k: #b4bcc4; }
+
+  .gantt { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.5rem 1.5rem 1.2rem; }
+  .g-years { position: relative; height: 1.4rem; margin-left: 11rem; border-bottom: 1px solid var(--line); }
+  .g-years span { position: absolute; transform: translateX(-50%); font-size: var(--step--1); color: var(--ink-2); }
+  .g-rows { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+  .g-rows li { margin: 0; }
+  .g-rows a { display: grid; grid-template-columns: 11rem 1fr; align-items: center; text-decoration: none; padding: 0.22rem 0; }
+  .g-label { font-size: var(--step--1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1rem; }
+  .g-track { position: relative; height: 14px; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--paper-2) calc(25% - 1px) 25%); }
+  .g-bar { position: absolute; top: 0; bottom: 0; background: var(--k); border-radius: 3px; }
+  .g-rows a:hover .g-label { color: var(--cobalt-ink); text-decoration: underline; }
+  .g-key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; padding: 0; margin: 0.8rem 0 0; font-size: var(--step--1); }
+  .g-key li { margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; }
+  .g-key li::before { content: ''; width: 0.8rem; height: 0.8rem; border-radius: 2px; background: var(--k); }
+  @media (max-width: 640px) { .g-years { margin-left: 7rem; } .g-rows a { grid-template-columns: 7rem 1fr; } }
+
+  .roles { list-style: none; margin: 0; padding: 0; }
+  .role { display: grid; grid-template-columns: 13rem 1fr; gap: 1.5rem 3rem; padding: 2.4rem 0; border-top: 1px solid var(--line); margin: 0; scroll-margin-top: 5.5rem; }
+  .role:target { background: linear-gradient(90deg, color-mix(in srgb, var(--cobalt-ink) 7%, transparent), transparent 60%); }
+  .r-dates { font-weight: 650; margin: 0; }
+  .r-kind { display: inline-block; margin-top: 0.6rem; font-size: 0.78rem; padding: 0.25rem 0.55rem; border-radius: var(--radius-s); color: #fff; background: var(--k); }
+  [data-kind='other'] .r-kind, [data-kind='training'] .r-kind { color: var(--ink); }
+  .r-body { max-width: 70ch; }
+  .r-body h2 { font-size: var(--step-2); }
+  .r-org { font-weight: 600; margin: 0.5rem 0 1rem; }
+  .r-org .muted { font-weight: 400; display: block; font-size: var(--step--1); }
+  .r-body .tags { margin-top: 1rem; }
+  .r-ev { margin-top: 1rem; padding: 0.8rem 1rem; border-left: 3px solid var(--k); background: var(--white); }
+  .r-ev p { margin: 0.2rem 0; }
+  .after { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  @media (max-width: 760px) { .role { grid-template-columns: 1fr; gap: 0.8rem; } }
+</style>

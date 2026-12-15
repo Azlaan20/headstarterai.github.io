@@ -1,0 +1,14 @@
+---
+interface Props { name: string; label: string; min: number; max: number; step: number; value: number }
+const { name, label, min, max, step, value } = Astro.props;
+---
+<label class="rng">
+  <span class="rng-top"><span>{label}</span><output data-out={name}></output></span>
+  <input type="range" name={name} min={min} max={max} step={step} value={value} />
+</label>
+<style>
+  .rng { display: grid; gap: 0.3rem; font-size: var(--step--1); color: var(--platinum); }
+  .rng-top { display: flex; justify-content: space-between; gap: 1rem; }
+  .rng output { color: var(--amber); font-weight: 650; }
+  .rng input { width: 100%; accent-color: var(--amber); min-height: 28px; }
+</style>

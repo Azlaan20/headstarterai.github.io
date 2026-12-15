@@ -1,0 +1,184 @@
+---
+import Base from '../../layouts/Base.astro';
+import Range from '../../components/lab/Range.astro';
+import { demos } from '../../data/lab';
+import { projects } from '../../data/projects';
+import { u } from '../../lib/util';
+
+export function getStaticPaths() { return demos.map((d) => ({ params: { slug: d.slug }, props: { d } })); }
+const { d } = Astro.props as { d: (typeof demos)[number] };
+const rel = projects.find((p) => p.slug === d.related)!;
+const i = demos.findIndex((x) => x.slug === d.slug);
+const next = demos[(i + 1) % demos.length];
+---
+<Base title={d.title} description={d.short} theme="dark" current="lab/">
+  <div class="band lab">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={u('')}>Home</a> / <a href={u('lab/')}>Lab</a></nav>
+      <div class="lhead">
+        <h1>{d.title}</h1>
+        <p class="lede">{d.short}</p>
+        <p class="sim">Educational simulation running in your browser.</p>
+      </div>
+
+      <div class="demo" data-demo={d.slug}>
+        {d.slug === 'kalman-tracker' && (
+          <>
+            <div class="stage"><canvas class="c-main" aria-label="Canvas: a target follows your pointer, amber measurement dots scatter around it and a blue line shows the Kalman estimate"></canvas></div>
+            <div class="panel">
+              <Range name="sigma" label="Measurement noise σ" min={2} max={60} step={1} value={18} />
+              <Range name="q" label="Process noise q (filter), px²/s³" min={1} max={6} step={0.1} value={4.3} />
+              <Range name="rscale" label="Filter’s assumed R vs true R" min={0.05} max={8} step={0.05} value={1} />
+              <dl class="stats">
+                <div><dt>Measurement error</dt><dd data-stat="meas">–</dd></div>
+                <div><dt>Estimate error</dt><dd data-stat="est">–</dd></div>
+                <div><dt>Position gain</dt><dd data-stat="gain">–</dd></div>
+              </dl>
+              <button type="button" class="pbtn" data-pause aria-pressed="false">Pause</button>
+              <div class="explain">
+                <p>Move the pointer over the canvas; when you stop, the target follows a looping path. Each amber dot is a noisy position measurement, the blue line is the filter’s estimate and the shaded ellipse its 2σ uncertainty.</p>
+                <p>Raise q and the filter trusts measurements more: it reacts faster but gets noisier. Tell the filter the noise is smaller than it really is (R ratio below 1) and the estimate starts chasing every dot.</p>
+              </div>
+            </div>
+          </>
+        )}
+
+        {d.slug === 'fmcw-radar' && (
+          <>
+            <div class="stage stack">
+              <canvas class="c-map" data-map aria-label="Range-Doppler map: horizontal axis range, vertical axis velocity; bright cells are targets and amber boxes are CFAR detections"></canvas>
+              <canvas class="c-strip" data-if aria-label="Plot of the IF beat signal of the first chirp"></canvas>
+            </div>
+            <div class="panel">
+              {[0, 1, 2].map((k) => (
+                <fieldset class="tgt">
+                  <legend><label><input type="checkbox" name={`on${k}`} checked /> Target {k + 1}{k === 0 ? ' (strong)' : k === 1 ? ' (−6 dB)' : ' (−12 dB)'}</label></legend>
+                  <Range name={`r${k}`} label="Range" min={2} max={92} step={0.5} value={[18, 42, 63][k]} />
+                  <Range name={`v${k}`} label="Radial velocity" min={-18} max={18} step={0.5} value={[6, -9, 2][k]} />
+                </fieldset>
+              ))}
+              <Range name="snr" label="Signal-to-noise per sample" min={-20} max={20} step={1} value={-6} />
+              <Range name="pfa" label="CFAR false-alarm probability" min={2} max={8} step={1} value={4} />
+              <dl class="stats">
+                <div><dt>Targets detected</dt><dd data-stat="det">–</dd></div>
+                <div><dt>False-alarm cells</dt><dd data-stat="fa">–</dd></div>
+              </dl>
+              <button type="button" class="pbtn" data-renoise>New noise realisation</button>
+              <div class="explain">
+                <p data-params></p>
+                <p>A 77 GHz radar sends 64 chirps of 50 µs. Mixing the echo with the transmitted chirp leaves a beat tone whose frequency is proportional to range; its phase change from chirp to chirp gives velocity. Two FFTs turn this into the map, and CA-CFAR sets a local threshold from neighbouring cells. Lower the SNR or the false-alarm probability and weak targets disappear first.</p>
+              </div>
+            </div>
+          </>
+        )}
+
+        {d.slug === 'filter-designer' && (
+          <>
+            <div class="stage stack">
+              <canvas class="c-map" data-time aria-label="Two time plots: the noisy synthetic ECG and the filtered result over the clean ECG"></canvas>
+              <canvas class="c-strip2" data-freq aria-label="Spectrum of the raw and filtered signals"></canvas>
+              <canvas class="c-strip2" data-resp aria-label="Magnitude response of the combined filter"></canvas>
+            </div>
+            <div class="panel">
+              <Range name="hum" label="Mains hum amplitude" min={0} max={1} step={0.05} value={0.3} />
+              <label class="tog"><input type="checkbox" name="notch" /> 50 Hz notch filter</label>
+              <Range name="q" label="Notch quality factor Q" min={1} max={40} step={1} value={8} />
+              <label class="tog"><input type="checkbox" name="hp" /> 0.5 Hz high-pass (removes wander)</label>
+              <label class="tog"><input type="checkbox" name="lp" /> Low-pass</label>
+              <Range name="lpf" label="Low-pass cut-off" min={15} max={120} step={1} value={40} />
+              <label class="tog"><input type="checkbox" name="zero" /> Zero-phase (filter forwards and backwards)</label>
+              <dl class="stats"><div><dt>RMS error vs clean ECG</dt><dd data-stat="err">–</dd></div></dl>
+              <div class="explain">
+                <p>All filters are second-order IIR sections (biquads) at 500 Hz sampling, the same family used in my EEG project. A narrow notch removes the hum without touching the QRS complex; a low cut-off smooths noise but rounds the R peak.</p>
+                <p>Causal filters delay the waveform. Zero-phase filtering removes that delay, which is fine offline but impossible in a live monitor.</p>
+              </div>
+            </div>
+          </>
+        )}
+
+        {d.slug === 'pid-motor' && (
+          <>
+            <div class="stage stack two">
+              <canvas class="c-map" data-plot aria-label="Step response of the motor angle and the motor voltage over two seconds"></canvas>
+              <canvas class="c-dial" data-dial aria-label="Dial showing the set-point angle and the replayed shaft angle"></canvas>
+            </div>
+            <div class="panel">
+              <Range name="ref" label="Set-point" min={10} max={180} step={5} value={90} />
+              <Range name="kp" label="Kp (V/rad)" min={0} max={200} step={1} value={40} />
+              <Range name="ki" label="Ki (V/(rad·s))" min={0} max={300} step={1} value={0} />
+              <Range name="kd" label="Kd (V·s/rad)" min={0} max={10} step={0.05} value={1.5} />
+              <label class="tog"><input type="checkbox" name="sat" checked /> Limit supply to ±24 V (with anti-windup)</label>
+              <p class="presets">
+                <button type="button" data-preset="10,0,0">Gentle P</button>
+                <button type="button" data-preset="150,0,0">Aggressive P</button>
+                <button type="button" data-preset="60,40,2.5">Tuned PID</button>
+              </p>
+              <dl class="stats grid4">
+                <div><dt>Rise time</dt><dd data-stat="rise">–</dd></div>
+                <div><dt>Overshoot</dt><dd data-stat="over">–</dd></div>
+                <div><dt>Settling (2 %)</dt><dd data-stat="settle">–</dd></div>
+                <div><dt>Final error</dt><dd data-stat="sse">–</dd></div>
+              </dl>
+              <button type="button" class="pbtn" data-replay>Replay</button>
+              <div class="explain">
+                <p>The motor is modelled as θ/V = K / (s(τs + 1)). K uses the motor constant I measured in the NUST control project (0.688 V·s/rad); τ = 0.08 s is an illustrative value, not a measurement.</p>
+                <p>Because the motor already integrates speed into angle, a P controller alone has no steady-state error for a step. Turn the voltage limit off to see how unrealistic high gains become.</p>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div class="foot">
+        <a class="textlink" href={u(`projects/${rel.slug}/`)}>Related project: {rel.title}</a>
+        <a class="btn" href={u(`lab/${next.slug}/`)}>Next demo: {next.title}</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-demo]')!;
+  const loaders: Record<string, () => Promise<{ mount: (r: HTMLElement) => void }>> = {
+    'kalman-tracker': () => import('../../scripts/lab/kalman'),
+    'fmcw-radar': () => import('../../scripts/lab/radar'),
+    'filter-designer': () => import('../../scripts/lab/filters'),
+    'pid-motor': () => import('../../scripts/lab/pid'),
+  };
+  loaders[el.dataset.demo!]?.().then((m) => m.mount(el)).catch((e) => console.error(e));
+</script>
+
+<style>
+  .lab { padding: clamp(6rem, 10vw, 8rem) 0 4rem; min-height: 100vh; }
+  .lhead { margin-bottom: 2rem; }
+  .lhead h1 { color: var(--white); max-width: 20ch; }
+  .lede { color: var(--platinum); font-size: var(--step-1); max-width: 60ch; margin-top: 1rem; }
+  .sim { color: var(--amber); font-size: var(--step--1); margin: 0; }
+  .demo { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; align-items: start; }
+  .stage { background: var(--graphite-2); border: 1px solid var(--line-dark); border-radius: var(--radius-m); overflow: hidden; }
+  .stage canvas { width: 100%; display: block; }
+  .c-main { height: min(68vh, 620px); touch-action: none; cursor: crosshair; }
+  .stack { display: grid; gap: 1px; background: var(--line-dark); }
+  .stack canvas { background: var(--graphite-2); }
+  .c-map { height: min(52vh, 460px); }
+  .c-strip { height: 140px; }
+  .c-strip2 { height: 180px; }
+  .two { grid-template-columns: 1fr; }
+  .c-dial { height: 240px; }
+  .panel { display: grid; gap: 1rem; background: var(--graphite-2); border: 1px solid var(--line-dark); border-radius: var(--radius-m); padding: 1.2rem; }
+  .tgt { border: 1px solid var(--line-dark); border-radius: var(--radius-s); padding: 0.6rem 0.8rem 0.8rem; margin: 0; display: grid; gap: 0.5rem; }
+  .tgt legend { padding: 0 0.3rem; font-size: var(--step--1); color: var(--white); }
+  .tog { display: flex; gap: 0.5rem; align-items: center; font-size: var(--step--1); color: var(--white); min-height: 32px; }
+  .tog input, .tgt input[type='checkbox'] { accent-color: var(--amber); width: 18px; height: 18px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0; padding-top: 0.8rem; border-top: 1px solid var(--line-dark); }
+  .stats.grid4 { grid-template-columns: 1fr 1fr; }
+  .stats dt { font-size: 0.78rem; color: var(--muted-dark); }
+  .stats dd { margin: 0; font-size: var(--step-1); font-weight: 700; color: var(--white); }
+  .pbtn, .presets button { min-height: 40px; border-radius: 999px; border: 1px solid var(--line-dark); background: transparent; color: var(--platinum); cursor: pointer; padding: 0.4rem 1rem; font-size: var(--step--1); }
+  .pbtn:hover, .presets button:hover { border-color: var(--amber); color: var(--white); }
+  .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+  .explain { font-size: var(--step--1); color: var(--muted-dark); border-top: 1px solid var(--line-dark); padding-top: 0.8rem; }
+  .explain p:last-child { margin-bottom: 0; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  @media (max-width: 980px) { .demo { grid-template-columns: 1fr; } .c-main { height: 60vh; } }
+</style>

@@ -1,0 +1,340 @@
+{
+  "fetchedAt": "2026-12-15T11:34:54.335Z",
+  "user": {
+    "login": "Azlaan20",
+    "name": "Azlaan Ranjha",
+    "bio": "M.Sc. EE @ Uni Stuttgart \u00b7 Signal processing, state estimation & automotive sensing \u00b7 Open to Werkstudent/HiWi/internship roles from 01/2027",
+    "publicRepos": 15,
+    "followers": 1,
+    "created": "2022-12-24T00:43:33Z",
+    "url": "https://github.com/Azlaan20"
+  },
+  "repos": [
+    {
+      "name": "headstarterai.github.io",
+      "description": "Source of my portfolio site: projects, experience and contact (static HTML/CSS/JS on GitHub Pages)",
+      "url": "https://github.com/Azlaan20/headstarterai.github.io",
+      "homepage": "https://azlaan20.github.io/headstarterai.github.io/",
+      "topics": [
+        "github-pages",
+        "portfolio"
+      ],
+      "language": "HTML",
+      "languages": {
+        "HTML": 27272,
+        "CSS": 12282,
+        "JavaScript": 3127
+      },
+      "stars": 1,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2024-07-24T01:41:08Z",
+      "pushed": "2026-12-14T23:42:39Z",
+      "size": 25872,
+      "commitsLastYear": 13,
+      "featured": false,
+      "note": "Source of this website."
+    },
+    {
+      "name": "customer-support-chatbot",
+      "description": "Support chatbot with streaming OpenAI responses and answer ratings stored in Firestore (Next.js, Material UI)",
+      "url": "https://github.com/Azlaan20/customer-support-chatbot",
+      "homepage": null,
+      "topics": [
+        "chatbot",
+        "nextjs",
+        "openai"
+      ],
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 25332,
+        "CSS": 4707
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2024-08-17T18:31:08Z",
+      "pushed": "2026-12-14T23:34:24Z",
+      "size": 40400,
+      "commitsLastYear": 30,
+      "featured": false,
+      "note": null
+    },
+    {
+      "name": "Signals-and-Systems",
+      "description": "Signals and Systems course labs in MATLAB and Simulink: convolution, Fourier series and transforms, filtering, LTI responses",
+      "url": "https://github.com/Azlaan20/Signals-and-Systems",
+      "homepage": null,
+      "topics": [
+        "fourier-transform",
+        "matlab",
+        "signals-and-systems",
+        "simulink"
+      ],
+      "language": "MATLAB",
+      "languages": {
+        "MATLAB": 6510
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2024-02-01T22:31:36Z",
+      "pushed": "2026-12-14T23:28:21Z",
+      "size": 28351,
+      "commitsLastYear": 1,
+      "featured": false,
+      "note": null
+    },
+    {
+      "name": "Arduino_Self_Driving_Car",
+      "description": "Arduino line-following robot: five IR sensors, a state machine for turns and junctions, PWM motor control",
+      "url": "https://github.com/Azlaan20/Arduino_Self_Driving_Car",
+      "homepage": null,
+      "topics": [
+        "arduino",
+        "embedded-systems",
+        "line-follower",
+        "robotics"
+      ],
+      "language": "C++",
+      "languages": {
+        "C++": 30023
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2023-09-11T07:12:52Z",
+      "pushed": "2026-12-14T23:28:18Z",
+      "size": 116,
+      "commitsLastYear": 1,
+      "featured": true,
+      "note": null
+    },
+    {
+      "name": "DSP_Semester_Project",
+      "description": "EEG line-noise removal and band separation (delta to beta) with notch, high-, low- and band-pass filters in MATLAB",
+      "url": "https://github.com/Azlaan20/DSP_Semester_Project",
+      "homepage": null,
+      "topics": [
+        "biomedical-signal-processing",
+        "eeg",
+        "filter-design",
+        "matlab",
+        "signal-processing"
+      ],
+      "language": null,
+      "languages": {},
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2024-06-15T09:35:01Z",
+      "pushed": "2026-12-14T23:28:15Z",
+      "size": 21611,
+      "commitsLastYear": 1,
+      "featured": true,
+      "note": null
+    },
+    {
+      "name": "Computer_Vision_Project",
+      "description": "Real-time human pose estimation and gesture recognition with MediaPipe, MiDaS monocular depth and a SIFT baseline (Python, OpenCV)",
+      "url": "https://github.com/Azlaan20/Computer_Vision_Project",
+      "homepage": null,
+      "topics": [
+        "computer-vision",
+        "depth-estimation",
+        "gesture-recognition",
+        "mediapipe",
+        "opencv",
+        "pose-estimation",
+        "python"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 11737
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2025-06-24T15:19:53Z",
+      "pushed": "2026-12-14T23:28:13Z",
+      "size": 8018,
+      "commitsLastYear": 1,
+      "featured": true,
+      "note": null
+    },
+    {
+      "name": "Azlaan20",
+      "description": null,
+      "url": "https://github.com/Azlaan20/Azlaan20",
+      "homepage": null,
+      "topics": [],
+      "language": null,
+      "languages": {},
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2023-09-10T05:24:54Z",
+      "pushed": "2026-12-14T22:56:28Z",
+      "size": 34,
+      "commitsLastYear": 4,
+      "featured": false,
+      "note": "Profile README."
+    },
+    {
+      "name": "battery-soc-estimation",
+      "description": "Li-ion state-of-charge estimation: 2RC model identification from HPPC data, EKF, UKF and adaptive EKF on an EV drive cycle",
+      "url": "https://github.com/Azlaan20/battery-soc-estimation",
+      "homepage": null,
+      "topics": [
+        "battery-management-system",
+        "electric-vehicles",
+        "kalman-filter",
+        "lithium-ion",
+        "python",
+        "state-of-charge",
+        "system-identification"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 29832
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2026-12-14T22:55:41Z",
+      "pushed": "2026-12-14T22:56:26Z",
+      "size": 359,
+      "commitsLastYear": 6,
+      "featured": true,
+      "note": null
+    },
+    {
+      "name": "vehicle-state-estimation",
+      "description": "Sideslip, yaw-rate and road-friction estimation for a Formula Student car: EKF vs UKF on a Pacejka single-track model, with Monte Carlo NEES validation",
+      "url": "https://github.com/Azlaan20/vehicle-state-estimation",
+      "homepage": null,
+      "topics": [
+        "formula-student",
+        "kalman-filter",
+        "python",
+        "sensor-fusion",
+        "state-estimation",
+        "unscented-kalman-filter",
+        "vehicle-dynamics"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 31019
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2026-12-14T22:55:27Z",
+      "pushed": "2026-12-14T22:56:23Z",
+      "size": 294,
+      "commitsLastYear": 6,
+      "featured": true,
+      "note": null
+    },
+    {
+      "name": "fmcw-radar-pipeline",
+      "description": "77 GHz TDM-MIMO FMCW radar processing in Python: range-Doppler FFT, CA/OS-CFAR, angle estimation, clustering and EKF multi-target tracking",
+      "url": "https://github.com/Azlaan20/fmcw-radar-pipeline",
+      "homepage": null,
+      "topics": [
+        "automotive",
+        "fmcw",
+        "kalman-filter",
+        "object-tracking",
+        "python",
+        "radar",
+        "signal-processing"
+      ],
+      "language": "Python",
+      "languages": {
+        "Python": 39900
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2026-12-14T22:55:09Z",
+      "pushed": "2026-12-14T22:56:14Z",
+      "size": 461,
+      "commitsLastYear": 6,
+      "featured": true,
+      "note": null
+    },
+    {
+      "name": "pantryTracker_app",
+      "description": "Pantry inventory app with real-time Firestore sync, search and restock alerts (Next.js, Firebase)",
+      "url": "https://github.com/Azlaan20/pantryTracker_app",
+      "homepage": "https://pantry-tracker-app-ruddy.vercel.app",
+      "topics": [
+        "firebase",
+        "nextjs",
+        "react"
+      ],
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 20203,
+        "CSS": 59
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2024-08-02T17:01:44Z",
+      "pushed": "2026-12-06T23:56:30Z",
+      "size": 434,
+      "commitsLastYear": 0,
+      "featured": false,
+      "note": null
+    },
+    {
+      "name": "flashcard_saas",
+      "description": "AI flashcard generator: paste text, get study cards from the OpenAI API, saved per user (Next.js, Clerk, Firebase, Stripe)",
+      "url": "https://github.com/Azlaan20/flashcard_saas",
+      "homepage": "https://flashcard-saas-alpha-one.vercel.app",
+      "topics": [
+        "firebase",
+        "nextjs",
+        "openai"
+      ],
+      "language": "JavaScript",
+      "languages": {
+        "JavaScript": 33434,
+        "CSS": 1427,
+        "TypeScript": 625
+      },
+      "stars": 0,
+      "forks": 0,
+      "fork": false,
+      "archived": false,
+      "created": "2024-08-27T18:54:01Z",
+      "pushed": "2026-12-06T23:53:36Z",
+      "size": 19877,
+      "commitsLastYear": 23,
+      "featured": false,
+      "note": null
+    }
+  ],
+  "commitWeeks": {
+    "2026-12-14": 28,
+    "2026-11-23": 1,
+    "2026-08-31": 8,
+    "2026-06-08": 7,
+    "2026-06-01": 25,
+    "2026-11-30": 23
+  },
+  "source": "Snapshot taken in the browser because the build sandbox could not reach the user endpoints; the scheduled workflow refreshes it with scripts/fetch-github.mjs."
+}

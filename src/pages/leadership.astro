@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { leadership } from '../data/content';
+const types = [...new Set(leadership.map((l) => l.type))];
+---
+<Base title="Leadership" description="Student teams, elected roles, event organising and volunteering by Azlaan Ranjha, from Rennteam Stuttgart to the Pakistan Red Crescent." current="">
+  <PageHead title="Leadership and volunteering" lede="Teams I have worked in, roles I was trusted with and time given to others. Grouped by kind, so a volunteering stint is not dressed up as leadership." crumbs={[{ href: 'leadership/', label: 'Leadership' }]} />
+  {types.map((t) => (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="g-h">{t}</h2>
+        <ul class="lead">
+          {leadership.filter((l) => l.type === t).map((l) => (
+            <li>
+              <h3>{l.role}</h3>
+              <p class="l-org">{l.org}</p>
+              <p class="l-when">{l.period}</p>
+              <p class="muted">{l.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .g-h { font-size: var(--step-2); margin-bottom: 1.2rem; }
+  .lead { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .lead li { margin: 0; padding: 1.3rem 1.4rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); }
+  .lead h3 { font-size: var(--step-1); }
+  .l-org { font-weight: 600; margin: 0.4rem 0 0.2rem; }
+  .l-when { font-size: var(--step--1); color: var(--cobalt-ink); margin: 0 0 0.6rem; }
+  .lead .muted { margin: 0; font-size: var(--step--1); }
+</style>

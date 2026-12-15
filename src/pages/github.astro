@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import gh from '../data/github.json';
+import { ym } from '../lib/util';
+
+type Repo = (typeof gh.repos)[number];
+const repos = (gh.repos as Repo[]).filter((r) => !r.fork);
+const fetched = new Date(gh.fetchedAt);
+const langTotals: Record<string, number> = {};
+repos.forEach((r) => Object.entries(r.languages as Record<string, number>).forEach(([k, v]) => (langTotals[k] = (langTotals[k] || 0) + v)));
+const langSum = Object.values(langTotals).reduce((a, b) => a + b, 0) || 1;
+const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]);
+const primaryLangs = [...new Set(repos.map((r) => r.language ?? 'Other'))].sort();
+const topics = [...new Set(repos.flatMap((r) => r.topics))].sort();
+
+// 53 weekly bins ending at the snapshot week
+const weeks: { k: string; n: number }[] = [];
+const end = new Date(Date.UTC(fetched.getUTCFullYear(), fetched.getUTCMonth(), fetched.getUTCDate() - ((fetched.getUTCDay() + 6) % 7)));
+for (let i = 52; i >= 0; i--) {
+  const d = new Date(end.getTime() - i * 7 * 864e5);
+  const k = d.toISOString().slice(0, 10);
+  weeks.push({ k, n: (gh.commitWeeks as Record<string, number>)[k] || 0 });
+}
+const maxW = Math.max(1, ...weeks.map((w) => w.n));
+const commitTotal = weeks.reduce((a, w) => a + w.n, 0);
+const activeWeeks = weeks.filter((w) => w.n > 0).length;
+const years = repos.map((r) => new Date(r.created).getUTCFullYear());
+const firstYear = Math.min(...years);
+const timeline = [...repos].sort((a, b) => a.created.localeCompare(b.created));
+const tStart = new Date(`${firstYear}-01-01`).getTime();
+const tEnd = fetched.getTime();
+const tx = (iso: string) => ((new Date(iso).getTime() - tStart) / (tEnd - tStart)) * 100;
+const yearMarks = Array.from({ length: fetched.getUTCFullYear() - firstYear + 1 }, (_, i) => firstYear + i);
+---
+<Base title="GitHub" description={`Explore Azlaan Ranjha's ${repos.length} public GitHub repositories: search, filter by language and topic, and see languages and commit activity.`} current="github/">
+  <PageHead title="GitHub explorer" lede={`All ${repos.length} public repositories of my own, synced from the GitHub API at build time. Forks are left out. Snapshot taken ${fetched.toUTCString().slice(5, 16)}.`} crumbs={[{ href: 'github/', label: 'GitHub' }]}>
+    <p class="gh-link"><a class="btn" href={gh.user.url}>Open github.com/{gh.user.login}</a></p>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap">
+      <dl class="facts row4">
+        <div><dt>{repos.length}</dt><dd>public repositories</dd></div>
+        <div><dt>{langs.length}</dt><dd>languages detected by GitHub</dd></div>
+        <div><dt>{commitTotal}</dt><dd>public commits in the last 52 weeks, in {activeWeeks} active weeks</dd></div>
+        <div><dt>{new Date(gh.user.created).getUTCFullYear()}</dt><dd>account created</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <figure>
+        <h2>Commit activity</h2>
+        <svg class="weeks" viewBox="0 0 530 120" role="img" aria-label={`Weekly public commits over the last year, total ${commitTotal}, peak ${maxW} in one week`}>
+          {weeks.map((w, i) => {
+            const h = (w.n / maxW) * 96;
+            return <rect x={i * 10} y={104 - h} width="7.5" height={Math.max(h, 1.5)} rx="1.5" class={w.n ? 'on' : 'off'}><title>{`Week of ${w.k}: ${w.n} commits`}</title></rect>;
+          })}
+          <text x="0" y="118">{ym(weeks[0].k.slice(0, 7), true)}</text>
+          <text x="530" y="118" text-anchor="end">{ym(weeks[52].k.slice(0, 7), true)}</text>
+        </svg>
+        <figcaption>Public commits per week on repositories I own. Private work, team repositories and course work done outside Git do not appear here, so quiet weeks are not idle weeks.</figcaption>
+      </figure>
+      <figure>
+        <h2>Languages</h2>
+        <ul class="langs">
+          {langs.map(([k, v]) => (
+            <li><span class="l-name">{k}</span><span class="l-bar"><span style={`width:${Math.max(1, (v / langSum) * 100)}%`}></span></span><span class="l-pct">{((v / langSum) * 100).toFixed(1)} %</span></li>
+          ))}
+        </ul>
+        <figcaption>Share of code bytes across repositories, as reported by GitHub. MATLAB live scripts (.mlx) are not counted by GitHub, so MATLAB is under-represented.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2s">Repository timeline</h2>
+      <div class="tl">
+        <div class="tl-years" aria-hidden="true">{yearMarks.map((y) => <span style={`left:${tx(`${y}-01-01`)}%`}>{y}</span>)}</div>
+        <ul class="tl-list">{timeline.map((r) => (
+          <li><a class="tl-row" href={r.url}>
+            <span class="tl-name">{r.name}</span>
+            <span class="tl-track"><span class="tl-bar" style={`left:${tx(r.created)}%;width:${Math.max(0.8, tx(r.pushed) - tx(r.created))}%`}></span><span class="tl-dot" style={`left:${tx(r.created)}%`}></span></span>
+          </a></li>
+        ))}</ul>
+      </div>
+      <p class="small muted">Each bar runs from the day a repository was created to its latest push. Many older repositories were tidied in December 2026, which is why most bars reach the right edge.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h2s">All repositories</h2>
+      <form class="controls" data-filters role="search" onsubmit="return false">
+        <label class="field">Search<input type="search" name="q" placeholder="radar, nextjs, eeg…" autocomplete="off" /></label>
+        <label class="field">Language<select name="lang"><option value="">All languages</option>{primaryLangs.map((l) => <option>{l}</option>)}</select></label>
+        <label class="field">Topic<select name="topic"><option value="">All topics</option>{topics.map((t) => <option>{t}</option>)}</select></label>
+        <label class="field">Sort<select name="sort"><option value="pushed">Recently updated</option><option value="created">Newest created</option><option value="name">Name</option><option value="commits">Commits this year</option></select></label>
+      </form>
+      <p class="result-count" aria-live="polite" data-count></p>
+      <ul class="repos" data-list>
+        {repos.map((r) => (
+          <li data-repo data-name={r.name.toLowerCase()} data-lang={r.language ?? 'Other'} data-topics={r.topics.join('|')} data-pushed={r.pushed} data-created={r.created} data-commits={r.commitsLastYear}
+            data-text={`${r.name} ${r.description ?? ''} ${r.topics.join(' ')} ${r.language ?? ''}`.toLowerCase()}>
+            <div class="rp-top">
+              <a class="rp-name" href={r.url}>{r.name}</a>
+              {r.featured && <span class="rp-feat">Pinned</span>}
+            </div>
+            <p class="rp-desc">{r.note ?? r.description ?? 'Profile README.'}</p>
+            {r.topics.length > 0 && <ul class="tags">{r.topics.slice(0, 6).map((t) => <li>{t}</li>)}</ul>}
+            <p class="rp-meta">
+              <span>{r.language ?? 'No detected language'}</span>
+              <span>Updated {ym(r.pushed.slice(0, 7), true)}</span>
+              <span>{r.commitsLastYear} commits this year</span>
+              {r.homepage && <a href={r.homepage}>Live site</a>}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="empty" data-empty hidden>No repository matches. Clear the search or pick another language.</p>
+      <p class="small muted method">How this page is built: <code>scripts/fetch-github.mjs</code> pages through the public REST API, reads each repository’s languages and the account’s commits from the past year, and writes a JSON snapshot. If the API is rate-limited the build keeps the previous snapshot. A scheduled workflow refreshes it weekly using the repository’s own short-lived token; no token is ever shipped to the browser.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector('[data-filters]') as HTMLFormElement;
+  const list = document.querySelector('[data-list]') as HTMLElement;
+  const items = Array.from(list.querySelectorAll<HTMLElement>('[data-repo]'));
+  const count = document.querySelector('[data-count]') as HTMLElement;
+  const empty = document.querySelector('[data-empty]') as HTMLElement;
+  function apply() {
+    const f = new FormData(form);
+    const q = String(f.get('q') || '').toLowerCase().trim();
+    const lang = String(f.get('lang') || ''), topic = String(f.get('topic') || ''), sort = String(f.get('sort') || 'pushed');
+    let n = 0;
+    items.forEach((i) => {
+      const ok = (!q || i.dataset.text!.includes(q)) && (!lang || i.dataset.lang === lang) && (!topic || i.dataset.topics!.split('|').includes(topic));
+      i.hidden = !ok; if (ok) n++;
+    });
+    [...items].sort((a, b) => sort === 'name' ? a.dataset.name!.localeCompare(b.dataset.name!)
+      : sort === 'commits' ? Number(b.dataset.commits) - Number(a.dataset.commits)
+      : b.dataset[sort as 'pushed' | 'created']!.localeCompare(a.dataset[sort as 'pushed' | 'created']!)).forEach((i) => list.appendChild(i));
+    count.textContent = `${n} of ${items.length} repositories`;
+    empty.hidden = n > 0;
+  }
+  form.addEventListener('input', apply);
+  apply();
+</script>
+
+<style>
+  .gh-link { margin-top: 1.5rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .two h2, .h2s { font-size: var(--step-2); margin-bottom: 1.2rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .weeks { width: 100%; height: auto; }
+  .weeks rect.on { fill: var(--cobalt-ink); }
+  .weeks rect.off { fill: var(--paper-2); }
+  .weeks text { font-size: 9px; fill: var(--ink-2); font-family: var(--font); }
+  .langs { list-style: none; padding: 0; margin: 0; }
+  .langs li { display: grid; grid-template-columns: 7rem 1fr 4rem; gap: 0.8rem; align-items: center; margin: 0 0 0.5rem; font-size: var(--step--1); }
+  .l-bar { height: 10px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+  .l-bar span { display: block; height: 100%; background: var(--cobalt-ink); border-radius: 999px; }
+  .l-pct { text-align: right; color: var(--ink-2); }
+  .tl { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 2.2rem 1.2rem 1rem; margin-bottom: 0.8rem; }
+  .tl-years { position: absolute; top: 0.6rem; left: calc(1.2rem + 13rem); right: 1.2rem; height: 1rem; }
+  .tl-years span { position: absolute; font-size: 0.75rem; color: var(--ink-2); transform: translateX(-50%); }
+  .tl-list { list-style: none; margin: 0; padding: 0; }
+  .tl-list li { margin: 0; }
+  .tl-row { display: grid; grid-template-columns: 13rem 1fr; align-items: center; padding: 0.25rem 0; text-decoration: none; }
+  .tl-name { font-size: var(--step--1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1rem; }
+  .tl-track { position: relative; height: 12px; }
+  .tl-bar { position: absolute; top: 4px; height: 4px; background: color-mix(in srgb, var(--cobalt-ink) 35%, transparent); border-radius: 2px; }
+  .tl-dot { position: absolute; top: 1px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--amber); border: 1.5px solid var(--amber-ink); }
+  .tl-row:hover .tl-name { color: var(--cobalt-ink); text-decoration: underline; }
+  @media (max-width: 640px) { .tl-row { grid-template-columns: 8rem 1fr; } .tl-years { left: calc(1.2rem + 8rem); } }
+  .repos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  .repos > li { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .rp-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .rp-name { font-weight: 700; font-size: var(--step-1); text-decoration: none; word-break: break-word; }
+  .rp-name:hover { color: var(--cobalt-ink); text-decoration: underline; }
+  .rp-feat { font-size: 0.75rem; color: var(--amber-ink); font-weight: 650; }
+  .rp-desc { margin: 0; color: var(--ink-2); font-size: var(--step--1); flex: 1; }
+  .rp-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0; font-size: 0.8rem; color: var(--ink-2); }
+  .method { margin-top: 2rem; max-width: 80ch; }
+  code { font-size: 0.9em; background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 3px; }
+</style>

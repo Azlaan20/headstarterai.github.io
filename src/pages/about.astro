@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { u } from '../lib/util';
+---
+<Base title="About" description="About Azlaan Ranjha, an electrical engineer from Pakistan now studying in Stuttgart, working on signal processing and state estimation." current="about/">
+  <header class="page-head about-head">
+    <div class="wrap ah">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={u('')}>Home</a> / About</nav>
+        <h1>The useful part of a signal is rarely the loudest part.</h1>
+        <p class="lede">{profile.shortBio}</p>
+      </div>
+      <figure class="portrait">
+        <picture>
+          <source srcset={u('media/site/portrait.webp')} type="image/webp" />
+          <img src={u('media/site/portrait.jpg')} alt="Portrait of Azlaan Ranjha in a navy blazer against a light grey background" width="720" height="900" />
+        </picture>
+      </figure>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap story">
+      <div class="measure">
+        <h2>How I got here</h2>
+        <p>I grew up in Sargodha, Pakistan, and studied electrical engineering at NUST in Rawalpindi. The degree was broad on purpose: I wound a transformer, built a discrete audio amplifier, etched an antenna, closed a control loop on a DC motor and filtered EEG recordings. Somewhere in that list I noticed that the projects I enjoyed most were the ones where the raw data was messy and the job was to get the truth out of it.</p>
+        <p>That interest took me to a research attachment at A*STAR in Singapore, working on cardiac MRI data, and to a final-year Holter monitor that turned electrode signals into heart rate. After graduating I spent eight months as a graduate engineering trainee at Engro Polymer & Chemicals, where I learned how protection, utilities and change management work in a plant that never stops.</p>
+        <p>In 2026 I moved to Stuttgart for an M.Sc. in Electrical Engineering with a focus on smart information processing. I joined the autonomous-systems group of Rennteam Stuttgart and built three estimation projects on my own: a radar processing chain, a vehicle-state estimator and a battery state-of-charge estimator.</p>
+        <h2>How I work</h2>
+        <p>I check results against something independent: a closed-form expression, ground truth, a consistency test. I write down the limits of what I built, because a number without its conditions misleads. And I like explaining things, which is why I also work on the faculty’s outreach videos.</p>
+        <h2>Outside engineering</h2>
+        <p>I volunteered with SOS Children’s Villages and the Pakistan Red Crescent before university, and with student organisations during it. In 2020 I self-published a short work of fiction, <em>The Thirst for Power</em>. I am learning German and currently at A1.</p>
+      </div>
+      <aside class="aside">
+        <h2>Languages</h2>
+        <dl class="langs">{profile.languages.map((l) => <div><dt>{l.name}</dt><dd>{l.level}</dd></div>)}</dl>
+        <h2>Looking for</h2>
+        <p>{profile.availability}</p>
+        <p class="links">
+          <a class="btn primary" href={u('contact/')}>Contact me</a>
+          <a class="btn" href={u('resume/')}>Résumé</a>
+        </p>
+        <p class="links small">
+          <a class="textlink" href={profile.links.linkedin}>LinkedIn</a>
+          <a class="textlink" href={profile.links.github}>GitHub</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .ah { display: grid; grid-template-columns: 1.4fr minmax(14rem, 0.6fr); gap: 2rem 4rem; align-items: end; }
+  .ah h1 { font-size: var(--step-4); max-width: 16ch; }
+  .portrait img { border-radius: var(--radius-m); width: 100%; max-width: 22rem; margin-left: auto; filter: saturate(0.95); }
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 3rem 5rem; }
+  .story h2 { font-size: var(--step-2); margin: 2.4rem 0 1rem; }
+  .story .measure h2:first-child { margin-top: 0; }
+  .aside h2 { font-size: var(--step-1); margin: 0 0 0.8rem; }
+  .aside h2 + * { margin-bottom: 2rem; }
+  .langs { margin: 0; }
+  .langs div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+  .langs dt { font-weight: 650; }
+  .langs dd { margin: 0; font-size: var(--step--1); color: var(--ink-2); }
+  .links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  @media (max-width: 860px) { .ah, .story { grid-template-columns: 1fr; } .portrait img { margin-left: 0; max-width: 16rem; } }
+</style>

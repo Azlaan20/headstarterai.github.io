@@ -1,0 +1,8 @@
+{
+  "hidden": ["linedesk", "it-cert-automation-practice", "ws-eng-conduit-ai-assessment"],
+  "featured": ["fmcw-radar-pipeline", "vehicle-state-estimation", "battery-soc-estimation", "Computer_Vision_Project", "DSP_Semester_Project", "Arduino_Self_Driving_Car"],
+  "notes": {
+    "headstarterai.github.io": "Source of this website.",
+    "Azlaan20": "Profile README."
+  }
+}

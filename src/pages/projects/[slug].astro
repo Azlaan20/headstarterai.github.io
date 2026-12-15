@@ -1,0 +1,177 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pipeline from '../../components/Pipeline.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, type Project } from '../../data/projects';
+import { demos } from '../../data/lab';
+import { u, file } from '../../lib/util';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const idx = projects.indexOf(p);
+const prev = projects[(idx - 1 + projects.length) % projects.length];
+const next = projects[(idx + 1) % projects.length];
+const related = projects.filter((x) => x !== p && x.categories.some((c) => p.categories.includes(c))).slice(0, 3);
+const demo = demos.find((d) => d.related === p.slug);
+const img = (src: string) => u(`media/projects/${p.slug}/${src}`);
+const href = (h: string) => (h.startsWith('documents/') ? file(h) : h);
+const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? 'code' : p.evidence.startsWith('Report') ? 'report' : 'desc';
+const [hero, ...rest] = p.media ?? [];
+const ld = {
+  '@type': 'CreativeWork',
+  name: p.title,
+  description: p.summary,
+  dateCreated: String(p.year),
+  author: { '@id': new URL(u(''), Astro.site).href + '#person' },
+  keywords: [...p.categories, ...p.tech].join(', '),
+};
+---
+<Base title={p.title} description={p.short} image={p.cover ? `media/projects/${p.slug}/${p.cover}` : undefined} jsonld={ld} current="projects/">
+  <header class="phead">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={u('')}>Home</a> / <a href={u('projects/')}>Projects</a> / <span aria-current="page">{p.title}</span></nav>
+      <div class="phead-grid">
+        <div>
+          <ul class="tags">{p.categories.map((c) => <li>{c}</li>)}</ul>
+          <h1>{p.title}</h1>
+          <p class="lede">{p.summary}</p>
+          {p.links && (
+            <p class="plinks">
+              {p.links.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={href(l.href)}>{l.label}</a>)}
+            </p>
+          )}
+        </div>
+        <dl class="meta">
+          <div><dt>When</dt><dd>{p.period}</dd></div>
+          <div><dt>Type</dt><dd>{p.type}</dd></div>
+          {p.org && <div><dt>Context</dt><dd>{p.org}</dd></div>}
+          {p.team && <div><dt>Team</dt><dd>{p.team}</dd></div>}
+          <div><dt>My part</dt><dd>{p.contribution}</dd></div>
+          <div><dt>Evidence</dt><dd><span class="evidence" data-level={level}>{p.evidence}</span></dd></div>
+          <div><dt>Tools</dt><dd>{p.tech.join(', ')}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  {hero && (
+    <section class="wrap herofig">
+      <figure>
+        <a href={img(hero.src)} class="frame"><img src={img(hero.src)} alt={hero.alt} width="1600" height="1000" fetchpriority="high" /></a>
+        <figcaption>{hero.caption}</figcaption>
+      </figure>
+    </section>
+  )}
+
+  <article class="section">
+    <div class="wrap body">
+      <div class="main">
+        {p.problem && (<><h2>The problem</h2><p>{p.problem}</p></>)}
+        {p.pipeline && (<><h2>System</h2><Pipeline stages={p.pipeline} label={`${p.title}: signal chain`} /></>)}
+        {p.approach && (
+          <>
+            <h2>What I did</h2>
+            <ol class="steps">{p.approach.map((a) => <li>{a}</li>)}</ol>
+          </>
+        )}
+        {p.results && (
+          <>
+            <h2>Results</h2>
+            <dl class="facts">{p.results.map((r) => <div><dt>{r.value}</dt><dd>{r.label}</dd></div>)}</dl>
+            <p class="small muted note">Figures are copied from the project’s own outputs{p.evidence.startsWith('Code') ? ' (docs/figures/results.json in the repository) and can be regenerated with one script' : ' and report'}.</p>
+          </>
+        )}
+        {p.limitations && (
+          <>
+            <h2>Limits and honest caveats</h2>
+            <ul>{p.limitations.map((l) => <li>{l}</li>)}</ul>
+          </>
+        )}
+        {!p.media?.length && p.evidence === 'Description only' && (
+          <p class="small muted note">No public photos, code or report exist for this project, so this page describes it in words only. Material is available on request.</p>
+        )}
+      </div>
+      <aside class="side">
+        {demo && (
+          <a class="demo" href={u(`lab/${demo.slug}/`)}>
+            <span class="d-k">Try it in the lab</span>
+            <span class="d-t">{demo.title}</span>
+            <span class="d-s">{demo.short}</span>
+          </a>
+        )}
+      </aside>
+    </div>
+  </article>
+
+  {rest.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="gal-h">Figures and photos</h2>
+        <div class="gallery">
+          {rest.map((m) => (
+            <figure>
+              <a class="frame" href={img(m.src)}><img src={img(m.src)} alt={m.alt} loading="lazy" decoding="async" width="1200" height="800" /></a>
+              <figcaption>{m.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="gal-h">Related projects</h2>
+        <div class="grid3">{related.map((r) => <ProjectCard p={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <nav class="wrap pager" aria-label="More projects">
+    <a href={u(`projects/${prev.slug}/`)}><small>Previous</small><span>{prev.title}</span></a>
+    <a href={u(`projects/${next.slug}/`)} class="nx"><small>Next</small><span>{next.title}</span></a>
+  </nav>
+</Base>
+
+<style>
+  .phead { padding: clamp(6.5rem, 11vw, 9rem) 0 2.5rem; border-bottom: 1px solid var(--line); }
+  .phead-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); gap: 2rem 4rem; align-items: start; }
+  .phead h1 { font-size: var(--step-4); margin: 1rem 0 1.2rem; max-width: 20ch; }
+  .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
+  .plinks { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .meta { margin: 0; border-top: 2px solid var(--ink); }
+  .meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-size: var(--step--1); }
+  .meta dt { color: var(--ink-2); }
+  .meta dd { margin: 0; }
+  @media (max-width: 860px) { .phead-grid { grid-template-columns: 1fr; } }
+  .herofig { margin-top: 2.5rem; }
+  .herofig img { max-height: 78vh; object-fit: contain; background: #fff; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; }
+  .main { max-width: 72ch; }
+  .main h2 { font-size: var(--step-2); margin: 2.6rem 0 1rem; }
+  .main h2:first-child { margin-top: 0; }
+  .steps { padding-left: 1.4em; }
+  .steps li { padding-left: 0.4em; margin-bottom: 0.7em; }
+  .steps li::marker { color: var(--cobalt-ink); font-weight: 700; }
+  .note { margin-top: 0.8rem; }
+  .side { position: relative; }
+  .demo { position: sticky; top: 6rem; display: grid; gap: 0.4rem; padding: 1.2rem; border-radius: var(--radius-m); background: var(--graphite); color: var(--platinum); text-decoration: none; }
+  .d-k { color: var(--amber); font-size: var(--step--1); }
+  .d-t { font-weight: 700; font-size: var(--step-1); color: var(--white); }
+  .d-s { color: var(--muted-dark); font-size: var(--step--1); }
+  .demo:hover .d-t { text-decoration: underline; text-decoration-color: var(--amber); }
+  @media (max-width: 900px) { .body { grid-template-columns: 1fr; } .demo { position: static; } }
+  .gal-h { font-size: var(--step-2); margin-bottom: 1.4rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+  .gallery img { aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 2rem 0 4rem; border-top: 1px solid var(--line); }
+  .pager a { display: grid; text-decoration: none; padding: 0.6rem 0; }
+  .pager small { color: var(--ink-2); }
+  .pager span { font-weight: 650; font-size: var(--step-1); }
+  .pager .nx { text-align: right; }
+  .pager a:hover span { color: var(--cobalt-ink); }
+</style>

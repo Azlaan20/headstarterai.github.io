@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { honours, research } from '../data/content';
+import { u } from '../lib/util';
+---
+<Base title="Achievements" description="Awards and recognition of Azlaan Ranjha: A*STAR SIPGA award, NUST High Achiever Medal, EPCL Spot Award, scholarships and a robotics contest qualification." current="">
+  <PageHead title="Achievements" lede="Awards and recognition, newest first. Award letters are not published because they contain reference numbers and stipend details; they are available on request." crumbs={[{ href: 'achievements/', label: 'Achievements' }]} />
+  <section class="section">
+    <div class="wrap">
+      <ol class="hon">
+        {honours.map((h) => (
+          <li>
+            <p class="h-date">{h.date}</p>
+            <div>
+              <h2>{h.title}</h2>
+              <p class="h-org">{h.org}</p>
+              <p class="muted">{h.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title"><h2>Publication</h2></div>
+      <a class="pub" href={u(`research/${research[0].slug}/`)}>
+        <span class="muted small">{research[0].venue}, {research[0].date}</span>
+        <span class="p-t">{research[0].title}</span>
+        <span class="small">{research[0].status}</span>
+      </a>
+    </div>
+  </section>
+</Base>
+<style>
+  .hon { list-style: none; margin: 0; padding: 0; }
+  .hon li { display: grid; grid-template-columns: 11rem 1fr; gap: 0.5rem 2.5rem; padding: 1.8rem 0; border-top: 1px solid var(--line); margin: 0; }
+  .hon li:last-child { border-bottom: 1px solid var(--line); }
+  .h-date { font-weight: 650; color: var(--cobalt-ink); margin: 0; }
+  .hon h2 { font-size: var(--step-2); }
+  .h-org { font-weight: 600; margin: 0.4rem 0; }
+  .hon .muted { margin: 0; max-width: 60ch; }
+  .pub { display: grid; gap: 0.4rem; padding: 1.4rem 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); text-decoration: none; max-width: 52rem; }
+  .p-t { font-size: var(--step-1); font-weight: 700; }
+  .pub:hover .p-t { color: var(--cobalt-ink); }
+  @media (max-width: 640px) { .hon li { grid-template-columns: 1fr; } }
+</style>

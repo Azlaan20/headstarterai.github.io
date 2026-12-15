@@ -1,0 +1,303 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Pipeline from '../components/Pipeline.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects, allCategories } from '../data/projects';
+import { roles, kindLabel } from '../data/experience';
+import { research, credentials, places } from '../data/content';
+import { demos } from '../data/lab';
+import gh from '../data/github.json';
+import { u, ym, range } from '../lib/util';
+
+const flagship = projects.filter((p) => p.flagship);
+const more = ['holter-monitor', 'patch-antenna', 'dc-motor-pid', 'eeg-filtering', 'battery-management-system', 'pose-estimation']
+  .map((s) => projects.find((p) => p.slug === s)!);
+
+const counts = allCategories
+  .map((c) => ({ c, n: projects.filter((p) => p.categories.includes(c)).length }))
+  .filter((x) => x.n > 0)
+  .sort((a, b) => b.n - a.n);
+const maxN = Math.max(...counts.map((x) => x.n));
+
+const countries = new Set(places.map((p) => p.country)).size;
+const stats = [
+  { value: String(projects.length), label: 'engineering and software projects, from antennas to Kalman filters', href: 'projects/' },
+  { value: String(roles.filter((r) => r.kind !== 'other').length), label: 'roles in research, industry, software and a Formula Student team', href: 'experience/' },
+  { value: String(countries), label: 'countries where I have studied or worked', href: 'journey/' },
+  { value: String(credentials.filter((c) => c.verify).length), label: 'certificates with a public verification link', href: 'certifications/' },
+];
+
+const orgs = roles.filter((r) => r.featured || r.kind === 'software');
+const repos = gh.repos.filter((r) => r.featured).slice(0, 5);
+const langTotals: Record<string, number> = {};
+gh.repos.filter((r) => !r.fork).forEach((r) => Object.entries(r.languages as Record<string, number>).forEach(([k, v]) => (langTotals[k] = (langTotals[k] || 0) + v)));
+const langSum = Object.values(langTotals).reduce((a, b) => a + b, 0);
+const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5);
+---
+<Base title="Azlaan Ranjha" description="Electrical engineer and M.Sc. student in Stuttgart working on radar signal processing, Kalman filtering and vehicle and battery state estimation. Projects, experience, research and interactive demos." theme="dark">
+  <Hero />
+
+  <section class="section stats-sec" aria-label="In numbers">
+    <div class="wrap">
+      <dl class="facts stats row4">
+        {stats.map((s) => (
+          <div><dt>{s.value}</dt><dd><a href={u(s.href)}>{s.label}</a></dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="disc-h">
+    <div class="wrap disc">
+      <div>
+        <h2 id="disc-h">Range of work</h2>
+        <p class="muted measure">Signal processing and estimation are where I am heading. The path there runs through circuits, machines, RF, embedded systems, a petrochemical plant and a biomedical prototype. Bar length is the number of projects in each area, so the weighting reflects the evidence, not a wish list.</p>
+        <a class="textlink" href={u('expertise/')}>How each skill was used</a>
+      </div>
+      <ul class="bars">
+        {counts.map((x) => (
+          <li>
+            <a href={u(`projects/?cat=${encodeURIComponent(x.c)}`)}>
+              <span class="bar-label">{x.c}</span>
+              <span class="bar" style={`--w:${(x.n / maxN) * 100}%`}><span></span></span>
+              <span class="bar-n">{x.n}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band flagship" aria-labelledby="flag-h">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 id="flag-h">Three estimation problems, solved end to end</h2>
+        <p>Independent projects from autumn 2026. Each one is tested, reproducible from a single script and checked against theory or ground truth.</p>
+      </div>
+      {flagship.map((p, i) => (
+        <article class="flag">
+          <div class="flag-text">
+            <p class="flag-n">{['Radar', 'Vehicle dynamics', 'Battery'][i]}</p>
+            <h3><a href={u(`projects/${p.slug}/`)}>{p.title}</a></h3>
+            <p class="muted">{p.short}</p>
+            <Pipeline stages={p.pipeline!} label="Processing chain" />
+            <dl class="facts compact">
+              {p.results!.slice(0, 3).map((r) => <div><dt>{r.value}</dt><dd>{r.label}</dd></div>)}
+            </dl>
+            <p class="flag-links">
+              <a class="btn primary" href={u(`projects/${p.slug}/`)}>Read the case study</a>
+              <a class="btn" href={p.links![0].href}>Source on GitHub</a>
+            </p>
+          </div>
+          <figure class="flag-fig">
+            <img src={u(`media/projects/${p.slug}/${p.cover}`)} alt={p.media![0].alt} loading="lazy" decoding="async" width="1600" height="1000" />
+            <figcaption>{p.media![0].caption}</figcaption>
+          </figure>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 id="more-h">Hardware, biosignals and RF</h2>
+        <p>Team and course projects from NUST, with the reports, schematics and bench photos that back them up.</p>
+      </div>
+      <div class="grid3">
+        {more.map((p) => <ProjectCard p={p} />)}
+      </div>
+      <p class="after"><a class="btn" href={u('projects/')}>All {projects.length} projects</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="exp-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="exp-h">Where I have worked</h2>
+        <p class="muted measure">A research institute in Singapore, a control-systems company in Oman, a petrochemical plant in Karachi, a software fellowship and now a Formula Student team.</p>
+        <a class="textlink" href={u('experience/')}>Full experience</a>
+      </div>
+      <ol class="orgs">
+        {orgs.map((r) => (
+          <li>
+            <a href={u(`experience/#${r.id}`)}>
+              <span class="o-org">{r.orgShort}</span>
+              <span class="o-role">{r.title}</span>
+              <span class="o-meta">{range(r.start, r.end)} <em>{kindLabel[r.kind]}</em></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section research-sec" aria-labelledby="res-h">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 id="res-h">Research</h2>
+        <p>One first-author preprint and a funded research attachment. Status is stated as it is: the preprint is not peer reviewed.</p>
+      </div>
+      <div class="grid2">
+        {research.map((r) => (
+          <a class="rcard" href={u(`research/${r.slug}/`)}>
+            <p class="r-kind">{r.kind} <span>{r.date}</span></p>
+            <h3>{r.title}</h3>
+            <p class="muted">{r.venue}</p>
+            <p class="r-status">{r.status}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band lab-sec" aria-labelledby="lab-h">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 id="lab-h">Engineering lab</h2>
+        <p>Four small simulations you can play with. They run in the browser and are written for teaching, not taken from measured data.</p>
+      </div>
+      <ol class="labs">
+        {demos.map((d) => (
+          <li>
+            <a href={u(`lab/${d.slug}/`)}>
+              <span class="l-n">{d.concepts.slice(0, 2).join(', ')}</span>
+              <span class="l-t">{d.title}</span>
+              <span class="l-s">{d.short}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gh-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="gh-h">On GitHub</h2>
+        <p class="muted measure">{gh.repos.filter((r) => !r.fork).length} public repositories of my own, synced at build time. The language mix is measured by GitHub across those repositories.</p>
+        <div class="langbar" role="img" aria-label={langs.map(([k, v]) => `${k} ${Math.round((v / langSum) * 100)} percent`).join(', ')}>
+          {langs.map(([k, v], i) => <span style={`flex:${v};--i:${i}`} title={k}></span>)}
+        </div>
+        <ul class="langkey">
+          {langs.map(([k, v], i) => <li style={`--i:${i}`}>{k} <span>{Math.round((v / langSum) * 100)} %</span></li>)}
+        </ul>
+        <a class="textlink" href={u('github/')}>Explore all repositories</a>
+      </div>
+      <ul class="repos">
+        {repos.map((r) => (
+          <li>
+            <a href={r.url}>
+              <span class="rp-name">{r.name}</span>
+              <span class="rp-desc">{r.description}</span>
+              <span class="rp-meta">{r.language ?? 'MATLAB'} <span>updated {ym(r.pushed.slice(0, 7), true)}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band closing" aria-labelledby="close-h">
+    <div class="wrap close-grid">
+      <h2 id="close-h">Looking for a Werkstudent, HiWi or internship role in signal processing, estimation or automotive sensing.</h2>
+      <div>
+        <p class="muted">Based in Stuttgart, available from January 2027. English at C1 level, German in progress.</p>
+        <p class="cta-row">
+          <a class="btn primary" href={u('contact/')}>Send a message</a>
+          <a class="btn" href={u('resume/')}>Read the résumé</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stats-sec { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .stats-sec + .section { padding-top: 0; }
+  .stats dd a { text-decoration: none; }
+  .stats dd a:hover { text-decoration: underline; }
+
+  .disc { display: grid; grid-template-columns: minmax(16rem, 0.9fr) 1.1fr; gap: 2.5rem 4rem; align-items: start; }
+  .disc h2 { margin-bottom: 1rem; }
+  .bars { list-style: none; margin: 0; padding: 0; }
+  .bars li { margin: 0; border-top: 1px solid var(--line); }
+  .bars li:last-child { border-bottom: 1px solid var(--line); }
+  .bars a { display: grid; grid-template-columns: 11.5rem 1fr 2rem; align-items: center; gap: 1rem; padding: 0.55rem 0; text-decoration: none; }
+  .bar-label { font-weight: 600; font-size: var(--step--1); }
+  .bar { height: 10px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, var(--amber) 0 18%, var(--cobalt-ink) 18%); border-radius: 999px; }
+  .bar-n { text-align: right; font-weight: 700; }
+  .bars a:hover .bar-label { color: var(--cobalt-ink); }
+  @media (max-width: 860px) { .disc { grid-template-columns: 1fr; } .bars a { grid-template-columns: 9rem 1fr 1.6rem; } }
+
+  .flagship { padding: clamp(4rem, 8vw, 7rem) 0; }
+  .flag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem 3.5rem; padding: 3rem 0; border-top: 1px solid var(--line-dark); align-items: start; }
+  .flag:nth-of-type(even) .flag-fig { order: -1; }
+  .flag-n { color: var(--amber); font-size: var(--step--1); margin-bottom: 0.6rem; }
+  .flag h3 { font-size: var(--step-2); font-stretch: 106%; letter-spacing: -0.015em; margin-bottom: 0.8rem; }
+  .flag h3 a { text-decoration: none; color: var(--white); }
+  .flag h3 a:hover { text-decoration: underline; text-decoration-color: var(--amber); }
+  .flag .facts { margin-top: 1.4rem; }
+  .facts.compact dt { font-size: var(--step-1); }
+  .flag-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .flag-fig img { border-radius: var(--radius-m); background: #fff; width: 100%; }
+  @media (max-width: 900px) { .flag { grid-template-columns: 1fr; } .flag:nth-of-type(even) .flag-fig { order: 0; } }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.2rem; }
+  .after { margin-top: 2rem; }
+
+  .two { display: grid; grid-template-columns: minmax(16rem, 0.8fr) 1.2fr; gap: 2.5rem 4rem; align-items: start; }
+  .two h2 { margin-bottom: 1rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .orgs { list-style: none; margin: 0; padding: 0; }
+  .orgs li { margin: 0; border-top: 1px solid var(--line); }
+  .orgs li:last-child { border-bottom: 1px solid var(--line); }
+  .orgs a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'org meta' 'role role'; gap: 0.1rem 1rem; padding: 0.95rem 0; text-decoration: none; }
+  .o-org { grid-area: org; font-size: var(--step-1); font-weight: 700; font-stretch: 106%; }
+  .o-role { grid-area: role; color: var(--ink-2); font-size: var(--step--1); }
+  .o-meta { grid-area: meta; font-size: var(--step--1); color: var(--ink-2); text-align: right; }
+  .o-meta em { font-style: normal; display: block; color: var(--cobalt-ink); }
+  .orgs a:hover .o-org { color: var(--cobalt-ink); }
+
+  .research-sec { padding-top: 0; }
+  .rcard { display: block; padding: 1.4rem 1.5rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); text-decoration: none; transition: border-color 0.2s; }
+  .rcard:hover { border-color: var(--ink-2); }
+  .rcard h3 { margin: 0.5rem 0; font-size: var(--step-1); }
+  .r-kind { margin: 0; font-size: var(--step--1); font-weight: 600; color: var(--cobalt-ink); display: flex; justify-content: space-between; gap: 1rem; }
+  .r-kind span { color: var(--ink-2); font-weight: 400; }
+  .r-status { margin: 0; font-size: var(--step--1); color: var(--amber-ink); }
+
+  .lab-sec { padding: clamp(4rem, 8vw, 6rem) 0; }
+  .labs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-m); overflow: hidden; }
+  .labs li { margin: 0; background: var(--graphite); }
+  .labs a { display: grid; gap: 0.5rem; padding: 1.4rem; height: 100%; text-decoration: none; transition: background-color 0.2s; }
+  .labs a:hover { background: var(--graphite-2); }
+  .l-n { color: var(--amber); font-size: var(--step--1); }
+  .l-t { font-size: var(--step-1); font-weight: 700; color: var(--white); }
+  .l-s { color: var(--muted-dark); font-size: var(--step--1); }
+
+  .langbar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: 1.4rem 0 0.8rem; gap: 2px; }
+  .langbar span, .langkey li::before { background: var(--lc); }
+  [style*='--i:0'] { --lc: #2c4bd1; } [style*='--i:1'] { --lc: #6a80e0; } [style*='--i:2'] { --lc: #a3b1ec; } [style*='--i:3'] { --lc: #8f99a3; } [style*='--i:4'] { --lc: #c3cad1; }
+  .langkey { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: var(--step--1); }
+  .langkey li { margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; }
+  .langkey li::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 2px; }
+  .langkey span { color: var(--ink-2); }
+  .repos { list-style: none; margin: 0; padding: 0; }
+  .repos li { margin: 0; border-top: 1px solid var(--line); }
+  .repos li:last-child { border-bottom: 1px solid var(--line); }
+  .repos a { display: grid; gap: 0.2rem; padding: 0.9rem 0; text-decoration: none; }
+  .rp-name { font-weight: 700; }
+  .rp-desc { color: var(--ink-2); font-size: var(--step--1); }
+  .rp-meta { font-size: 0.8rem; color: var(--ink-2); display: flex; gap: 1rem; }
+  .repos a:hover .rp-name { color: var(--cobalt-ink); }
+
+  .closing { padding: clamp(4rem, 8vw, 6.5rem) 0; border-bottom: 1px solid var(--line-dark); }
+  .close-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem 4rem; align-items: end; }
+  .closing h2 { color: var(--white); max-width: 22ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  @media (max-width: 860px) { .close-grid { grid-template-columns: 1fr; } }
+</style>

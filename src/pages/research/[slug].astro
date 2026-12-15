@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { research } from '../../data/content';
+import { u } from '../../lib/util';
+export function getStaticPaths() { return research.map((r) => ({ params: { slug: r.slug }, props: { r } })); }
+const { r } = Astro.props as { r: (typeof research)[number] };
+const ld = r.href ? { '@type': 'ScholarlyArticle', headline: r.title, url: r.href, datePublished: '2023-10-21', author: r.authors.split(', ').map((n) => ({ '@type': 'Person', name: n })) } : undefined;
+---
+<Base title={r.title} description={r.summary.slice(0, 155)} jsonld={ld} current="research/">
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={u('')}>Home</a> / <a href={u('research/')}>Research</a></nav>
+      <p class="kind">{r.kind}, {r.date}</p>
+      <h1>{r.title}</h1>
+      <p class="lede">{r.venue}</p>
+      <p class="muted">{r.authors}</p>
+      <p class="status">{r.status}</p>
+      {r.href && <p><a class="btn primary" href={r.href}>Read on arXiv</a></p>}
+    </div>
+  </header>
+  <article class="section">
+    <div class="wrap measure">
+      <h2>Summary</h2>
+      <p>{r.summary}</p>
+      <dl class="facts">{r.findings.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>
+      <h2>My role</h2>
+      <p>{r.myRole}</p>
+      <h2>Limits</h2>
+      <ul>{r.limitations.map((l) => <li>{l}</li>)}</ul>
+      {r.slug === 'holter-ecg-preprint' && <p><a class="textlink" href={u('projects/holter-monitor/')}>The final-year hardware prototype that followed</a></p>}
+      {r.slug === 'astar-cardiac-mri' && <p><a class="textlink" href={u('experience/#astar')}>The role on the experience page</a></p>}
+    </div>
+  </article>
+</Base>
+<style>
+  .kind { color: var(--cobalt-ink); font-weight: 650; margin-bottom: 1rem; }
+  .page-head h1 { font-size: var(--step-3); max-width: 28ch; }
+  .status { color: var(--amber-ink); font-weight: 600; }
+  article h2 { font-size: var(--step-2); margin: 2.4rem 0 1rem; }
+  article h2:first-child { margin-top: 0; }
+  .facts { margin: 1.5rem 0; }
+</style>

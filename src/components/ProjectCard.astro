@@ -1,0 +1,52 @@
+---
+import type { Project } from '../data/projects';
+import { u } from '../lib/util';
+interface Props { p: Project; size?: 'normal' | 'wide'; headingLevel?: 'h2' | 'h3' }
+const { p, size = 'normal', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const searchText = [p.title, p.short, p.summary, ...(p.approach ?? []), ...(p.pipeline ?? []), ...p.tech, ...p.categories].join(' ');
+const text = (searchText + (/\b(EKF|UKF|Kalman)\b/.test(searchText) ? ' kalman filter' : '')).toLowerCase();
+const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? 'code' : p.evidence.startsWith('Report') ? 'report' : 'desc';
+---
+<article class:list={['pcard', size]} data-project
+  data-cats={p.categories.join('|')} data-tech={p.tech.join('|')} data-year={p.year} data-type={p.type}
+  data-title={p.title.toLowerCase()} data-text={text}>
+  <a class="hit" href={u(`projects/${p.slug}/`)}>
+    <div class="thumb">
+      {p.cover ? (
+        <img src={u(`media/projects/${p.slug}/${p.cover}`)} alt="" loading="lazy" decoding="async" width="640" height="400" />
+      ) : (
+        <div class="thumb-diagram" aria-hidden="true">
+          {(p.pipeline ?? p.tech).slice(0, 5).map((s, i, a) => <span data-pos={i === 0 ? 'in' : i === a.length - 1 ? 'out' : 'mid'}>{s}</span>)}
+        </div>
+      )}
+    </div>
+    <div class="body">
+      <p class="meta"><span>{p.year}</span><span>{p.type}</span></p>
+      <H class="title">{p.title}</H>
+      <p class="short">{p.short}</p>
+      <p class="evidence" data-level={level}>{p.evidence}</p>
+    </div>
+  </a>
+</article>
+<style>
+  .pcard { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; transition: border-color 0.2s var(--ease), transform 0.25s var(--ease); }
+  .pcard:hover { border-color: var(--ink-2); }
+  .hit { display: grid; grid-template-rows: auto 1fr; height: 100%; text-decoration: none; color: inherit; }
+  .thumb { aspect-ratio: 16 / 10; background: var(--paper-2); overflow: hidden; border-bottom: 1px solid var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .pcard:hover .thumb img { transform: scale(1.03); }
+  .thumb-diagram { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 1.2rem 1.4rem; background: var(--graphite); }
+  .thumb-diagram span { font-size: 0.8rem; color: var(--platinum); padding-left: 1.2rem; position: relative; }
+  .thumb-diagram span::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1.5px solid var(--muted-dark); }
+  .thumb-diagram span[data-pos='in']::before { background: var(--amber); border-color: var(--amber); }
+  .thumb-diagram span[data-pos='out']::before { background: var(--cobalt); border-color: var(--cobalt); }
+  .body { padding: 1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .meta { display: flex; gap: 0.8rem; margin: 0; font-size: 0.8rem; color: var(--ink-2); }
+  .title { font-size: var(--step-1); line-height: 1.2; }
+  .short { margin: 0; color: var(--ink-2); font-size: var(--step--1); flex: 1; }
+  .evidence { margin-top: 0.3rem; }
+  .wide .hit { grid-template-columns: 1.1fr 1fr; grid-template-rows: none; }
+  .wide .thumb { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+  @media (max-width: 760px) { .wide .hit { grid-template-columns: 1fr; } .wide .thumb { aspect-ratio: 16/10; border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>

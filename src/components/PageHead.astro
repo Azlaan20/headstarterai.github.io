@@ -1,0 +1,18 @@
+---
+import { u } from '../lib/util';
+interface Props { title: string; lede?: string; crumbs?: { href: string; label: string }[]; dark?: boolean }
+const { title, lede, crumbs = [], dark = false } = Astro.props;
+---
+<header class:list={['page-head', { band: dark }]}>
+  <div class="wrap">
+    {crumbs.length > 0 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={u('')}>Home</a>
+        {crumbs.map((c) => <> / <a href={u(c.href)}>{c.label}</a></>)}
+      </nav>
+    )}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</header>
