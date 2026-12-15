@@ -120,9 +120,7 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
         </p>
       </div>
       <div class="hw-figs">
-        <figure><img src={u('media/projects/holter-monitor/scope-before-offset.webp')} alt={holter.media![1].alt} loading="lazy" width="1600" height="1200" /><figcaption>Measured on the oscilloscope</figcaption></figure>
-        <figure><img src={u('media/projects/holter-monitor/breadboard-ina-rld.webp')} alt={holter.media![6].alt} loading="lazy" width="1600" height="900" /><figcaption>Instrumentation amplifier on the breadboard</figcaption></figure>
-        <figure><img src={u('media/projects/holter-monitor/python-gui.webp')} alt={holter.media![2].alt} loading="lazy" width="1202" height="739" /><figcaption>Python desktop app</figcaption></figure>
+        <Pipeline stages={holter.pipeline!} label={`${holter.title}: signal chain`} />
       </div>
     </div>
   </section>
@@ -296,11 +294,7 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
   .hw .facts { margin: 1.2rem 0; }
   .rk { display: inline-block; font-size: 0.72rem; font-weight: 650; padding: 0.05rem 0.4rem; border-radius: 3px; background: color-mix(in srgb, #0f766e 15%, white); color: #0b5a54; }
   .hw-links { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; }
-  .hw-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-  .hw-figs figure:first-child { grid-column: 1 / -1; }
-  .hw-figs img { width: 100%; border-radius: var(--radius-m); border: 1px solid var(--line); aspect-ratio: 16 / 10; object-fit: cover; background: #fff; }
-  .hw-figs figure:first-child img { aspect-ratio: 16 / 9; }
-  .hw-figs figcaption { margin-top: 0.3rem; }
+  .hw-figs { align-self: center; min-width: 0; }
   @media (max-width: 900px) { .hw { grid-template-columns: 1fr; } }
   .path-sec { padding-top: 0; }
   .paths { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.8rem; }

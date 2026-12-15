@@ -90,10 +90,9 @@ with sync_playwright() as p:
     # old SIPGA URL redirects to the corrected page
     pg.goto(SITE + 'research/astar-cardiac-mri/'); pg.wait_for_timeout(1500)
     report['interactions']['old_sipga_url_redirects_to'] = pg.url.split('headstarterai.github.io')[-1]
-    # Holter gallery: every image decodes
+    # Holter case study: no FYP figures are published until the team agrees; the signal chain is drawn instead
     pg.goto(SITE + 'projects/holter-monitor/')
-    pg.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); pg.wait_for_timeout(1500)
-    report['interactions']['holter_images_loaded'] = pg.evaluate("(() => { const a=[...document.querySelectorAll('main img')]; return a.filter(i=>i.complete&&i.naturalWidth>0).length + ' of ' + a.length })()")
+    report['interactions']['holter_page'] = pg.evaluate("(() => ({ images: document.querySelectorAll('main img').length, signal_chain_stages: document.querySelectorAll('main .pipeline li, main [data-stage]').length, results: document.querySelectorAll('main .facts > div').length }))()")
     # CSV export from each lab demo
     for slug in ['kalman-tracker', 'fmcw-radar', 'filter-designer', 'pid-motor']:
         pg.goto(SITE + f'lab/{slug}/'); pg.wait_for_timeout(1200)

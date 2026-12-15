@@ -12,11 +12,11 @@ Project: **Low Cost Efficient Holter Monitor** (group DE-43 EE), B.E. Electrical
 
 All three were read in full: text, figures, tables and slide images. The deck has no speaker notes and no hidden slides.
 
-## Figures published on the site
+## Figures prepared for the site (not published)
 
-All were re-encoded to WebP with metadata stripped. None shows a person, an ID or patient data.
+These 19 figures were prepared (re-encoded to WebP, metadata stripped; none shows a person, an ID or patient data) but are **not published**. Removing identifiers does not settle copyright: the slides and report are joint work of four students, and the report assigns IP to NUST College of E&ME. They are held privately until Azlaan confirms that the team (and, if needed, the college) agree. The case study uses text, the signal-chain diagram drawn by the site and the verified figures below instead. To publish later: copy the files back to `public/media/projects/holter-monitor/` and restore the `media` list (see Git history of this file's commit).
 
-| Site file | Content | Type | Source |
+| Prepared file | Content | Type | Source |
 | --- | --- | --- | --- |
 | architecture.webp | System block diagram | Schematic | Slide 5 |
 | scope-before-offset.webp | Clean PQRST on oscilloscope, before offset stage | Measurement | Slide 68; report fig. 48 |
@@ -73,9 +73,24 @@ Figure numbers follow the report's list of figures; the body text numbers some f
 | PCB fabricated | Slides 59, 74; §4.6.1 | Stated | Shown as design only: no photo of an assembled board |
 | 3D-printed enclosure (~85 g) | §3.8.3, §5.2.2 | Stated | Shown as CAD design only: no photo |
 
-## Questions for Azlaan
+## Individual contributions that need Azlaan's confirmation
 
-1. Confirm your individual responsibilities. The site currently says your focus was the software and signal-processing side (the Python application and its digital filters), from your LinkedIn entry. Your LinkedIn also says you implemented R-peak detection and heart-rate estimation; the report says these were not completed, so the site does not claim them.
-2. Do your teammates agree to the figures and bench photos being published? If anyone objects, delete the files listed above and their entries in `src/data/projects.ts`.
-3. Was there an award (the file name says "Gold Medal")? If yes, share the certificate or official announcement and it can be added.
-4. Do you want the report published as a PDF? That needs written permission under its copyright page; a redacted version without pages i–iv would be prepared.
+The documents describe team work and do not assign roles. The site therefore says only "Team project" until each item below is confirmed (yes / no / shared, with whom):
+
+1. Analog front end: instrumentation amplifier and right-leg drive design and breadboarding.
+2. High-pass, Twin-T notch and band-pass filter design (Proteus and MATLAB) and AC sweeps.
+3. Offset and Zener limiter stage; ±9 V battery supply.
+4. ESP32 firmware: ADC sampling, averaging, UART streaming, relay control, battery measurement.
+5. Python desktop application (PyQt5, PyQtGraph, PySerial): live plot, port handling, statistics, CSV export.
+6. Digital filters in the app: 50 Hz notch, Butterworth high- and low-pass, Kalman smoother.
+7. PCB layout (the documents name Altium, KiCad and Proteus in different places: which one?).
+8. Enclosure CAD.
+9. Bench testing and oscilloscope measurements.
+10. Report writing (which chapters) and the defence presentation.
+11. R-peak detection and heart-rate estimation: LinkedIn says you implemented these; the report says they were not completed. Was any version working, and is there evidence?
+
+## Other open questions
+
+1. Do your teammates (and NUST, if required) agree to the figures being published?
+2. Was there an award (the presentation file name says "Gold Medal")? Only an official certificate or announcement would justify mentioning it.
+3. Do you want a redacted report published? Needs written permission under its copyright page.
