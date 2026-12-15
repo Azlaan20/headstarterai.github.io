@@ -15,25 +15,25 @@ npm run build      # dist/
 
 | Environment | URL | Source | Indexed |
 | --- | --- | --- | --- |
-| Preview | https://azlaan20.github.io/portfolio-preview/ | Built output pushed to `Azlaan20/portfolio-preview` (main) | No (`noindex`, robots disallow) |
-| Production (current, unchanged) | https://azlaan20.github.io/headstarterai.github.io/ | Old static site on `main` of `headstarterai.github.io` | Yes |
-| Source of the redesign | branch `redesign` of `headstarterai.github.io` | Astro project | n/a |
+| Production | https://azlaan20.github.io/headstarterai.github.io/ | `main` of `headstarterai.github.io`, built by the `Deploy site` workflow (GitHub Actions) | Yes |
+| Preview | https://azlaan20.github.io/portfolio-preview/ | Built output pushed to `Azlaan20/portfolio-preview` | No (`noindex`, robots disallow) |
+| Old Netlify site (2023) | separate Netlify project | Not connected to this repository | Should be retired, see `deployment-verification.md` |
 
-### Refreshing the preview
+Pushes to `main` deploy automatically; the workflow also runs weekly to refresh the GitHub snapshot. Work happens on branches and reaches `main` through pull requests.
+
+### Refreshing the preview (for reviewing a branch before merging)
 
 ```bash
 SITE_URL=https://azlaan20.github.io BASE_PATH=/portfolio-preview PUBLIC_PREVIEW=true npx astro build --outDir /tmp/preview
 # copy /tmp/preview into a clone of portfolio-preview, add an empty .nojekyll, commit, push
 ```
 
-### Publishing to production (only after approval)
+### Rollback
 
-1. Merge `redesign` into `main` of `headstarterai.github.io` (the old site stays in Git history).
-2. In the repository settings, set **Pages > Source** to **GitHub Actions**.
-3. The `Deploy site` workflow builds and publishes. It then runs weekly to refresh the GitHub snapshot.
-4. Optionally archive or delete `portfolio-preview`.
-
-Rollback: revert the merge commit on `main`, or set Pages back to "Deploy from a branch: main" on a commit of the old site.
+1. Find the last good commit on `main` (Actions > Deploy site shows which commit each run deployed).
+2. `git revert <bad commit>` (or the merge commit, with `-m 1`) and push to `main`; the workflow redeploys within about two minutes.
+3. If the workflow itself is broken: Actions > Deploy site > pick the last successful run > **Re-run all jobs** redeploys that commit's build.
+4. Never force-push `main` to roll back.
 
 ## Updating content
 

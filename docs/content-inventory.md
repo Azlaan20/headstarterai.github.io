@@ -13,7 +13,7 @@ Verification status: **V** verified against a primary source (repository output,
 | Warehouse worker (Klett) | Filder-Personal | 06–07/2026 | Palletising | LinkedIn | L | Experience only (not on résumé) |
 | Graduate Engineering Trainee | Engro Polymer & Chemicals | 07/2025–02/2026 | Utilities, protection, MOC, Power BI, ETP commissioning | LinkedIn, selection letter (redacted), Spot Award letter | V | Experience, home, résumé |
 | Software Engineering Fellow | Headstarter AI | 07–09/2024 | Three web apps | LinkedIn, public repositories | V | Experience, projects |
-| SIPGA Research Intern | A*STAR BII | 06–09/2024 | Cardiac MRI data preparation and checks | Award and completion letters | V | Experience, research, home |
+| SIPGA Research Intern | A*STAR BII | 06–09/2024 | Brain-age estimation from patient brain MRI (corrected December 2026; earlier versions wrongly said cardiac MRI) | Award and completion letters; Azlaan's direct confirmation | V | Experience, research, home |
 | AI Intern | CodeClause | 09–10/2023 | Guided exercises | Completion letter | V | Experience (Training), archive |
 | AI and ML Intern | CodSoft | 08–09/2023 | Guided exercises | Completion certificates | V | Experience (Training), archive |
 | Engineering Intern | Yokogawa Oman | 07–09/2023 | DCS/PLC/SCADA exposure | Internship letter (scanned) | V | Experience, home |
@@ -26,7 +26,7 @@ Verification status: **V** verified against a primary source (repository output,
 | FMCW MIMO radar pipeline | 2026 | Independent | Repository, CI, `results.json` | 5 generated result figures | V |
 | Vehicle state and friction estimation | 2026 | Independent | Repository, CI, `results.json` | 3 figures | V |
 | Battery SOC estimation | 2026 | Independent | Repository, CI, `results.json` | 4 figures | V |
-| Holter monitor (FYP) | 2024–25 | Final-year team | LinkedIn, arXiv, private repo README | ECG beat plot from the private repo | L (prototype), V (preprint) |
+| Holter monitor (FYP) | 2024–25 | Final-year team of four | Final report (118 pp.), defence slides (77), LinkedIn, arXiv | 19 slide-native figures, see `fyp-evidence.md` | V (report and slides), team result |
 | Pose estimation | 2025 | Course team | Public repository and report | Depth map only (no face) | V |
 | Buck converter | 2024 | Course team | LinkedIn description | None | L |
 | RISC microcontroller on FPGA | 2024 | Course team | LinkedIn | None | L |

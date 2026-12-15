@@ -14,7 +14,7 @@
 | pantryTracker_app | Public | Case study with live demo, GitHub | |
 | flashcard_saas | Public | Case study with live demo, GitHub | |
 | customer-support-chatbot | Public | Case study, GitHub | |
-| headstarterai.github.io | Public | GitHub ("source of this website") | Redesign on branch `redesign` |
+| headstarterai.github.io | Public | GitHub ("source of this website") | Astro site on `main`; improvements on branch `portfolio-improvements` |
 | Azlaan20 | Public | GitHub | Profile README |
 | linedesk, it-cert-automation-practice, ws-eng-conduit-ai-assessment | Public forks | Hidden via `github-overrides.json` | Third-party code; deletion awaits decision |
 | Cloud_Connected_Wireless_Holter_Monitor | Private | Holter case study and preprint page describe it; not linked | Publish only if Azlaan agrees |
