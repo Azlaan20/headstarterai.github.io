@@ -11,7 +11,7 @@ const verified = credentials.filter((c) => c.verify).length;
   <PageHead title="Certifications" lede={`${credentials.length} courses and certificates. ${verified} of them link to the issuer’s own verification page; the rest are listed on LinkedIn or available on request.`} crumbs={[{ href: 'certifications/', label: 'Certifications' }]} />
   <section class="section">
     <div class="wrap">
-      <form class="controls" data-filters role="search" onsubmit="return false">
+      <form class="controls" data-filters role="search">
         <label class="field">Search<input type="search" name="q" placeholder="Jetson, MATLAB, IBM…" autocomplete="off" /></label>
         <label class="field">Area<select name="area"><option value="">All areas</option>{areas.map((a) => <option>{a}</option>)}</select></label>
         <label class="field">Issuer<select name="issuer"><option value="">All issuers</option>{issuers.map((a) => <option>{a}</option>)}</select></label>
@@ -38,6 +38,7 @@ const verified = credentials.filter((c) => c.verify).length;
 </Base>
 <script>
   const form = document.querySelector('[data-filters]') as HTMLFormElement;
+  form.addEventListener('submit', (e) => e.preventDefault());
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-cert]'));
   const count = document.querySelector('[data-count]') as HTMLElement;
   const empty = document.querySelector('[data-empty]') as HTMLElement;

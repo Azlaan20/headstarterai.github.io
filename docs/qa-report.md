@@ -1,5 +1,49 @@
 # QA report
 
+## December 2026 improvement pass (branch `portfolio-improvements`)
+
+Run on 15 December 2026 against the production build served locally. Earlier sections below are the baseline from the first release of this site.
+
+| Check | Baseline (main, a01214d) | After |
+| --- | --- | --- |
+| `npm test` (Vitest) | 4 of 4 | 35 of 35 (numerics, CSV, content consistency incl. SIPGA, availability, sideslip value, FYP figures and authorship wording) |
+| `astro check` | 4 type errors | 0 errors, 0 warnings |
+| `npm audit` | 4 moderate | 0 |
+| Pages, broken links, console errors, overflow at 390 px, axe violations | 41 / 0 / 0 / 0 / 0 | 41 / 0 / 0 / 0 / 0 (mobile pass with the CSP active) |
+| Old URL `/research/astar-cardiac-mri/` | n/a | Redirects to `/research/astar-brain-age-mri/` |
+| `?focus=biomedical` | n/a | "2 of 20 projects" |
+| Holter case study | n/a | No FYP figures published (held back pending rights); 10-stage signal chain and 4 labelled results render |
+| CSV export (Kalman, radar, filters, PID) | n/a | 84 / 8192 / 2048 / 4000 rows, parameters and seed in header lines |
+| PID with kp=10, ki=300, saturation off | Plot filled with NaN | "Unstable" warning, no crash |
+| Contact form when the EmailJS module fails to load once | Stuck: the failed import stayed cached | Second attempt loads and sends (API call intercepted in the test; no real email) |
+| CV PDF | 2 pages | 2 pages, regenerated, metadata title only |
+
+Lighthouse after the changes (median of 3 runs for home and Holter on mobile, 1 run elsewhere):
+
+| Page | Form | Runs | Perf | A11y | Best pr. | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|---|
+| contact | mobile | 1 | 100 | 100 | 100 | 100 | 1.65 s | 0.000 | 0 ms |
+| experience | desktop | 1 | 100 | 100 | 100 | 100 | 0.40 s | 0.000 | 0 ms |
+| experience | mobile | 1 | 100 | 100 | 100 | 100 | 1.65 s | 0.000 | 0 ms |
+| github | mobile | 1 | 99 | 100 | 100 | 100 | 1.80 s | 0.000 | 0 ms |
+| holter | desktop | 1 | 100 | 100 | 100 | 100 | 0.48 s | 0.000 | 0 ms |
+| holter | mobile | 3 | 99 | 100 | 100 | 100 | 2.10 s | 0.000 | 0 ms |
+| home | desktop | 1 | 100 | 100 | 100 | 100 | 0.55 s | 0.000 | 0 ms |
+| home | mobile | 3 | 98 | 100 | 100 | 100 | 2.25 s | 0.000 | 0 ms |
+| lab-radar | desktop | 1 | 100 | 100 | 100 | 100 | 0.48 s | 0.000 | 0 ms |
+| lab-radar | mobile | 1 | 99 | 100 | 100 | 100 | 1.80 s | 0.000 | 78 ms |
+| projects | desktop | 1 | 100 | 100 | 100 | 100 | 0.73 s | 0.000 | 0 ms |
+| projects | mobile | 1 | 99 | 100 | 100 | 100 | 2.03 s | 0.000 | 0 ms |
+| research-astar | mobile | 1 | 100 | 100 | 100 | 100 | 1.65 s | 0.000 | 0 ms |
+| resume | mobile | 1 | 100 | 100 | 100 | 100 | 1.65 s | 0.000 | 0 ms |
+
+Scores match the baseline below within run-to-run noise; the CSP and the extra home-page sections did not cost performance.
+
+Screenshots before (`/tmp/screens` at the start of the pass) and after are in the deliverables package, at 1440, 820 and 390 px.
+
+Not tested: a live EmailJS delivery (needs your go-ahead: one message to your own inbox), production Lighthouse (blocked from this environment).
+
+
 Run on 15 December 2026 against the production build served locally (Playwright Chromium, Lighthouse 12, axe-core 4). Raw results: `tests/results/e2e.json`.
 
 ## Functional tests
@@ -24,7 +68,7 @@ Run on 15 December 2026 against the production build served locally (Playwright 
 | Nested URL refresh | Every route is its own `index.html`, so reloading `/projects/patch-antenna/` works on GitHub Pages |
 | Hero without WebGL or JavaScript | Build-time SVG of the same simulation stays visible |
 
-Not tested automatically: a real EmailJS send (it would email the inbox, and the sandbox blocks the EmailJS CDN). The form uses the same service, template and field names as the live site.
+Not tested automatically: a real EmailJS send (it would email the inbox). The form uses the same service, template and field names as the live site.
 
 ## Accessibility
 
@@ -101,11 +145,11 @@ Desktop, tablet and mobile full-page screenshots of every page are in the delive
 
 ## Outstanding limitations and open questions
 
-1. Production has not been replaced; that waits for approval (see `operations.md`).
+1. Production runs the earlier Astro release; the December improvements are on branch `portfolio-improvements` until merged.
 2. Private Holter repository: publish or keep private? The case study does not link it.
 3. Three public forks are hidden on the site but still public on GitHub; deleting them is irreversible and left for approval.
-4. No photo of the Holter prototype is used; one with everyone's consent would strengthen that case study.
+4. The Holter case study now uses 19 figures from the defence slides; no photo of the fabricated PCB or enclosure exists in the documents.
 5. Buck converter, RISC/FPGA and PIC18 projects have descriptions only; schematics, waveforms or code would upgrade them.
 6. NUST honours, test scores and the NERC result rest on LinkedIn statements; no documents were checked.
 7. The GitHub snapshot was taken through the browser because the build sandbox could not reach the user endpoints; the weekly workflow takes over after publication.
-8. No Content-Security-Policy. Lighthouse numbers are lab measurements, not field data.
+8. CSP is a meta tag (GitHub Pages cannot send headers), so `frame-ancestors` is not enforced. Lighthouse numbers are lab measurements, not field data.

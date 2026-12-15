@@ -96,3 +96,27 @@ export function bindRange(root: HTMLElement, name: string, fmt: (v: number) => s
 export function reducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
+
+/** Reset button: restores every control to its initial (HTML) value. */
+export function wireReset(root: HTMLElement, after?: () => void) {
+  root.querySelector('[data-reset]')?.addEventListener('click', () => {
+    root.querySelectorAll<HTMLInputElement>('input').forEach((el) => {
+      if (el.type === 'checkbox') { el.checked = el.defaultChecked; el.dispatchEvent(new Event('change')); }
+      else { el.value = el.defaultValue; el.dispatchEvent(new Event('input')); }
+    });
+    after?.();
+  });
+}
+
+/** Seed field: integer >= 1; invalid input falls back to 1 and is shown. */
+export function wireSeed(root: HTMLElement, onSeed: (seed: number) => void) {
+  const el = root.querySelector<HTMLInputElement>('[name="seed"]');
+  if (!el) return;
+  const read = () => {
+    let v = Math.floor(Number(el.value));
+    if (!Number.isFinite(v) || v < 1) { v = 1; el.value = '1'; }
+    onSeed(v);
+  };
+  el.addEventListener('change', read);
+  read();
+}

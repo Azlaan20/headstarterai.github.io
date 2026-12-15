@@ -7,11 +7,14 @@ import { projects, allCategories } from '../data/projects';
 import { roles, kindLabel } from '../data/experience';
 import { research, credentials, places } from '../data/content';
 import { demos } from '../data/lab';
+import { pathways } from '../data/pathways';
+import { profile } from '../data/profile';
 import gh from '../data/github.json';
 import { u, ym, range } from '../lib/util';
 
 const flagship = projects.filter((p) => p.flagship);
-const more = ['holter-monitor', 'patch-antenna', 'dc-motor-pid', 'eeg-filtering', 'battery-management-system', 'pose-estimation']
+const holter = projects.find((p) => p.slug === 'holter-monitor')!;
+const more = ['patch-antenna', 'dc-motor-pid', 'eeg-filtering', 'battery-management-system', 'buck-converter', 'pose-estimation']
   .map((s) => projects.find((p) => p.slug === s)!);
 
 const counts = allCategories
@@ -20,13 +23,16 @@ const counts = allCategories
   .sort((a, b) => b.n - a.n);
 const maxN = Math.max(...counts.map((x) => x.n));
 
-const countries = new Set(places.map((p) => p.country)).size;
+const epcl = roles.find((r) => r.id === 'epcl')!;
+const epclMonths = (Number(epcl.end!.slice(0, 4)) - Number(epcl.start.slice(0, 4))) * 12 + Number(epcl.end!.slice(5)) - Number(epcl.start.slice(5)) + 1;
+// Evidence, not volume: each figure points to something a reviewer can open.
 const stats = [
-  { value: String(projects.length), label: 'engineering and software projects, from antennas to Kalman filters', href: 'projects/' },
-  { value: String(roles.filter((r) => r.kind !== 'other').length), label: 'roles in research, industry, software and a Formula Student team', href: 'experience/' },
-  { value: String(countries), label: 'countries where I have studied or worked', href: 'journey/' },
-  { value: String(credentials.filter((c) => c.verify).length), label: 'certificates with a public verification link', href: 'certifications/' },
+  { value: String(flagship.length), label: 'estimation pipelines in Python with tests and CI, evaluated in simulation', href: 'projects/?focus=estimation' },
+  { value: '1', label: 'ECG hardware prototype built, measured and documented by a four-person team', href: 'projects/holter-monitor/' },
+  { value: `${epclMonths} months`, label: 'as a graduate engineering trainee in power and protection at a petrochemical plant', href: 'experience/#epcl' },
+  { value: '2', label: 'research outputs: an ECG preprint (2023) and a funded MRI brain-age attachment at A*STAR (2024)', href: 'research/' },
 ];
+void places; void credentials;
 
 const orgs = roles.filter((r) => r.featured || r.kind === 'software');
 const repos = gh.repos.filter((r) => r.featured).slice(0, 5);
@@ -72,13 +78,13 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
   <section class="band flagship" aria-labelledby="flag-h">
     <div class="wrap">
       <div class="section-title">
-        <h2 id="flag-h">Three estimation problems, solved end to end</h2>
-        <p>Independent projects from autumn 2026. Each one is tested, reproducible from a single script and checked against theory or ground truth.</p>
+        <h2 id="flag-h">Three estimation pipelines, implemented and evaluated in simulation</h2>
+        <p>Independent projects from late 2026. Each is tested, reproducible from a single script and checked against theory or simulated ground truth. None has been run on real sensor data yet.</p>
       </div>
       {flagship.map((p, i) => (
         <article class="flag">
           <div class="flag-text">
-            <p class="flag-n">{['Radar', 'Vehicle dynamics', 'Battery'][i]}</p>
+            <p class="flag-n">{['Radar', 'Vehicle dynamics', 'Battery'][i]}, simulation</p>
             <h3><a href={u(`projects/${p.slug}/`)}>{p.title}</a></h3>
             <p class="muted">{p.short}</p>
             <Pipeline stages={p.pipeline!} label="Processing chain" />
@@ -99,10 +105,44 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
     </div>
   </section>
 
+  <section class="section hw-sec" aria-labelledby="hw-h">
+    <div class="wrap hw">
+      <div>
+        <p class="hw-k">Hardware, final-year team project, 2025</p>
+        <h2 id="hw-h"><a href={u('projects/holter-monitor/')}>{holter.title}</a></h2>
+        <p class="muted measure">{holter.short}</p>
+        <dl class="facts compact">
+          {holter.results!.slice(0, 2).map((r) => <div><dt>{r.value}</dt><dd><span class="rk">{r.kind}</span> {r.label}</dd></div>)}
+        </dl>
+        <p class="hw-links">
+          <a class="btn primary" href={u('projects/holter-monitor/')}>Read the case study</a>
+          <a class="textlink" href={u('research/holter-ecg-preprint/')}>Earlier ECG preprint (2023)</a>
+        </p>
+      </div>
+      <div class="hw-figs">
+        <Pipeline stages={holter.pipeline!} label={`${holter.title}: signal chain`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section path-sec" aria-labelledby="path-h">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 id="path-h">Browse by focus</h2>
+        <p>Each link opens only the projects and roles that contain evidence for that area.</p>
+      </div>
+      <ul class="paths">
+        {pathways.map((pw) => (
+          <li><a href={u(`projects/?focus=${pw.slug}`)}><span class="p-l">{pw.label}</span><span class="p-b">{pw.blurb}</span><span class="p-n">{pw.projects.length} projects{pw.roles.length ? `, ${pw.roles.length} role${pw.roles.length > 1 ? 's' : ''}` : ''}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="more-h">
     <div class="wrap">
       <div class="section-title">
-        <h2 id="more-h">Hardware, biosignals and RF</h2>
+        <h2 id="more-h">More hardware, control and RF</h2>
         <p>Team and course projects from NUST, with the reports, schematics and bench photos that back them up.</p>
       </div>
       <div class="grid3">
@@ -191,7 +231,7 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
             <a href={r.url}>
               <span class="rp-name">{r.name}</span>
               <span class="rp-desc">{r.description}</span>
-              <span class="rp-meta">{r.language ?? 'MATLAB'} <span>updated {ym(r.pushed.slice(0, 7), true)}</span></span>
+              <span class="rp-meta">{r.language ?? 'Language not detected by GitHub'} <span>updated {ym(r.pushed.slice(0, 7), true)}</span></span>
             </a>
           </li>
         ))}
@@ -201,12 +241,12 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
 
   <section class="band closing" aria-labelledby="close-h">
     <div class="wrap close-grid">
-      <h2 id="close-h">Looking for a Werkstudent, HiWi or internship role in signal processing, estimation or automotive sensing.</h2>
+      <h2 id="close-h">Looking for a technical Werkstudent or HiWi role in signal processing, estimation or autonomous systems.</h2>
       <div>
-        <p class="muted">Based in Stuttgart, available from January 2027. English at C1 level, German in progress.</p>
+        <p class="muted">{profile.availability} English at C1 level, German in progress.</p>
         <p class="cta-row">
           <a class="btn primary" href={u('contact/')}>Send a message</a>
-          <a class="btn" href={u('resume/')}>Read the résumé</a>
+          <a class="btn" href={u('documents/Azlaan_Ranjha_CV.pdf')} download>Download CV (PDF)</a>
         </p>
       </div>
     </div>
@@ -245,6 +285,25 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
   .flag-fig img { border-radius: var(--radius-m); background: #fff; width: 100%; }
   @media (max-width: 900px) { .flag { grid-template-columns: 1fr; } .flag:nth-of-type(even) .flag-fig { order: 0; } }
 
+  .hw-sec { padding-top: clamp(3rem, 6vw, 5rem); }
+  .hw { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem 3.5rem; align-items: start; }
+  .hw-k { color: var(--amber-ink); font-size: var(--step--1); font-weight: 600; margin-bottom: 0.6rem; }
+  .hw h2 { margin-bottom: 0.8rem; }
+  .hw h2 a { text-decoration: none; }
+  .hw h2 a:hover { text-decoration: underline; text-decoration-color: var(--cobalt-ink); }
+  .hw .facts { margin: 1.2rem 0; }
+  .rk { display: inline-block; font-size: 0.72rem; font-weight: 650; padding: 0.05rem 0.4rem; border-radius: 3px; background: color-mix(in srgb, #0f766e 15%, white); color: #0b5a54; }
+  .hw-links { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; }
+  .hw-figs { align-self: center; min-width: 0; }
+  @media (max-width: 900px) { .hw { grid-template-columns: 1fr; } }
+  .path-sec { padding-top: 0; }
+  .paths { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.8rem; }
+  .paths li { margin: 0; }
+  .paths a { display: grid; gap: 0.3rem; height: 100%; padding: 1rem 1.1rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); text-decoration: none; }
+  .paths a:hover { border-color: var(--cobalt-ink); }
+  .p-l { font-weight: 700; }
+  .p-b { font-size: var(--step--1); color: var(--ink-2); }
+  .p-n { font-size: 0.78rem; color: var(--cobalt-ink); font-weight: 600; }
   .grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.2rem; }
   .after { margin-top: 2rem; }

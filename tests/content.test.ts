@@ -1,0 +1,98 @@
+import { describe, it, expect } from 'vitest';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { projects } from '../src/data/projects';
+import { roles } from '../src/data/experience';
+import { research, reports, credentials, journey, places } from '../src/data/content';
+import { pathways } from '../src/data/pathways';
+import { profile } from '../src/data/profile';
+import { demos } from '../src/data/lab';
+
+const ym = /^\d{4}-(0[1-9]|1[0-2])$/;
+const all = JSON.stringify({ projects, roles, research, profile });
+
+describe('content consistency', () => {
+  it('has unique project slugs and valid years', () => {
+    const slugs = projects.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    projects.forEach((p) => expect(p.year).toBeGreaterThanOrEqual(2019));
+  });
+  it('has valid role dates in order', () => {
+    roles.forEach((r) => {
+      expect(r.start).toMatch(ym);
+      if (r.end) { expect(r.end).toMatch(ym); expect(r.end >= r.start).toBe(true); }
+    });
+    expect(new Set(roles.map((r) => r.id)).size).toBe(roles.length);
+  });
+  it('pathways and demos only reference existing projects and roles', () => {
+    pathways.forEach((p) => {
+      p.projects.forEach((s) => expect(projects.some((x) => x.slug === s), `${p.slug} -> ${s}`).toBe(true));
+      p.roles.forEach((id) => expect(roles.some((r) => r.id === id), `${p.slug} -> ${id}`).toBe(true));
+    });
+    demos.forEach((d) => expect(projects.some((p) => p.slug === d.related)).toBe(true));
+    reports.forEach((r) => expect(projects.some((p) => p.slug === r.project)).toBe(true));
+    journey.forEach((j) => expect(places.some((p) => p.id === j.place)).toBe(true));
+  });
+  it('every media item has a caption, alt text and an existing file', () => {
+    projects.forEach((p) => {
+      (p.media ?? []).forEach((m) => {
+        expect(m.caption.length, `${p.slug}/${m.src}`).toBeGreaterThan(10);
+        expect(m.alt.length, `${p.slug}/${m.src}`).toBeGreaterThan(10);
+        expect(existsSync(`public/media/projects/${p.slug}/${m.src}`), `${p.slug}/${m.src}`).toBe(true);
+      });
+      if (p.cover) expect(existsSync(`public/media/projects/${p.slug}/${p.cover}`)).toBe(true);
+    });
+  });
+  it('links to local documents that exist', () => {
+    const local = [...projects.flatMap((p) => (p.links ?? []).map((l) => l.href)), ...reports.map((r) => r.file)].filter((h) => h.startsWith('documents/'));
+    local.forEach((h) => expect(existsSync(`public/${h}`), h).toBe(true));
+  });
+  it('describes the A*STAR research as brain-age estimation from MRI, never cardiac MRI', () => {
+    const astar = JSON.stringify([roles.find((r) => r.id === 'astar'), research.find((r) => r.kind === 'Research attachment')]);
+    expect(astar).toMatch(/brain[- ]age/i);
+    expect(all).not.toMatch(/cardiac (magnetic resonance|MRI)/i);
+  });
+  it('states availability once, for Werkstudent and HiWi roles, without internships', () => {
+    expect(profile.availability).toMatch(/Werkstudent/);
+    expect(profile.availability).toMatch(/HiWi/);
+    expect(profile.availability).toMatch(/20 hours/);
+    expect(profile.availability).not.toMatch(/intern/i);
+    const pages = readdirSync('src/pages', { recursive: true }).filter((f) => String(f).endsWith('.astro'));
+    pages.forEach((f) => expect(readFileSync(`src/pages/${f}`, 'utf8'), String(f)).not.toMatch(/internship role/i));
+  });
+  it('labels every result of a simulation-only project as simulation', () => {
+    projects.filter((p) => p.validation === 'Simulation only').forEach((p) => {
+      expect(p.results?.length).toBeGreaterThan(0);
+      p.results!.forEach((r) => expect(r.kind, `${p.slug}: ${r.value}`).toBe('Simulation'));
+    });
+    projects.filter((p) => p.flagship).forEach((p) => expect(p.validation).toBe('Simulation only'));
+  });
+  it('keeps the preprint separate from the Holter prototype results', () => {
+    const holter = projects.find((p) => p.slug === 'holter-monitor')!;
+    expect(JSON.stringify(holter.results)).not.toMatch(/88/);
+    expect(holter.team).toMatch(/Muhammad Saad Malik/);
+  });
+  it('uses the wet-section sideslip result from results.json (1.44 deg to 0.11 deg), not the dry value', () => {
+    const vse = projects.find((p) => p.slug === 'vehicle-state-estimation')!;
+    const wet = vse.results!.find((r) => /wet section/.test(r.label))!;
+    expect(wet.value).toBe('1.44° → 0.11°');
+    expect(wet.label).toMatch(/dry section: 0\.08°/);
+  });
+  it('publishes no final-year project figures and claims no individual FYP role or award', () => {
+    const holter = projects.find((p) => p.slug === 'holter-monitor')!;
+    expect(holter.media ?? []).toHaveLength(0);
+    expect(holter.cover).toBeUndefined();
+    expect(existsSync('public/media/projects/holter-monitor')).toBe(false);
+    expect(JSON.stringify(holter)).not.toMatch(/gold medal|my focus/i);
+  });
+  it('describes flagship authorship with the agreed AI-assistance wording', () => {
+    projects.filter((p) => p.flagship).forEach((p) => {
+      expect(p.contribution).toMatch(/^Independent engineering project developed with AI-assisted programming tools\./);
+      expect(p.contribution).not.toMatch(/I designed and wrote/);
+    });
+  });
+  it('does not claim that Azlaan trained or evaluated the A*STAR models', () => {
+    const astar = JSON.stringify([roles.find((r) => r.id === 'astar'), research.find((r) => r.kind === 'Research attachment')]);
+    expect(astar).not.toMatch(/\b(trained|training|evaluated)\b/i);
+  });
+  it('has credentials with dates', () => credentials.forEach((c) => expect(c.date).toMatch(ym)));
+});

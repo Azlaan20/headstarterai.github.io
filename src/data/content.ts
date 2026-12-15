@@ -17,7 +17,7 @@ export const education = [
       'Communication Networks Architecture and Design (passed)',
       'Industrial Automation Systems (passed)',
     ],
-    activities: ['Rennteam Uni Stuttgart, autonomous systems', 'Student assistant, Faculty 5 outreach'],
+    activities: ['Rennteam Uni Stuttgart, Formula Student Driverless: C++ learning algorithm for vehicle-performance estimation', 'Student assistant (HiWi), Faculty 5 outreach'],
   },
   {
     id: 'nust',
@@ -33,6 +33,7 @@ export const education = [
       'Computer Vision', 'Complex Variables and Transforms',
     ],
     activities: [
+      'Final-year project: Low Cost Efficient Holter Monitor (four-person team, supervised by Sobia Hayee)',
       'Class representative for two years',
       'NUSTAG autonomous-vehicle team',
       'Robotics and Automation Club',
@@ -70,34 +71,37 @@ export const research = [
     summary:
       'Proposes a low-cost, portable wireless Holter monitor: ECG captured through electrodes is sent over Wi-Fi to the cloud and classified by a deep neural network. Oversampling addresses the class imbalance of the training data and the model is fine-tuned for the task.',
     findings: [
-      { value: '> 88 %', label: 'classification accuracy reported on the test set' },
-      { value: '0.946', label: 'AUC reported in the project repository' },
+      { value: '> 88 %', label: 'classification accuracy reported in the preprint abstract, on a public ECG dataset' },
     ],
-    myRole: 'First author. Built the classification model and data pipeline.',
+    myRole: 'First author of the preprint.',
     limitations: [
       'Evaluated on a public dataset, not on recordings from the prototype hardware.',
       'Not peer reviewed. The code repository is private until a publication decision is made.',
+      'Distinct from the 2025 final-year Holter monitor: the classifier was not integrated into that hardware, and its accuracy is not a property of the prototype.',
     ],
     tags: ['Biomedical signal processing', 'Deep learning', 'IoT'],
   },
   {
-    slug: 'astar-cardiac-mri',
-    title: 'Research attachment: cardiac MRI data workflows',
+    slug: 'astar-brain-age-mri',
+    title: 'Research attachment: brain-age estimation from MRI',
     kind: 'Research attachment',
-    venue: 'Bioinformatics Institute, A*STAR, Singapore',
+    venue: 'Bioinformatics Institute (BII), A*STAR, Singapore',
     date: 'June to September 2024',
     authors: 'Supervisor: Dr Bhanu Prakash KN',
-    status: 'Completed, funded by the Singapore International Pre-Graduate Award',
+    status: 'Completed, funded by the Singapore International Pre-Graduate Award (SIPGA)',
     href: '',
     summary:
-      'A ten-week funded attachment supporting a cardiac magnetic resonance imaging research project. The work covered preparing imaging data, checking processing outputs and documenting the workflow in Python, Linux and Docker environments.',
+      'A funded research attachment at the Bioinformatics Institute through the Singapore International Pre-Graduate Award. The research estimated brain age from patient brain MRI data, within the institute’s computational neuroimaging and biomedical image-analysis work.',
     findings: [
-      { value: '2.5 months', label: 'full-time attachment, 24 June to 6 September 2024' },
+      { value: 'Brain MRI', label: 'research area: estimating brain age from patient brain MRI scans' },
       { value: 'SIPGA', label: 'competitive A*STAR award for international undergraduate researchers' },
     ],
-    myRole: 'Research intern in the supervisor’s group.',
-    limitations: ['The project’s data and results belong to the institute and are not shown here.'],
-    tags: ['Medical imaging', 'Research software', 'Linux'],
+    myRole: 'Research intern in the supervisor’s group, working in Python on Linux and Docker.',
+    limitations: [
+      'Patient data, scans, code and results belong to the institute and are not shown here.',
+      'Specific methods and figures are left out until they can be confirmed against the attachment report.',
+    ],
+    tags: ['Computational neuroimaging', 'Medical image analysis', 'Python'],
   },
 ];
 
@@ -152,7 +156,7 @@ export const honours = [
 ];
 
 export const leadership = [
-  { role: 'Autonomous Systems Team Member', org: 'Rennteam Uni Stuttgart e.V.', period: 'October 2026 to present', detail: 'Formula Student team; simulation and vehicle-signal analysis workflows.', type: 'Student team' },
+  { role: 'Autonomous Systems Team Member', org: 'Rennteam Uni Stuttgart e.V.', period: 'October 2026 to present', detail: 'Formula Student Driverless; developing a C++ learning algorithm for adaptive vehicle-performance estimation.', type: 'Student team' },
   { role: 'Class Representative', org: 'NUST College of Electrical and Mechanical Engineering', period: 'Two years', detail: 'Elected link between a class and the department.', type: 'Elected role' },
   { role: 'Autonomous Vehicle Team Member', org: 'NUSTAG', period: 'November 2022 to June 2025', detail: 'Electric-vehicle and self-driving concepts with LiDAR, ROS and CARLA, and embedded work.', type: 'Student team' },
   { role: 'Team Associate (AI, biomedical and competition teams)', org: 'Robotics and Automation Club, CEME', period: 'From September 2023', detail: 'Member of three of the club’s project teams.', type: 'Student team' },
@@ -179,9 +183,9 @@ export const journey = [
   { date: 'Nov 2021', place: 'islamabad', title: 'Starts electrical engineering at NUST', text: 'Four years of coursework projects across circuits, machines, control, DSP, RF and embedded systems.', kind: 'Education' },
   { date: 'Jul 2023', place: 'muscat', title: 'Engineering intern, Yokogawa Oman', text: 'First industrial exposure: DCS, PLCs and SCADA, from field instrument to operator display.', kind: 'Industry' },
   { date: 'Oct 2023', place: 'islamabad', title: 'First arXiv preprint', text: 'Neural-network ECG classification for a wireless Holter monitor, the seed of the final-year project.', kind: 'Research' },
-  { date: 'Jun 2024', place: 'singapore', title: 'A*STAR research attachment', text: 'SIPGA-funded attachment at the Bioinformatics Institute on cardiac MRI data workflows.', kind: 'Research' },
+  { date: 'Jun 2024', place: 'singapore', title: 'A*STAR research attachment', text: 'SIPGA-funded attachment at the Bioinformatics Institute on brain-age estimation from MRI.', kind: 'Research' },
   { date: 'Jul 2024', place: 'islamabad', title: 'Headstarter AI fellowship', text: 'Remote software fellowship: inventory, flashcard and support-chat web apps.', kind: 'Software' },
-  { date: 'Jun 2025', place: 'islamabad', title: 'B.E. Electrical Engineering', text: 'Final-year Holter monitor prototype completed; degree awarded in June.', kind: 'Education' },
+  { date: 'Jun 2025', place: 'islamabad', title: 'B.E. Electrical Engineering', text: 'Final-year team project completed: a low-cost Holter monitor built and measured on the bench. Degree awarded in June.', kind: 'Education' },
   { date: 'Jul 2025', place: 'karachi', title: 'Graduate engineering trainee, Engro Polymer & Chemicals', text: 'Electrical utilities and protection in a continuous-process plant; Spot Award for ETP commissioning support.', kind: 'Industry' },
   { date: 'Apr 2026', place: 'stuttgart', title: 'M.Sc. at the University of Stuttgart', text: 'Smart Information Processing: adaptive signal processing, detection, coding and networks.', kind: 'Education' },
   { date: 'Oct 2026', place: 'stuttgart', title: 'Rennteam Stuttgart and three estimation projects', text: 'Joins the Formula Student autonomous team; publishes radar, vehicle-state and battery estimation projects.', kind: 'Engineering' },
@@ -221,7 +225,7 @@ export const expertise = [
   {
     area: 'Embedded systems and electronics',
     level: 'Coursework, team prototypes and a competition robot',
-    skills: ['ESP32, Arduino, PIC18', 'Embedded C', 'Analog front ends and BJT amplifiers', 'Proteus simulation and breadboard prototyping', 'HDL and FPGA basics'],
+    skills: ['ESP32, Arduino, PIC18', 'Embedded C', 'Biopotential front ends: instrumentation amplifier, right-leg drive, Twin-T notch', 'BJT amplifiers', 'Proteus simulation, breadboard prototyping and PCB layout', 'HDL and FPGA basics'],
     evidence: [
       { label: 'Holter monitor', href: 'projects/holter-monitor/' },
       { label: 'Battery management system', href: 'projects/battery-management-system/' },
@@ -250,18 +254,21 @@ export const expertise = [
   {
     area: 'Software and tooling',
     level: 'Used daily',
-    skills: ['Python (NumPy, SciPy, pandas)', 'MATLAB and Simulink', 'C++ and ROS 2 (team work)', 'Git, pytest, GitHub Actions', 'Linux and Docker', 'JavaScript, React and Next.js'],
+    skills: ['Python (NumPy, SciPy, pandas, pytest)', 'C++ and ROS 2 (learning algorithm and diagnostics for Rennteam, in progress)', 'MATLAB and Simulink', 'Git and GitHub Actions', 'Linux and Docker', 'PyQt desktop apps', 'JavaScript, React and Next.js'],
     evidence: [
       { label: 'GitHub', href: 'github/' },
+      { label: 'Rennteam role', href: 'experience/#rennteam' },
+      { label: 'Holter desktop app', href: 'projects/holter-monitor/' },
       { label: 'Fellowship apps', href: 'projects/pantry-tracker/' },
     ],
   },
   {
-    area: 'Machine learning and vision',
-    level: 'Preprint, coursework and guided training',
-    skills: ['Neural-network classification', 'scikit-learn and TensorFlow', 'OpenCV, MediaPipe, MiDaS', 'Edge AI on Jetson Nano (courses)'],
+    area: 'Machine learning, vision and neuroimaging',
+    level: 'Preprint, research attachment, coursework and guided training',
+    skills: ['Neural-network ECG classification (2023 preprint)', 'Research context: brain-age estimation from MRI (A*STAR attachment)', 'scikit-learn and TensorFlow', 'OpenCV, MediaPipe, MiDaS', 'Edge AI on Jetson Nano (courses)'],
     evidence: [
       { label: 'ECG preprint', href: 'research/holter-ecg-preprint/' },
+      { label: 'A*STAR brain-age research', href: 'research/astar-brain-age-mri/' },
       { label: 'Pose estimation', href: 'projects/pose-estimation/' },
     ],
   },

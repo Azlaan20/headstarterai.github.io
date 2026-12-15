@@ -1,15 +1,11 @@
 // FMCW chirp-sequence radar: synthesise the de-chirped IF signal for up to three
 // point targets, compute the range-Doppler map with two FFTs and run a 2D CA-CFAR.
 // Educational simulation with textbook parameters.
-import { fft, rng } from '../../lib/sim';
-import { C, surface, clear, bindRange, plot, type Surface } from './common';
+import { radarFrame, RADAR, type Target } from '../../lib/radar';
+import { toCSV, download } from '../../lib/csv';
+import { C, surface, clear, bindRange, plot, wireReset, wireSeed, type Surface } from './common';
 
-const N = 128; // samples per chirp (complex)
-const M = 64; // chirps per frame
-const B = 200e6, Tc = 50e-6, fc = 77e9, c0 = 3e8;
-const lambda = c0 / fc;
-const dR = c0 / (2 * B); // 0.75 m
-const dV = lambda / (2 * M * Tc); // ~0.61 m/s
+const { N, M, Tc, dR, dV, B, fc } = RADAR;
 
 export function mount(root: HTMLElement) {
   const mapCanvas = root.querySelector<HTMLCanvasElement>('[data-map]')!;
@@ -17,79 +13,20 @@ export function mount(root: HTMLElement) {
   const detOut = root.querySelector<HTMLElement>('[data-stat="det"]')!;
   const faOut = root.querySelector<HTMLElement>('[data-stat="fa"]')!;
   let pending = 0;
-  const targets = [
+  const targets: Target[] = [
     { r: 18, v: 6, a: 1, on: true },
     { r: 42, v: -9, a: 0.5, on: true },
     { r: 63, v: 2, a: 0.25, on: true },
   ];
-  let snr = 12, pfaExp = 4;
-  const re = new Float64Array(N * M), im = new Float64Array(N * M);
-  const mag = new Float64Array(N * M);
-  const det = new Uint8Array(N * M);
-  const ifReal = new Float64Array(N);
-  const win = (n: number, L: number) => 0.5 - 0.5 * Math.cos((2 * Math.PI * n) / (L - 1));
-  let seed = 1;
+  let snr = -6, pfaExp = 4, seed = 1;
+  let frame = radarFrame(targets, snr, pfaExp, seed);
+  let mag = frame.mag, det = frame.det, ifReal = frame.ifReal;
 
   function compute() {
-    const R = rng(seed);
-    const noise = Math.pow(10, -snr / 20);
-    for (let m = 0; m < M; m++) for (let n = 0; n < N; n++) {
-      let sr = 0, si = 0;
-      for (const t of targets) {
-        if (!t.on) continue;
-        const ph = 2 * Math.PI * ((t.r / dR) * (n / N) + (t.v / dV) * (m / M));
-        sr += t.a * Math.cos(ph); si += t.a * Math.sin(ph);
-      }
-      const k = m * N + n;
-      re[k] = sr + noise * R.normal() / Math.SQRT2;
-      im[k] = si + noise * R.normal() / Math.SQRT2;
-      if (m === 0) ifReal[n] = re[k];
-      const w = win(n, N) * win(m, M);
-      re[k] *= w; im[k] *= w;
-    }
-    // range FFT on each chirp
-    const rr = new Float64Array(N), ri = new Float64Array(N);
-    for (let m = 0; m < M; m++) {
-      for (let n = 0; n < N; n++) { rr[n] = re[m * N + n]; ri[n] = im[m * N + n]; }
-      fft(rr, ri);
-      for (let n = 0; n < N; n++) { re[m * N + n] = rr[n]; im[m * N + n] = ri[n]; }
-    }
-    // Doppler FFT on each range bin, with fftshift
-    const dr = new Float64Array(M), di = new Float64Array(M);
-    for (let n = 0; n < N; n++) {
-      for (let m = 0; m < M; m++) { dr[m] = re[m * N + n]; di[m] = im[m * N + n]; }
-      fft(dr, di);
-      for (let m = 0; m < M; m++) {
-        const ms = (m + M / 2) % M;
-        mag[ms * N + n] = dr[m] * dr[m] + di[m] * di[m];
-      }
-    }
-    // 2D CA-CFAR on power, guard 2, training 4 (each side, both axes)
-    const G = 2, T = 4;
-    const nTrain = (2 * (G + T) + 1) ** 2 - (2 * G + 1) ** 2;
-    const pfa = Math.pow(10, -pfaExp);
-    const alpha = nTrain * (Math.pow(pfa, -1 / nTrain) - 1);
-    let fa = 0;
-    const hit = targets.map(() => false);
-    det.fill(0);
-    for (let m = G + T; m < M - G - T; m++) for (let n = G + T; n < N - G - T; n++) {
-      let sum = 0;
-      for (let dm = -G - T; dm <= G + T; dm++) for (let dn = -G - T; dn <= G + T; dn++) {
-        if (Math.abs(dm) <= G && Math.abs(dn) <= G) continue;
-        sum += mag[(m + dm) * N + n + dn];
-      }
-      const k = m * N + n;
-      if (mag[k] > (alpha * sum) / nTrain) {
-        det[k] = 1;
-        let isTarget = false;
-        targets.forEach((t, ti) => {
-          if (t.on && Math.abs(n - t.r / dR) <= 2 && Math.abs(m - M / 2 - t.v / dV) <= 2) { isTarget = true; hit[ti] = true; }
-        });
-        if (!isTarget) fa++;
-      }
-    }
-    detOut.textContent = `${hit.filter(Boolean).length} of ${targets.filter((t) => t.on).length}`;
-    faOut.textContent = String(fa);
+    frame = radarFrame(targets, snr, pfaExp, seed);
+    mag = frame.mag; det = frame.det; ifReal = frame.ifReal;
+    detOut.textContent = `${frame.hit.filter((h, i) => h && targets[i].on).length} of ${targets.filter((t) => t.on).length}`;
+    faOut.textContent = String(frame.falseAlarms);
   }
 
   function drawMap(s: Surface) {
@@ -150,7 +87,23 @@ export function mount(root: HTMLElement) {
   });
   bindRange(root, 'snr', (v) => `${v} dB`, (v) => { snr = v; schedule(); });
   bindRange(root, 'pfa', (v) => `10⁻${String(v).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join('')}`, (v) => { pfaExp = v; schedule(); });
-  root.querySelector('[data-renoise]')?.addEventListener('click', () => { seed++; schedule(); });
+  root.querySelector('[data-renoise]')?.addEventListener('click', () => {
+    const el = root.querySelector<HTMLInputElement>('[name="seed"]')!; el.value = String(seed + 1); el.dispatchEvent(new Event('change'));
+  });
+  wireSeed(root, (v) => { seed = v; schedule(); });
+  wireReset(root);
+  root.querySelector('[data-export]')?.addEventListener('click', () => {
+    const rows: Record<string, number[]> = { range_bin: [], range_m: [], doppler_bin: [], velocity_m_per_s: [], power_db_rel_max: [], cfar_detection: [] };
+    let max = 0; for (const v of mag) max = Math.max(max, v);
+    for (let m = 0; m < M; m++) for (let n = 0; n < N; n++) {
+      const k = m * N + n;
+      rows.range_bin.push(n); rows.range_m.push(n * dR); rows.doppler_bin.push(m - M / 2); rows.velocity_m_per_s.push((m - M / 2) * dV);
+      rows.power_db_rel_max.push(10 * Math.log10(mag[k] / max + 1e-15)); rows.cfar_detection.push(det[k]);
+    }
+    const params: Record<string, string | number> = { demo: 'FMCW range-Doppler map (educational simulation, synthetic data)', carrier_Hz: fc, bandwidth_Hz: B, chirp_s: Tc, samples_per_chirp: N, chirps: M, snr_per_sample_dB: snr, cfar_pfa: `1e-${pfaExp}`, cfar_guard_cells: RADAR.G, cfar_training_cells: RADAR.T, seed };
+    targets.forEach((t, i) => (params[`target${i + 1}`] = t.on ? `range ${t.r} m, velocity ${t.v} m/s, amplitude ${t.a}` : 'off'));
+    download(`fmcw-range-doppler-seed${seed}.csv`, toCSV(params, rows));
+  });
   function schedule() { if (!pending) pending = requestAnimationFrame(() => { pending = 0; redraw(); }); }
   root.querySelector('[data-params]')!.textContent = `Range resolution ${dR.toFixed(2)} m, maximum range ${(dR * N).toFixed(0)} m, velocity resolution ${dV.toFixed(2)} m/s, unambiguous ±${(dV * M / 2).toFixed(1)} m/s.`;
   redraw();

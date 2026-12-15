@@ -44,6 +44,9 @@ export class CVKalman {
   q: number;
   r: number;
   constructor(dims: number, q: number, r: number, init?: number[]) {
+    if (!Number.isInteger(dims) || dims < 1) throw new RangeError('dims must be a positive integer');
+    assertNoise(q, r);
+    if (init && init.length !== dims) throw new RangeError('init must have one value per axis');
     this.dims = dims;
     this.q = q;
     this.r = r;
@@ -56,6 +59,8 @@ export class CVKalman {
     }
   }
   predict(dt: number) {
+    if (!(dt > 0) || !Number.isFinite(dt)) throw new RangeError('dt must be a positive finite number');
+    assertNoise(this.q, this.r);
     const { q } = this;
     const dt2 = dt * dt, dt3 = dt2 * dt, dt4 = dt3 * dt;
     for (let i = 0; i < this.dims; i++) {
@@ -68,26 +73,57 @@ export class CVKalman {
       this.P[3 * i] = na; this.P[3 * i + 1] = nb; this.P[3 * i + 2] = nc;
     }
   }
+  /**
+   * Measurement update of position on each axis (H = [1 0]). Uses the Joseph
+   * form P = (I - K H) P (I - K H)^T + K R K^T, which keeps P symmetric and
+   * positive semidefinite even with rounding error.
+   */
   update(z: ArrayLike<number>) {
+    if (z.length !== this.dims) throw new RangeError('measurement length must equal dims');
     for (let i = 0; i < this.dims; i++) {
+      if (!Number.isFinite(z[i])) throw new RangeError('measurement must be finite');
       const a = this.P[3 * i], b = this.P[3 * i + 1], c = this.P[3 * i + 2];
       const S = a + this.r;
       const k0 = a / S, k1 = b / S;
       const y = z[i] - this.x[2 * i];
       this.x[2 * i] += k0 * y;
       this.x[2 * i + 1] += k1 * y;
-      this.P[3 * i] = (1 - k0) * a;
-      this.P[3 * i + 1] = (1 - k0) * b;
-      this.P[3 * i + 2] = c - k1 * b;
+      // Joseph form with A = I - K H = [[1-k0, 0], [-k1, 1]]
+      const m = 1 - k0;
+      const na = m * m * a + k0 * k0 * this.r;
+      const nb = m * (b - k1 * a) + k0 * k1 * this.r;
+      const nc = c - 2 * k1 * b + k1 * k1 * a + k1 * k1 * this.r;
+      this.P[3 * i] = na;
+      this.P[3 * i + 1] = nb;
+      this.P[3 * i + 2] = nc;
     }
+  }
+  /** True when every 2x2 covariance block is symmetric positive semidefinite. */
+  covarianceIsPSD(tol = 1e-9) {
+    for (let i = 0; i < this.dims; i++) {
+      const a = this.P[3 * i], b = this.P[3 * i + 1], c = this.P[3 * i + 2];
+      if (a < -tol || c < -tol || a * c - b * b < -tol * Math.max(1, a * c)) return false;
+    }
+    return true;
   }
   pos(i: number) { return this.x[2 * i]; }
   sigma(i: number) { return Math.sqrt(Math.max(this.P[3 * i], 0)); }
 }
 
-/** In-place iterative radix-2 FFT on separate real/imag arrays. */
+function assertNoise(q: number, r: number) {
+  if (!(q >= 0) || !Number.isFinite(q)) throw new RangeError('process noise q must be finite and >= 0');
+  if (!(r > 0) || !Number.isFinite(r)) throw new RangeError('measurement noise r must be finite and > 0');
+}
+
+/**
+ * In-place iterative radix-2 FFT on separate real/imag arrays. Unnormalised:
+ * X[k] = sum_n x[n] e^{-j 2 pi k n / N}. Length must be a power of two.
+ */
 export function fft(re: Float64Array, im: Float64Array) {
   const n = re.length;
+  if (im.length !== n) throw new RangeError('real and imaginary arrays must have the same length');
+  if (n < 1 || (n & (n - 1)) !== 0) throw new RangeError('FFT length must be a power of two');
+  for (let i = 0; i < n; i++) if (!Number.isFinite(re[i]) || !Number.isFinite(im[i])) throw new RangeError('FFT input must be finite');
   for (let i = 1, j = 0; i < n; i++) {
     let bit = n >> 1;
     for (; j & bit; bit >>= 1) j ^= bit;
