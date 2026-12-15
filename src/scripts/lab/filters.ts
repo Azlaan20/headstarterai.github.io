@@ -1,53 +1,15 @@
 // Biosignal filter bench: synthetic ECG + mains hum + baseline wander + noise,
 // cleaned with RBJ-cookbook biquads. Educational simulation.
 import { fft, rng } from '../../lib/sim';
-import { C, surface, clear, plot, bindRange, type Surface } from './common';
+import { biquad as mkBiquad, runBiquad as run, magnitude, ecgModel, type Biquad } from '../../lib/dsp';
+import { toCSV, download } from '../../lib/csv';
+import { C, surface, clear, plot, bindRange, wireReset, wireSeed, type Surface } from './common';
 
 const FS = 500;
 const LEN = 2048; // ~4.1 s
-
-type Biquad = [number, number, number, number, number]; // b0 b1 b2 a1 a2 (a0 = 1)
-
-function biquad(kind: 'lp' | 'hp' | 'notch', f0: number, Q: number): Biquad {
-  const w = (2 * Math.PI * f0) / FS, cw = Math.cos(w), al = Math.sin(w) / (2 * Q);
-  let b0, b1, b2;
-  const a0 = 1 + al, a1 = -2 * cw, a2 = 1 - al;
-  if (kind === 'lp') { b0 = (1 - cw) / 2; b1 = 1 - cw; b2 = (1 - cw) / 2; }
-  else if (kind === 'hp') { b0 = (1 + cw) / 2; b1 = -(1 + cw); b2 = (1 + cw) / 2; }
-  else { b0 = 1; b1 = -2 * cw; b2 = 1; }
-  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
-}
-
-function run(x: Float64Array, f: Biquad) {
-  const y = new Float64Array(x.length);
-  let x1 = x[0], x2 = x[0], y1 = x[0], y2 = x[0];
-  const [b0, b1, b2, a1, a2] = f;
-  // initialise at steady state for a constant input so the start does not ring
-  const dc = (b0 + b1 + b2) / (1 + a1 + a2);
-  y1 = y2 = isFinite(dc) ? x[0] * dc : 0;
-  for (let n = 0; n < x.length; n++) {
-    const v = b0 * x[n] + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
-    x2 = x1; x1 = x[n]; y2 = y1; y1 = v; y[n] = v;
-  }
-  return y;
-}
-
-function response(fs: Biquad[], f: number) {
-  const w = (2 * Math.PI * f) / FS;
-  let mag = 1;
-  for (const [b0, b1, b2, a1, a2] of fs) {
-    const nr = b0 + b1 * Math.cos(-w) + b2 * Math.cos(-2 * w), ni = b1 * Math.sin(-w) + b2 * Math.sin(-2 * w);
-    const dr = 1 + a1 * Math.cos(-w) + a2 * Math.cos(-2 * w), di = a1 * Math.sin(-w) + a2 * Math.sin(-2 * w);
-    mag *= Math.hypot(nr, ni) / Math.hypot(dr, di);
-  }
-  return mag;
-}
-
-function ecg(t: number) {
-  const hr = 72 / 60, ph = (t * hr) % 1;
-  const g = (mu: number, sd: number, a: number) => a * Math.exp(-((ph - mu) ** 2) / (2 * sd * sd));
-  return g(0.18, 0.025, 0.12) + g(0.355, 0.009, -0.12) + g(0.375, 0.011, 1.0) + g(0.395, 0.01, -0.22) + g(0.62, 0.045, 0.3);
-}
+const biquad = (kind: 'lp' | 'hp' | 'notch', f0: number, Q: number) => mkBiquad(kind, f0, Q, FS);
+const response = (fs: Biquad[], f: number) => magnitude(fs, f, FS);
+const ecg = (t: number) => ecgModel(t, 72);
 
 export function mount(root: HTMLElement) {
   const tC = root.querySelector<HTMLCanvasElement>('[data-time]')!;
@@ -56,13 +18,14 @@ export function mount(root: HTMLElement) {
   const snrOut = root.querySelector<HTMLElement>('[data-stat="err"]')!;
   const cfg = { hum: 0.3, wander: 0.4, noise: 0.04, notch: true, q: 8, hp: true, lp: true, lpf: 40, zero: false };
   let p = 0;
+  let seed = 5;
   const clean = new Float64Array(LEN), raw = new Float64Array(LEN);
-  let out = new Float64Array(LEN);
+  let out: Float64Array = new Float64Array(LEN);
   let specRaw = new Float64Array(LEN / 2), specOut = new Float64Array(LEN / 2);
   let filters: Biquad[] = [];
 
   function synth() {
-    const R = rng(5);
+    const R = rng(seed);
     for (let n = 0; n < LEN; n++) {
       const t = n / FS;
       clean[n] = ecg(t);
@@ -82,12 +45,12 @@ export function mount(root: HTMLElement) {
     if (cfg.notch) filters.push(biquad('notch', 50, cfg.q));
     if (cfg.hp) filters.push(biquad('hp', 0.5, Math.SQRT1_2));
     if (cfg.lp) filters.push(biquad('lp', cfg.lpf, Math.SQRT1_2));
-    let y = raw;
+    let y: Float64Array = raw;
     for (const f of filters) y = run(y, f);
     if (cfg.zero) {
-      let r = y.slice().reverse() as Float64Array;
+      let r: Float64Array = Float64Array.from(y).reverse();
       for (const f of filters) r = run(r, f);
-      y = r.reverse() as Float64Array;
+      y = Float64Array.from(r).reverse();
     }
     out = y;
     specRaw = spectrum(raw);
@@ -129,5 +92,14 @@ export function mount(root: HTMLElement) {
     el.addEventListener('change', () => { cfg[k] = el.checked; sched(); });
   }
   function sched() { if (!p) p = requestAnimationFrame(() => { p = 0; update(); }); }
+  wireSeed(root, (v) => { seed = v; sched(); });
+  wireReset(root);
+  root.querySelector('[data-export]')?.addEventListener('click', () => {
+    const t = Float64Array.from({ length: LEN }, (_, n) => n / FS);
+    download(`ecg-filter-bench-seed${seed}.csv`, toCSV(
+      { demo: 'Biosignal filter bench (educational simulation, synthetic ECG)', sampling_Hz: FS, samples: LEN, heart_rate_bpm: 72, mains_Hz: 50, hum_amplitude_mV: cfg.hum, baseline_wander: '0.3 Hz, 0.4 mV', white_noise_sd_mV: cfg.noise, notch: cfg.notch ? `50 Hz, Q=${cfg.q}` : 'off', highpass: cfg.hp ? '0.5 Hz, Q=0.707' : 'off', lowpass: cfg.lp ? `${cfg.lpf} Hz, Q=0.707` : 'off', zero_phase: cfg.zero, seed },
+      { time_s: t, clean_ecg_mV: clean, recorded_mV: raw, filtered_mV: out },
+    ));
+  });
   update();
 }
