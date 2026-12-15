@@ -1,49 +1,18 @@
-// PID position control of a DC motor modelled as theta/V = K / (s (tau s + 1)).
-// K = 1/0.688 rad/s per volt uses the motor constant measured in the NUST
-// project; tau = 0.08 s is an illustrative value. Supply limited to ±24 V.
-import { C, surface, clear, plot, bindRange, type Surface } from './common';
+// PID position control demo. The model and metrics live in src/lib/pid.ts.
+import { simulatePid, pidMetrics, MOTOR } from '../../lib/pid';
+import { toCSV, download } from '../../lib/csv';
+import { C, surface, clear, plot, bindRange, wireReset, type Surface } from './common';
 
-const K = 1 / 0.688, TAU = 0.08, VMAX = 24, DT = 0.0005, TEND = 2;
-
-function simulate(kp: number, ki: number, kd: number, sat: boolean, ref: number) {
-  const n = Math.round(TEND / DT);
-  const th = new Float64Array(n), u = new Float64Array(n);
-  let x = 0, w = 0, integ = 0, dFilt = 0, ePrev = ref;
-  const Nf = 50; // derivative filter bandwidth, rad/s
-  for (let i = 0; i < n; i++) {
-    const e = ref - x;
-    const dRaw = (e - ePrev) / DT;
-    dFilt += (dRaw - dFilt) * Math.min(1, Nf * DT);
-    ePrev = e;
-    let v = kp * e + ki * integ + kd * dFilt;
-    const vSat = sat ? Math.max(-VMAX, Math.min(VMAX, v)) : v;
-    if (!sat || v === vSat) integ += e * DT; // anti-windup: stop integrating while saturated
-    v = vSat;
-    // motor: tau * w' + w = K v ; x' = w
-    w += ((K * v - w) / TAU) * DT;
-    x += w * DT;
-    th[i] = x; u[i] = v;
-  }
-  return { th, u };
-}
-
-function metrics(th: Float64Array, ref: number) {
-  const n = th.length;
-  let t10 = -1, t90 = -1, peak = -Infinity;
-  for (let i = 0; i < n; i++) {
-    if (t10 < 0 && th[i] >= 0.1 * ref) t10 = i * DT;
-    if (t90 < 0 && th[i] >= 0.9 * ref) t90 = i * DT;
-    peak = Math.max(peak, th[i]);
-  }
-  let ts = 0;
-  for (let i = n - 1; i >= 0; i--) if (Math.abs(th[i] - ref) > 0.02 * Math.abs(ref)) { ts = (i + 1) * DT; break; }
-  const finalErr = Math.abs(ref - th[n - 1]);
-  const diverged = !isFinite(peak) || peak > 10 * ref;
+const { VMAX, DT, TEND } = MOTOR;
+const simulate = (kp: number, ki: number, kd: number, sat: boolean, ref: number) => simulatePid(kp, ki, kd, sat, ref);
+function metrics(th: Float64Array, ref: number, diverged = false) {
+  const m = pidMetrics({ t: new Float64Array(0), th, u: new Float64Array(0), diverged }, ref);
+  if (m.unstable) return { rise: 'unstable', over: 'unstable', settle: 'unstable', sse: 'unstable' };
   return {
-    rise: t10 >= 0 && t90 >= 0 ? `${((t90 - t10) * 1000).toFixed(0)} ms` : 'not reached',
-    over: diverged ? 'unstable' : `${Math.max(0, ((peak - ref) / ref) * 100).toFixed(1)} %`,
-    settle: diverged ? 'unstable' : ts >= TEND - DT ? `> ${TEND} s` : `${(ts * 1000).toFixed(0)} ms`,
-    sse: diverged ? 'unstable' : `${((finalErr * 180) / Math.PI).toFixed(2)}°`,
+    rise: m.riseS === null ? 'not reached' : `${(m.riseS * 1000).toFixed(0)} ms`,
+    over: `${m.overshootPct!.toFixed(1)} %`,
+    settle: m.settleS === null ? `> ${TEND} s` : `${(m.settleS * 1000).toFixed(0)} ms`,
+    sse: `${((m.finalErr! * 180) / Math.PI).toFixed(2)}°`,
   };
 }
 
@@ -89,7 +58,8 @@ export function mount(root: HTMLElement) {
   }
   function update() {
     res = simulate(kp, ki, kd, sat, (refDeg * Math.PI) / 180);
-    const m = metrics(res.th, (refDeg * Math.PI) / 180);
+    const m = metrics(res.th, (refDeg * Math.PI) / 180, res.diverged);
+    root.querySelector<HTMLElement>('[data-warn]')!.hidden = !(res.diverged || m.over === 'unstable');
     out('rise').textContent = m.rise; out('over').textContent = m.over; out('settle').textContent = m.settle; out('sse').textContent = m.sse;
     drawP(sP);
     replay();
@@ -108,6 +78,13 @@ export function mount(root: HTMLElement) {
   const satEl = root.querySelector<HTMLInputElement>('[name="sat"]')!;
   satEl.addEventListener('change', () => { sat = satEl.checked; sched(); });
   root.querySelector('[data-replay]')?.addEventListener('click', replay);
+  wireReset(root);
+  root.querySelector('[data-export]')?.addEventListener('click', () => {
+    download(`pid-step-kp${kp}-ki${ki}-kd${kd}.csv`, toCSV(
+      { demo: 'PID position control of a DC motor (educational simulation)', plant: 'theta/V = K/(s(tau s+1))', K_rad_per_V_s: MOTOR.K.toFixed(4), tau_s: MOTOR.TAU, Kp_V_per_rad: kp, Ki_V_per_rad_s: ki, Kd_V_s_per_rad: kd, derivative_filter_rad_per_s: MOTOR.NF, supply_limit_V: sat ? VMAX : 'none', setpoint_deg: refDeg, step_s: DT, integration: 'forward Euler', deterministic: 'yes (no noise)' },
+      { time_s: res.t, angle_rad: res.th, voltage_V: res.u },
+    ));
+  });
   root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => {
     const [p, i, d] = b.dataset.preset!.split(',').map(Number);
     for (const [name, val] of [['kp', p], ['ki', i], ['kd', d]] as const) {

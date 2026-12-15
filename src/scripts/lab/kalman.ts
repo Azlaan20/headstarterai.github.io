@@ -1,11 +1,14 @@
 // 2D constant-velocity Kalman filter following the pointer (or a Lissajous
 // path when idle). Educational simulation.
 import { CVKalman, rng } from '../../lib/sim';
-import { C, surface, clear, bindRange, reducedMotion, type Surface } from './common';
+import { C, surface, clear, bindRange, reducedMotion, wireReset, wireSeed, type Surface } from './common';
+import { toCSV, download } from '../../lib/csv';
 
 export function mount(root: HTMLElement) {
   const canvas = root.querySelector('canvas')!;
-  const R = rng(3);
+  let R = rng(3);
+  let seedNow = 3;
+  const log: number[][] = []; // t, true x, true y, meas x, meas y, est x, est y, sigma x, sigma y
   let sigma = 18, q = 20000, rScale = 1;
   let kf = new CVKalman(2, q, sigma * sigma, [0, 0]);
   const meas: { x: number; y: number; t: number }[] = [];
@@ -53,6 +56,8 @@ export function mount(root: HTMLElement) {
       kf.predict(dt);
       const z = [target.x + sigma * R.normal(), target.y + sigma * R.normal()];
       kf.update(z);
+      log.push([t, target.x, target.y, z[0], z[1], kf.pos(0), kf.pos(1), kf.sigma(0), kf.sigma(1)]);
+      if (log.length > 1200) log.shift();
       meas.push({ x: z[0], y: z[1], t });
       if (meas.length > 60) meas.shift();
       trail.push({ x: kf.pos(0), y: kf.pos(1) });
@@ -112,6 +117,15 @@ export function mount(root: HTMLElement) {
     outG.textContent = (a / (a + kf.r)).toFixed(2);
   }
 
+  wireSeed(root, (v) => { seedNow = v; R = rng(v); log.length = 0; reset(); });
+  wireReset(root);
+  root.querySelector('[data-export]')?.addEventListener('click', () => {
+    const col = (j: number) => log.map((r) => r[j]);
+    download(`kalman-tracker-seed${seedNow}.csv`, toCSV(
+      { demo: 'Constant-velocity Kalman filter tracking (educational simulation, screen coordinates)', units: 'pixels and seconds (canvas space)', model: 'x_k+1 = F x_k + w, piecewise-constant acceleration variance q per axis; z = H x + v', measurement_interval_s: dt, true_measurement_sigma_px: sigma, filter_R_px2: kf.r, filter_q_px2_per_s4: q, seed: seedNow, note: 'target follows the pointer or a Lissajous path, so the truth is not reproducible from the seed alone' },
+      { time_s: col(0), true_x_px: col(1), true_y_px: col(2), meas_x_px: col(3), meas_y_px: col(4), est_x_px: col(5), est_y_px: col(6), sigma_x_px: col(7), sigma_y_px: col(8) },
+    ));
+  });
   target = auto(0);
   kf = new CVKalman(2, q, sigma * sigma, [target.x, target.y]);
   for (let i = 0; i < 60; i++) step(dt);

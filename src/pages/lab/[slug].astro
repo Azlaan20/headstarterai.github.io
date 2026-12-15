@@ -35,10 +35,18 @@ const next = demos[(i + 1) % demos.length];
                 <div><dt>Position gain</dt><dd data-stat="gain">–</dd></div>
               </dl>
               <button type="button" class="pbtn" data-pause aria-pressed="false">Pause</button>
+              <div class="tools"><label class="seedf">Random seed <input name="seed" type="number" min="1" step="1" value="3" inputmode="numeric" /></label><button type="button" class="pbtn" data-reset>Reset</button><button type="button" class="pbtn" data-export>Download CSV</button></div>
               <div class="explain">
                 <p>Move the pointer over the canvas; when you stop, the target follows a looping path. Each amber dot is a noisy position measurement, the blue line is the filter’s estimate and the shaded ellipse its 2σ uncertainty.</p>
                 <p>Raise q and the filter trusts measurements more: it reacts faster but gets noisier. Tell the filter the noise is smaller than it really is (R ratio below 1) and the estimate starts chasing every dot.</p>
               </div>
+              <details class="eq"><summary>Model and equations</summary>
+                <p>State per axis x = [p, v]ᵀ, measured every Δt = 0.05 s.</p>
+                <p>Predict: x⁻ = F x, P⁻ = F P Fᵀ + Q, with F = [[1, Δt], [0, 1]] and Q = q [[Δt⁴/4, Δt³/2], [Δt³/2, Δt²]] (piecewise-constant acceleration of variance q).</p>
+                <p>Update: K = P⁻Hᵀ(HP⁻Hᵀ + R)⁻¹ with H = [1, 0]; x = x⁻ + K(z − Hx⁻); P = (I − KH)P⁻(I − KH)ᵀ + KRKᵀ (Joseph form, keeps P positive semidefinite).</p>
+                <p>Units are screen pixels and seconds. The error figures are RMS over the recent history. <a href="https://github.com/Azlaan20/headstarterai.github.io/blob/main/src/lib/sim.ts">Implementation</a>, tested in <a href="https://github.com/Azlaan20/headstarterai.github.io/blob/main/tests/sim.test.ts">tests/sim.test.ts</a>.</p>
+                <p>Limits: the pointer path is not a constant-velocity motion, so a well-tuned filter still lags on sharp turns. Synthetic Gaussian noise only.</p>
+              </details>
             </div>
           </>
         )}
@@ -64,10 +72,17 @@ const next = demos[(i + 1) % demos.length];
                 <div><dt>False-alarm cells</dt><dd data-stat="fa">–</dd></div>
               </dl>
               <button type="button" class="pbtn" data-renoise>New noise realisation</button>
+              <div class="tools"><label class="seedf">Random seed <input name="seed" type="number" min="1" step="1" value="1" inputmode="numeric" /></label><button type="button" class="pbtn" data-reset>Reset</button><button type="button" class="pbtn" data-export>Download CSV</button></div>
               <div class="explain">
                 <p data-params></p>
-                <p>A 77 GHz radar sends 64 chirps of 50 µs. Mixing the echo with the transmitted chirp leaves a beat tone whose frequency is proportional to range; its phase change from chirp to chirp gives velocity. Two FFTs turn this into the map, and CA-CFAR sets a local threshold from neighbouring cells. Lower the SNR or the false-alarm probability and weak targets disappear first.</p>
+                <p>A 77 GHz radar sends 64 chirps of 50 µs (200 MHz sweep, 128 complex samples per chirp). Mixing the echo with the transmitted chirp leaves a beat tone whose frequency is proportional to range; its phase change from chirp to chirp gives velocity. Two FFTs turn this into the map, and CA-CFAR sets a local threshold from neighbouring cells. Lower the SNR or the false-alarm probability and weak targets disappear first.</p>
               </div>
+              <details class="eq"><summary>Model and equations</summary>
+                <p>Beat signal of target i: s[n, m] = Σ aᵢ exp(j2π(fᵣ n/N + f_d m/M)) + noise, with range bin fᵣ = R/ΔR and Doppler bin f_d = v/Δv.</p>
+                <p>ΔR = c/(2B) ≈ 0.75 m; Δv = λ/(2 M T_c) ≈ 0.61 m/s; λ = c/f_c ≈ 3.9 mm. Hann windows in both dimensions, then range and Doppler FFTs.</p>
+                <p>2D CA-CFAR: 2 guard and 4 training cells on each side (N_T = 144 cells). Threshold α = N_T (P_fa^(−1/N_T) − 1) times the mean training power, the square-law formula for exponentially distributed noise power.</p>
+                <p>Limits: ideal point targets, no antenna array or angle, no clutter and no range migration. Detection counts treat any CFAR cell within two bins of a target as a hit, and window sidelobes can create extra cells. The full processing chain with MIMO angle estimation and tracking is in the <a href="https://github.com/Azlaan20/fmcw-radar-pipeline">fmcw-radar-pipeline</a> repository; this demo is a simplified teaching version. <a href="https://github.com/Azlaan20/headstarterai.github.io/blob/main/src/lib/radar.ts">Implementation</a>.</p>
+              </details>
             </div>
           </>
         )}
@@ -88,10 +103,17 @@ const next = demos[(i + 1) % demos.length];
               <Range name="lpf" label="Low-pass cut-off" min={15} max={120} step={1} value={40} />
               <label class="tog"><input type="checkbox" name="zero" /> Zero-phase (filter forwards and backwards)</label>
               <dl class="stats"><div><dt>RMS error vs clean ECG</dt><dd data-stat="err">–</dd></div></dl>
+              <div class="tools"><label class="seedf">Random seed <input name="seed" type="number" min="1" step="1" value="5" inputmode="numeric" /></label><button type="button" class="pbtn" data-reset>Reset</button><button type="button" class="pbtn" data-export>Download CSV</button></div>
               <div class="explain">
                 <p>All filters are second-order IIR sections (biquads) at 500 Hz sampling, the same family used in my EEG project. A narrow notch removes the hum without touching the QRS complex; a low cut-off smooths noise but rounds the R peak.</p>
                 <p>Causal filters delay the waveform. Zero-phase filtering removes that delay, which is fine offline but impossible in a live monitor.</p>
               </div>
+              <details class="eq"><summary>Model and equations</summary>
+                <p>Synthetic ECG at 72 beats/min as a sum of Gaussians (P, Q, R, S, T), amplitude about 1 mV, plus 50 Hz hum, 0.3 Hz baseline wander and white noise, sampled at f_s = 500 Hz.</p>
+                <p>Each filter is a biquad H(z) = (b₀ + b₁z⁻¹ + b₂z⁻²)/(1 + a₁z⁻¹ + a₂z⁻²) from the RBJ cookbook: notch at 50 Hz with quality factor Q, Butterworth-response (Q = 0.707) high-pass at 0.5 Hz and low-pass at the chosen cut-off. Cut-offs must lie below the 250 Hz Nyquist frequency.</p>
+                <p>The RMS error compares the filtered and clean signals after removing their means, ignoring the first second while the filters settle. <a href="https://github.com/Azlaan20/headstarterai.github.io/blob/main/src/lib/dsp.ts">Implementation</a>.</p>
+                <p>Limits: synthetic signal and noise; real electrode noise is not stationary.</p>
+              </details>
             </div>
           </>
         )}
@@ -119,11 +141,19 @@ const next = demos[(i + 1) % demos.length];
                 <div><dt>Settling (2 %)</dt><dd data-stat="settle">–</dd></div>
                 <div><dt>Final error</dt><dd data-stat="sse">–</dd></div>
               </dl>
+              <p class="warn" data-warn hidden>These gains make the simulated loop unstable. Lower Kp or Kd, or switch the voltage limit back on.</p>
               <button type="button" class="pbtn" data-replay>Replay</button>
+              <div class="tools"><button type="button" class="pbtn" data-reset>Reset</button><button type="button" class="pbtn" data-export>Download CSV</button></div>
               <div class="explain">
                 <p>The motor is modelled as θ/V = K / (s(τs + 1)). K uses the motor constant I measured in the NUST control project (0.688 V·s/rad); τ = 0.08 s is an illustrative value, not a measurement.</p>
                 <p>Because the motor already integrates speed into angle, a P controller alone has no steady-state error for a step. Turn the voltage limit off to see how unrealistic high gains become.</p>
               </div>
+              <details class="eq"><summary>Model and equations</summary>
+                <p>Plant: τ ω̇ + ω = K V, θ̇ = ω, with K = 1/0.688 rad/(V·s) and τ = 0.08 s. Controller: V = K_p e + K_i ∫e dt + K_d ė_f, where ė_f is the error derivative passed through a first-order filter at 50 rad/s.</p>
+                <p>Saturation at ±24 V with conditional integration (the integrator stops while the output is saturated) to prevent windup. Forward-Euler integration with Δt = 0.5 ms for 2 s.</p>
+                <p>Rise time is 10–90 %, settling uses a ±2 % band, overshoot is relative to the set-point. Diverging runs are stopped and reported as unstable. <a href="https://github.com/Azlaan20/headstarterai.github.io/blob/main/src/lib/pid.ts">Implementation</a>.</p>
+                <p>Limits: no friction, backlash, encoder quantisation or current limit; τ is not a measured value.</p>
+              </details>
             </div>
           </>
         )}
@@ -177,6 +207,14 @@ const next = demos[(i + 1) % demos.length];
   .pbtn, .presets button { min-height: 40px; border-radius: 999px; border: 1px solid var(--line-dark); background: transparent; color: var(--platinum); cursor: pointer; padding: 0.4rem 1rem; font-size: var(--step--1); }
   .pbtn:hover, .presets button:hover { border-color: var(--amber); color: var(--white); }
   .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .seedf { display: inline-flex; gap: 0.4rem; align-items: center; font-size: var(--step--1); color: var(--platinum); }
+  .seedf input { width: 5rem; min-height: 40px; padding: 0.3rem 0.5rem; border-radius: var(--radius-s); border: 1px solid var(--line-dark); background: var(--graphite); color: var(--white); }
+  .warn { margin: 0; padding: 0.6rem 0.8rem; border-left: 3px solid var(--amber); background: var(--graphite); color: var(--white); font-size: var(--step--1); }
+  .eq { font-size: var(--step--1); color: var(--muted-dark); border-top: 1px solid var(--line-dark); padding-top: 0.6rem; }
+  .eq summary { cursor: pointer; color: var(--white); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+  .eq p { margin: 0.5rem 0; }
+  .eq a { color: var(--platinum); }
   .explain { font-size: var(--step--1); color: var(--muted-dark); border-top: 1px solid var(--line-dark); padding-top: 0.8rem; }
   .explain p:last-child { margin-bottom: 0; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
