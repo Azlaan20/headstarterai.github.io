@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, archive, allCategories } from '../../data/projects';
+
+const sorted = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.year - a.year);
+const cats = allCategories.filter((c) => projects.some((p) => p.categories.includes(c)));
+const types = [...new Set(projects.map((p) => p.type))];
+const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);
+const techCount: Record<string, number> = {};
+projects.forEach((p) => p.tech.forEach((t) => (techCount[t] = (techCount[t] || 0) + 1)));
+const techs = Object.entries(techCount).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+---
+<Base title="Projects" description={`${projects.length} engineering projects by Azlaan Ranjha: radar, state estimation, control, embedded systems, RF, power and biomedical work, each labelled with its evidence.`} current="projects/">
+  <PageHead title="Projects" lede={`${projects.length} projects across ${cats.length} areas. Each card says what kind of evidence backs it: code with reproducible figures, a report with photos, or a description only.`} crumbs={[{ href: 'projects/', label: 'Projects' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <form class="controls" data-filters role="search" onsubmit="return false">
+        <label class="field">Search
+          <input type="search" name="q" placeholder="Kalman, antenna, ESP32…" autocomplete="off" />
+        </label>
+        <label class="field">Area
+          <select name="cat"><option value="">All areas</option>{cats.map((c) => <option>{c}</option>)}</select>
+        </label>
+        <label class="field">Technology
+          <select name="tech"><option value="">Any technology</option>{techs.map((t) => <option>{t}</option>)}</select>
+        </label>
+        <label class="field">Type
+          <select name="type"><option value="">All types</option>{types.map((t) => <option>{t}</option>)}</select>
+        </label>
+        <label class="field">Year
+          <select name="year"><option value="">Any year</option>{years.map((y) => <option>{y}</option>)}</select>
+        </label>
+        <label class="field">Sort
+          <select name="sort">
+            <option value="featured">Featured first</option>
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="az">A to Z</option>
+          </select>
+        </label>
+        <button type="reset" class="btn">Clear filters</button>
+      </form>
+      <p class="result-count" aria-live="polite" data-count>{projects.length} projects</p>
+      <div class="grid" data-grid>
+        {sorted.map((p) => <ProjectCard p={p} headingLevel="h2" />)}
+      </div>
+      <p class="empty" data-empty hidden>No project matches these filters. Clear a filter or try a broader search term.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Guided training archive</h2>
+        <p>Exercises from 2023 internships and online courses, built on supplied datasets and instructions. Listed so the record is complete; they are not presented as original projects.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="archive">
+          <thead><tr><th scope="col">Exercise</th><th scope="col">Context</th><th scope="col">Tools</th><th scope="col">Year</th></tr></thead>
+          <tbody>
+            {archive.map((a) => <tr><td>{a.title}</td><td>{a.context}</td><td>{a.tech}</td><td>{a.year}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector('[data-filters]') as HTMLFormElement;
+  const grid = document.querySelector('[data-grid]') as HTMLElement;
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-project]'));
+  const original = [...cards];
+  const count = document.querySelector('[data-count]') as HTMLElement;
+  const empty = document.querySelector('[data-empty]') as HTMLElement;
+  const params = new URLSearchParams(location.search);
+  for (const k of ['q', 'cat', 'tech', 'type', 'year', 'sort']) {
+    const v = params.get(k);
+    const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+    if (v && el) el.value = v;
+  }
+  function apply() {
+    const f = new FormData(form);
+    const q = String(f.get('q') || '').trim().toLowerCase();
+    const cat = String(f.get('cat') || ''), tech = String(f.get('tech') || ''), type = String(f.get('type') || ''), year = String(f.get('year') || '');
+    const sort = String(f.get('sort') || 'featured');
+    let n = 0;
+    for (const c of cards) {
+      const ok = (!q || q.split(/\s+/).every((w) => c.dataset.text!.includes(w)))
+        && (!cat || c.dataset.cats!.split('|').includes(cat))
+        && (!tech || c.dataset.tech!.split('|').includes(tech))
+        && (!type || c.dataset.type === type)
+        && (!year || c.dataset.year === year);
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    const order = sort === 'featured' ? original : [...cards].sort((a, b) =>
+      sort === 'az' ? a.dataset.title!.localeCompare(b.dataset.title!)
+        : sort === 'old' ? Number(a.dataset.year) - Number(b.dataset.year)
+        : Number(b.dataset.year) - Number(a.dataset.year));
+    order.forEach((c) => grid.appendChild(c));
+    count.textContent = `${n} of ${cards.length} projects`;
+    empty.hidden = n > 0;
+    const p = new URLSearchParams();
+    for (const [k, v] of f.entries()) if (v && !(k === 'sort' && v === 'featured')) p.set(k, String(v));
+    history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+  }
+  form.addEventListener('input', apply);
+  form.addEventListener('reset', () => setTimeout(apply));
+  apply();
+</script>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--white); }
+  .archive { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+  .archive th, .archive td { text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .archive th { font-weight: 600; background: var(--paper-2); }
+  .archive tr:last-child td { border-bottom: 0; }
+  .archive td:first-child { font-weight: 600; }
+</style>

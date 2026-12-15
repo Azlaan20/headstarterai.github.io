@@ -1,0 +1,248 @@
+---
+import '../styles/global.css';
+import { u } from '../lib/util';
+import { profile } from '../data/profile';
+import fontUrl from '../assets/fonts/archivo-sub.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  theme?: 'light' | 'dark';
+  image?: string;
+  jsonld?: Record<string, unknown>;
+  current?: string;
+}
+
+const { title, description, theme = 'light', image = 'media/site/og.jpg', jsonld, current = '' } = Astro.props;
+const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true';
+const fullTitle = title === profile.name ? `${profile.name}, electrical engineer` : `${title} | ${profile.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(u(image), Astro.site).href;
+
+const primary = [
+  { href: 'projects/', label: 'Projects' },
+  { href: 'experience/', label: 'Experience' },
+  { href: 'research/', label: 'Research' },
+  { href: 'lab/', label: 'Lab' },
+  { href: 'github/', label: 'GitHub' },
+  { href: 'about/', label: 'About' },
+];
+
+const index = [
+  { group: 'Work', items: [
+    { href: 'projects/', label: 'Projects', note: 'Every project, with filters' },
+    { href: 'lab/', label: 'Engineering lab', note: 'Interactive simulations' },
+    { href: 'research/', label: 'Research', note: 'Preprint, attachment and reports' },
+    { href: 'github/', label: 'GitHub', note: 'Repositories and activity' },
+  ] },
+  { group: 'Path', items: [
+    { href: 'experience/', label: 'Experience', note: 'Roles since 2023' },
+    { href: 'education/', label: 'Education', note: 'Stuttgart, NUST, A levels' },
+    { href: 'journey/', label: 'Journey', note: 'Map and timeline' },
+    { href: 'leadership/', label: 'Leadership', note: 'Teams and volunteering' },
+  ] },
+  { group: 'Evidence', items: [
+    { href: 'expertise/', label: 'Expertise', note: 'Skills and where they were used' },
+    { href: 'certifications/', label: 'Certifications', note: 'Searchable, with verification links' },
+    { href: 'achievements/', label: 'Achievements', note: 'Awards and recognition' },
+  ] },
+  { group: 'Contact', items: [
+    { href: 'about/', label: 'About', note: 'Who I am' },
+    { href: 'resume/', label: 'Résumé', note: 'Printable, with a PDF' },
+    { href: 'contact/', label: 'Contact', note: 'Send a message' },
+  ] },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': new URL(u(''), Astro.site).href + '#person',
+      name: profile.name,
+      jobTitle: 'Electrical Engineering M.Sc. student',
+      url: new URL(u(''), Astro.site).href,
+      image: new URL(u('media/site/portrait.jpg'), Astro.site).href,
+      sameAs: [profile.links.github, profile.links.linkedin],
+      alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'National University of Sciences and Technology' }],
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Stuttgart' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Stuttgart', addressCountry: 'DE' },
+      knowsAbout: ['Signal processing', 'State estimation', 'Kalman filtering', 'Automotive radar', 'Control systems', 'Embedded systems'],
+    },
+    ...(jsonld ? [jsonld] : []),
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content={theme === 'dark' ? '#16191d' : '#eef1f3'} />
+    <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u('apple-touch-icon.png')} />
+    <link rel="sitemap" href={u('sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
+  </head>
+  <body data-theme={theme}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header" data-header data-theme={theme}>
+      <div class="wrap bar">
+        <a class="mark" href={u('')} aria-label={`${profile.name}, home`}>
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <circle cx="5" cy="19" r="2.2" class="m-a" />
+            <circle cx="11" cy="9" r="2.2" class="m-a" />
+            <circle cx="18" cy="17" r="2.2" class="m-a" />
+            <path d="M3 20 C 9 6, 15 6, 25 10" class="m-c" />
+          </svg>
+          <span>Azlaan Ranjha</span>
+        </a>
+        <nav aria-label="Primary" class="primary">
+          <ul>
+            {primary.map((l) => (
+              <li><a href={u(l.href)} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="actions">
+          <a class="cv" href={u('resume/')}>Résumé</a>
+          <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="site-menu" data-menu-open>
+            <span>Index</span>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <dialog id="site-menu" class="menu" aria-label="Site index">
+      <div class="wrap menu-inner">
+        <div class="menu-top">
+          <p>All pages</p>
+          <button type="button" class="menu-close" data-menu-close>Close</button>
+        </div>
+        <div class="menu-grid">
+          {index.map((g) => (
+            <section>
+              <h2>{g.group}</h2>
+              <ul>
+                {g.items.map((i) => (
+                  <li><a href={u(i.href)}><span>{i.label}</span><small>{i.note}</small></a></li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer band">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">Azlaan Ranjha</p>
+          <p class="muted">{profile.availability}</p>
+          <a class="btn primary" href={u('contact/')}>Get in touch</a>
+        </div>
+        <nav aria-label="Footer">
+          {index.map((g) => (
+            <div>
+              <p class="foot-h">{g.group}</p>
+              <ul>{g.items.map((i) => <li><a href={u(i.href)}>{i.label}</a></li>)}</ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div class="wrap foot-base">
+        <p>Built with Astro and Three.js. No tracking, no cookies.</p>
+        <p><a href={profile.links.github}>GitHub</a> <a href={profile.links.linkedin}>LinkedIn</a> <a href={u('sitemap-index.xml')}>Sitemap</a></p>
+      </div>
+    </footer>
+
+    <script>
+      const dlg = document.getElementById('site-menu') as HTMLDialogElement | null;
+      document.querySelectorAll('[data-menu-open]').forEach((b) => b.addEventListener('click', () => dlg?.showModal()));
+      document.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => dlg?.close()));
+      dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      const header = document.querySelector('[data-header]') as HTMLElement | null;
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 24);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease), color 0.25s; color: var(--ink); }
+  .site-header[data-theme='dark'] { color: var(--platinum); background: linear-gradient(180deg, rgb(22 25 29 / 0.92), rgb(22 25 29 / 0)); }
+  .site-header.scrolled { background: rgb(238 241 243 / 0.92); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); color: var(--ink); }
+  .site-header[data-theme='dark'].scrolled { background: rgb(22 25 29 / 0.9); box-shadow: 0 1px 0 var(--line-dark); color: var(--platinum); }
+  .bar { display: flex; align-items: center; gap: 1.5rem; height: 4.25rem; }
+  .mark { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 700; font-stretch: 112%; letter-spacing: -0.01em; }
+  .mark svg { flex: none; }
+  .m-a { fill: var(--amber); }
+  .m-c { fill: none; stroke: var(--cobalt-ink); stroke-width: 2.2; stroke-linecap: round; }
+  [data-theme='dark'] .m-c { stroke: var(--cobalt); }
+  .primary { margin-left: auto; }
+  .primary ul { display: flex; gap: 0.2rem; list-style: none; margin: 0; padding: 0; }
+  .primary li { margin: 0; }
+  .primary a { display: block; padding: 0.5rem 0.7rem; border-radius: 999px; text-decoration: none; font-size: 0.93rem; font-weight: 550; }
+  .primary a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .primary a[aria-current='page'] { box-shadow: inset 0 0 0 1px currentColor; }
+  .actions { display: flex; gap: 0.5rem; align-items: center; }
+  .cv { font-size: 0.93rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 999px; text-decoration: none; background: var(--ink); color: var(--white); }
+  [data-theme='dark'] .cv { background: var(--amber); color: var(--ink); }
+  .site-header.scrolled:not([data-theme='dark']) .cv { background: var(--ink); color: var(--white); }
+  .menu-btn { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0.45rem 0.8rem; border: 1px solid currentColor; border-radius: 999px; background: none; cursor: pointer; font-size: 0.93rem; font-weight: 550; }
+  .menu-btn svg path { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+  @media (max-width: 960px) { .primary { display: none; } .actions { margin-left: auto; } }
+  @media (max-width: 420px) { .cv { display: none; } }
+
+  .menu { border: 0; padding: 0; margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; background: var(--graphite); color: var(--platinum); }
+  .menu::backdrop { background: rgb(0 0 0 / 0.4); }
+  .menu[open] { animation: menu-in 0.28s var(--ease); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+  .menu-inner { padding: 1.2rem 0 3rem; }
+  .menu-top { display: flex; justify-content: space-between; align-items: center; height: 3rem; border-bottom: 1px solid var(--line-dark); margin-bottom: 2rem; }
+  .menu-top p { margin: 0; color: var(--muted-dark); }
+  .menu-close { background: none; border: 1px solid var(--line-dark); color: var(--platinum); border-radius: 999px; padding: 0.45rem 1rem; cursor: pointer; min-height: 40px; }
+  .menu-close:hover { border-color: var(--amber); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem 2.5rem; }
+  .menu-grid h2 { font-size: var(--step--1); font-weight: 600; color: var(--amber); font-stretch: 100%; letter-spacing: 0; margin-bottom: 0.8rem; }
+  .menu-grid ul { list-style: none; padding: 0; margin: 0; }
+  .menu-grid li { margin: 0; border-top: 1px solid var(--line-dark); }
+  .menu-grid a { display: grid; padding: 0.75rem 0; text-decoration: none; }
+  .menu-grid a span { font-size: var(--step-2); font-weight: 650; font-stretch: 110%; letter-spacing: -0.02em; line-height: 1.15; }
+  .menu-grid a small { color: var(--muted-dark); }
+  .menu-grid a:hover span { color: var(--cobalt); }
+
+  .site-footer { background: var(--graphite); color: var(--platinum); padding: clamp(3rem, 6vw, 5rem) 0 1.5rem; margin-top: 0; }
+  .foot { display: grid; grid-template-columns: minmax(16rem, 1fr) 2fr; gap: 3rem; }
+  .foot-name { font-size: var(--step-2); font-weight: 700; font-stretch: 112%; margin-bottom: 0.4rem; }
+  .foot .muted { max-width: 34ch; margin-bottom: 1.4rem; }
+  .foot nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.5rem; }
+  .foot-h { color: var(--amber); font-size: var(--step--1); margin-bottom: 0.5rem; }
+  .foot ul { list-style: none; padding: 0; margin: 0; }
+  .foot li { margin: 0.25rem 0; }
+  .foot nav a { text-decoration: none; color: var(--platinum); }
+  .foot nav a:hover { text-decoration: underline; text-decoration-color: var(--amber); }
+  .foot-base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line-dark); font-size: var(--step--1); color: var(--muted-dark); }
+  .foot-base p { margin: 0; display: flex; gap: 1rem; }
+  @media (max-width: 760px) { .foot { grid-template-columns: 1fr; } }
+</style>

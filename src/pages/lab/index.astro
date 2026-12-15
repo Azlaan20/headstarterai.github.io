@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { demos } from '../../data/lab';
+import { projects } from '../../data/projects';
+import { u } from '../../lib/util';
+---
+<Base title="Engineering lab" description="Interactive browser simulations by Azlaan Ranjha: a Kalman filter tracker, an FMCW radar range-Doppler map, a biosignal filter bench and PID control of a DC motor." theme="dark" current="lab/">
+  <PageHead dark title="Engineering lab" lede="Four small simulations that show the ideas behind my projects. They run entirely in your browser, use textbook models and are made for exploring, not for reporting results." crumbs={[{ href: 'lab/', label: 'Lab' }]} />
+  <section class="band labs-sec">
+    <div class="wrap">
+      <ol class="labs">
+        {demos.map((d) => {
+          const rel = projects.find((p) => p.slug === d.related);
+          return (
+            <li>
+              <a href={u(`lab/${d.slug}/`)}>
+                <span class="t">{d.title}</span>
+                <span class="s">{d.short}</span>
+                <span class="c">{d.concepts.join(', ')}</span>
+                {rel && <span class="r">Related project: {rel.title}</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="note">All four are educational simulations written for this site. Where a parameter comes from one of my projects, the demo says so; everything else uses standard textbook values.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .labs-sec { padding: 0 0 clamp(4rem, 8vw, 6rem); }
+  .labs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-m); overflow: hidden; }
+  .labs li { margin: 0; background: var(--graphite); }
+  .labs a { display: grid; gap: 0.55rem; padding: 2rem; height: 100%; text-decoration: none; transition: background-color 0.2s; }
+  .labs a:hover { background: var(--graphite-2); }
+  .n { color: var(--amber); }
+  .t { font-size: var(--step-2); font-weight: 700; color: var(--white); letter-spacing: -0.015em; line-height: 1.15; }
+  .s { color: var(--platinum); }
+  .c { color: var(--muted-dark); font-size: var(--step--1); }
+  .r { color: var(--cobalt); font-size: var(--step--1); }
+  .note { color: var(--muted-dark); margin-top: 1.5rem; max-width: 70ch; font-size: var(--step--1); }
+</style>

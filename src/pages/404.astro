@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/util';
+---
+<Base title="Page not found" description="This page does not exist. Find projects, experience, research and contact details from here.">
+  <section class="nf">
+    <div class="wrap">
+      <p class="code">404</p>
+      <h1>No signal at this address.</h1>
+      <p class="lede">The page may have moved when the site was rebuilt. These pages are a good place to continue:</p>
+      <ul class="go">
+        <li><a href={u('')}>Home</a></li>
+        <li><a href={u('projects/')}>Projects</a></li>
+        <li><a href={u('experience/')}>Experience</a></li>
+        <li><a href={u('lab/')}>Engineering lab</a></li>
+        <li><a href={u('contact/')}>Contact</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding: 10rem 0 6rem; }
+  .code { font-size: var(--step-5); font-weight: 800; font-stretch: 125%; color: var(--cobalt-ink); margin: 0; line-height: 1; }
+  .lede { font-size: var(--step-1); color: var(--ink-2); max-width: 50ch; margin-top: 1rem; }
+  .go { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; }
+  .go li { margin: 0; }
+  .go a { display: inline-block; padding: 0.6rem 1.1rem; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .go a:hover { background: var(--ink); color: var(--white); }
+</style>

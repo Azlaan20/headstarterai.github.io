@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { expertise } from '../data/content';
+import { u } from '../lib/util';
+---
+<Base title="Expertise" description="Technical expertise of Azlaan Ranjha in signal processing, state estimation, control, embedded systems, power systems, RF and software, each linked to the work where it was used." current="">
+  <PageHead title="Expertise" lede="No percentages or star ratings. Each area says how it was learned and links to the work where it was used, so you can judge the depth yourself." crumbs={[{ href: 'expertise/', label: 'Expertise' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="xgrid">
+        {expertise.map((x) => (
+          <section class="x">
+            <h2>{x.area}</h2>
+            <p class="x-level">{x.level}</p>
+            <ul class="x-skills">{x.skills.map((s) => <li>{s}</li>)}</ul>
+            <p class="x-ev-h">Where it was used</p>
+            <ul class="x-ev">{x.evidence.map((e) => <li><a href={u(e.href)}>{e.label}</a></li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+  .x { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.5rem 1.5rem 1.6rem; display: flex; flex-direction: column; }
+  .x h2 { font-size: var(--step-1); }
+  .x-level { font-size: var(--step--1); color: var(--cobalt-ink); font-weight: 600; margin: 0.4rem 0 1rem; }
+  .x-skills { padding-left: 1.1em; margin: 0 0 1.2rem; flex: 1; }
+  .x-skills li::marker { color: var(--amber-ink); }
+  .x-ev-h { font-size: var(--step--1); color: var(--ink-2); margin: 0 0 0.4rem; }
+  .x-ev { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .x-ev li { margin: 0; }
+  .x-ev a { display: inline-block; font-size: var(--step--1); padding: 0.35rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+  .x-ev a:hover { border-color: var(--cobalt-ink); color: var(--cobalt-ink); }
+</style>

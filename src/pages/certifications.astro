@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { credentials } from '../data/content';
+import { ym } from '../lib/util';
+const areas = [...new Set(credentials.map((c) => c.area))];
+const issuers = [...new Set(credentials.map((c) => c.issuer))].sort();
+const verified = credentials.filter((c) => c.verify).length;
+---
+<Base title="Certifications" description={`${credentials.length} courses and certificates of Azlaan Ranjha in machine learning, embedded and edge AI, industrial automation and software, ${verified} with public verification links.`} current="">
+  <PageHead title="Certifications" lede={`${credentials.length} courses and certificates. ${verified} of them link to the issuer’s own verification page; the rest are listed on LinkedIn or available on request.`} crumbs={[{ href: 'certifications/', label: 'Certifications' }]} />
+  <section class="section">
+    <div class="wrap">
+      <form class="controls" data-filters role="search" onsubmit="return false">
+        <label class="field">Search<input type="search" name="q" placeholder="Jetson, MATLAB, IBM…" autocomplete="off" /></label>
+        <label class="field">Area<select name="area"><option value="">All areas</option>{areas.map((a) => <option>{a}</option>)}</select></label>
+        <label class="field">Issuer<select name="issuer"><option value="">All issuers</option>{issuers.map((a) => <option>{a}</option>)}</select></label>
+        <label class="chip"><input type="checkbox" name="verified" /><span>Verifiable only</span></label>
+      </form>
+      <p class="result-count" aria-live="polite" data-count></p>
+      <ul class="certs" data-list>
+        {credentials.map((c) => (
+          <li data-cert data-area={c.area} data-issuer={c.issuer} data-verified={c.verify ? '1' : ''} data-text={`${c.title} ${c.issuer} ${c.area}`.toLowerCase()}>
+            <div class="c-top">
+              <span class="c-area">{c.area}</span>
+              <span class="c-date">{ym(c.date, true)}</span>
+            </div>
+            <h2>{c.title}</h2>
+            <p class="c-issuer">{c.issuer}</p>
+            {c.verify ? <a class="c-verify" href={c.verify} rel="noopener">Verify on issuer’s site</a> : <p class="c-note">{c.note}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="empty" data-empty hidden>No certificate matches. Clear the search or choose another area.</p>
+      <p class="small muted note">Certificate images are not reproduced here: most carry credential IDs that are already reachable through the verification links. Industrial and internship letters are available on request.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector('[data-filters]') as HTMLFormElement;
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-cert]'));
+  const count = document.querySelector('[data-count]') as HTMLElement;
+  const empty = document.querySelector('[data-empty]') as HTMLElement;
+  function apply() {
+    const f = new FormData(form);
+    const q = String(f.get('q') || '').toLowerCase().trim();
+    const area = String(f.get('area') || ''), issuer = String(f.get('issuer') || ''), ver = f.get('verified');
+    let n = 0;
+    items.forEach((i) => {
+      const ok = (!q || i.dataset.text!.includes(q)) && (!area || i.dataset.area === area) && (!issuer || i.dataset.issuer === issuer) && (!ver || i.dataset.verified);
+      i.hidden = !ok; if (ok) n++;
+    });
+    count.textContent = `${n} of ${items.length} certificates`;
+    empty.hidden = n > 0;
+  }
+  form.addEventListener('input', apply);
+  apply();
+</script>
+<style>
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+  .certs li { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; position: relative; }
+  .certs li[data-verified='1'] { border-top: 3px solid var(--cobalt-ink); }
+  .c-top { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--ink-2); }
+  .certs h2 { font-size: var(--step-0); font-weight: 650; line-height: 1.3; }
+  .c-issuer { margin: 0; color: var(--ink-2); font-size: var(--step--1); flex: 1; }
+  .c-verify { font-size: var(--step--1); font-weight: 600; color: var(--cobalt-ink); }
+  .c-note { margin: 0; font-size: var(--step--1); color: var(--ink-2); }
+  .note { margin-top: 1.5rem; }
+  .chip { align-self: end; }
+</style>

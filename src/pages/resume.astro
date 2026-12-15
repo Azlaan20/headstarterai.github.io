@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { roles } from '../data/experience';
+import { education, research, honours, tests } from '../data/content';
+import { projects } from '../data/projects';
+import { u, range } from '../lib/util';
+const shown = roles.filter((r) => r.kind !== 'training' && r.id !== 'filder');
+const training = roles.filter((r) => r.kind === 'training');
+const top = projects.filter((p) => p.flagship || ['holter-monitor', 'dc-motor-pid', 'patch-antenna'].includes(p.slug));
+---
+<Base title="Résumé" description="Résumé of Azlaan Ranjha, M.Sc. Electrical Engineering student at the University of Stuttgart: experience, projects, education and skills." current="">
+  <div class="wrap tools no-print">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={u('')}>Home</a> / Résumé</nav>
+    <div class="t-row">
+      <h1>Résumé</h1>
+      <p class="t-btns">
+        <a class="btn primary" href={u('documents/Azlaan_Ranjha_CV.pdf')} download>Download PDF</a>
+        <button class="btn" type="button" onclick="window.print()">Print</button>
+      </p>
+    </div>
+  </div>
+
+  <article class="cv">
+    <header class="cv-head">
+      <div>
+        <p class="cv-name">{profile.name}</p>
+        <p class="cv-role">M.Sc. Electrical Engineering student, University of Stuttgart. Signal processing, state estimation and automotive sensing.</p>
+      </div>
+      <ul class="cv-contact">
+        <li>{profile.location}</li>
+        <li>linkedin.com/in/azlaan-ranjha</li>
+        <li>github.com/Azlaan20</li>
+        <li>azlaan20.github.io/headstarterai.github.io</li>
+      </ul>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p>{profile.shortBio} {profile.availability}</p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      {shown.map((r) => (
+        <div class="item">
+          <p class="i-head"><b><strong>{r.title}</strong>, {r.org}</b><span>{range(r.start, r.end)}</span></p>
+          <ul>{r.points.slice(0, 3).map((p) => <li>{p}</li>)}</ul>
+        </div>
+      ))}
+      <p class="i-small"><strong>Project-based internships (2023):</strong> {training.map((t) => `${t.org} (${t.discipline[0] ?? t.title})`).join(', ')}.</p>
+    </section>
+
+    <section>
+      <h2>Selected projects</h2>
+      {top.map((p) => (
+        <div class="item">
+          <p class="i-head"><b><strong>{p.title}</strong></b><span>{p.year}</span></p>
+          <p class="i-text">{p.short}{p.results ? ` ${p.results[0].value}: ${p.results[0].label}.` : ''}</p>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      {education.slice(0, 2).map((e) => (
+        <div class="item">
+          <p class="i-head"><b><strong>{e.degree}</strong>{e.track ? `, ${e.track.replace('Specialisation: ', '')}` : ''}</b><span>{e.status}</span></p>
+          <p class="i-text">{e.school}. {e.period}.</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="cols">
+      <div>
+        <h2>Research and honours</h2>
+        <ul class="tight">
+          <li>{research[0].authors}. {research[0].title}. {research[0].venue}, 2023 (preprint).</li>
+          {honours.slice(0, 3).map((h) => <li>{h.title}, {h.org}, {h.date}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <ul class="tight">
+          <li><strong>Methods:</strong> Kalman, EKF and UKF filtering, CFAR and FFT processing, filter design, PID and root locus</li>
+          <li><strong>Software:</strong> Python (NumPy, SciPy, pytest), MATLAB and Simulink, C++, ROS 2, Git, Linux, Docker</li>
+          <li><strong>Hardware:</strong> ESP32, Arduino, PIC18, Proteus, HFSS, breadboard and PCB prototyping</li>
+          <li><strong>Languages:</strong> English (IELTS 8.0), German (A1), Urdu and Punjabi (native)</li>
+          <li><strong>Tests:</strong> {tests.map((t) => `${t.name} ${t.result.split(' ')[0]}`).join(', ')}</li>
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>
+<style>
+  .tools { padding-top: 6.5rem; }
+  .t-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .t-btns { display: flex; gap: 0.6rem; margin: 0; }
+  .cv { width: min(100% - 2 * var(--gutter), 210mm); margin: 0 auto 4rem; background: #fff; padding: 14mm 15mm; box-shadow: 0 1px 0 var(--line), 0 0 0 1px var(--line); font-size: 9.6pt; line-height: 1.42; color: #15181b; }
+  .cv-head { display: flex; justify-content: space-between; gap: 1.5rem; border-bottom: 2px solid #15181b; padding-bottom: 3mm; margin-bottom: 3mm; }
+  .cv-name { font-size: 22pt; font-weight: 800; font-stretch: 115%; letter-spacing: -0.02em; margin: 0; line-height: 1; }
+  .cv-role { margin: 1.6mm 0 0; color: #4a535c; max-width: 52ch; }
+  .cv-contact { list-style: none; margin: 0; padding: 0; text-align: right; font-size: 8.6pt; color: #4a535c; }
+  .cv-contact li { margin: 0; }
+  .cv h2 { font-size: 10pt; font-weight: 700; color: #2c4bd1; margin: 3.2mm 0 1.2mm; letter-spacing: 0; font-stretch: 100%; }
+  .cv p { margin: 0 0 1mm; }
+  .item { margin-bottom: 1.6mm; break-inside: avoid; }
+  .i-head { display: flex; justify-content: space-between; gap: 1rem; }
+  .i-head b { font-weight: 400; }
+  .i-head span { color: #4a535c; white-space: nowrap; font-size: 8.8pt; }
+  .cv ul { margin: 0.4mm 0 0; padding-left: 4mm; }
+  .cv li { margin: 0; }
+  .i-text, .i-small { color: #333; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .tight li + li { margin-top: 0.4mm; }
+  @media (max-width: 640px) { .cv { padding: 1.2rem; font-size: 0.9rem; } .cv-head { flex-direction: column; } .cv-contact { text-align: left; } .cols { grid-template-columns: 1fr; } .i-head { flex-direction: column; gap: 0; } }
+  @media print {
+    @page { size: A4; margin: 0; }
+    :global(body) { background: #fff; }
+    .cv { width: 210mm; margin: 0; box-shadow: none; padding: 12mm 14mm; }
+  }
+</style>

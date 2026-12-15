@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { journey, places } from '../data/content';
+import { geoNaturalEarth1, geoPath, geoInterpolate } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-110m.json';
+
+// Build-time map: no map tiles, no third-party requests.
+const W = 1000, H = 560;
+const countries = (feature(world as any, (world as any).objects.countries) as any).features;
+const projection = geoNaturalEarth1().fitExtent([[10, 10], [W - 10, H - 10]], {
+  type: 'MultiPoint', coordinates: [[-6, 54], [108, -4], [108, 54], [-6, -4]],
+} as any);
+const path = geoPath(projection).digits(0);
+const visited = new Set(['Pakistan', 'Oman', 'Singapore', 'Germany']);
+const inView = (f: any) => { const [[x0, y0], [x1, y1]] = path.bounds(f); return x1 > -50 && x0 < W + 50 && y1 > -50 && y0 < H + 50; };
+const shapes = countries.filter(inView).map((f: any) => ({ d: path(f) ?? '', on: visited.has(f.properties.name), name: f.properties.name })).filter((s: any) => s.d);
+const P = Object.fromEntries(places.map((p) => [p.id, { ...p, xy: projection([p.lon, p.lat])! }]));
+const legs: { d: string; i: number }[] = [];
+for (let i = 1; i < journey.length; i++) {
+  const a = P[journey[i - 1].place], b = P[journey[i].place];
+  if (a.id === b.id) continue;
+  const interp = geoInterpolate([a.lon, a.lat], [b.lon, b.lat]);
+  const pts = Array.from({ length: 33 }, (_, k) => projection(interp(k / 32))!);
+  legs.push({ d: 'M' + pts.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L'), i });
+}
+const used = [...new Set(journey.map((j) => j.place))].map((id) => P[id]);
+---
+<Base title="Journey" description="From Sargodha to Stuttgart: a map and timeline of Azlaan Ranjha’s education, research and engineering work across Pakistan, Oman, Singapore and Germany." current="" theme="dark">
+  <PageHead dark title="From Sargodha to Stuttgart" lede="Six cities in four countries, plus a remote fellowship for a New York company. Select a step to see it on the map." crumbs={[{ href: 'journey/', label: 'Journey' }]} />
+
+  <section class="band map-sec">
+    <div class="wrap jgrid">
+      <figure class="map">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-t">
+          <title id="map-t">Map of South Asia, the Middle East, Southeast Asia and Europe with the cities on the journey connected by arcs.</title>
+          <g class="land">{shapes.map((s: any) => <path d={s.d} class:list={{ on: s.on }} />)}</g>
+          <g class="legs">{legs.map((l) => <path d={l.d} data-leg={l.i} />)}</g>
+          <g class="pins">
+            {used.map((p) => (
+              <g data-pin={p.id} transform={`translate(${p.xy[0].toFixed(1)} ${p.xy[1].toFixed(1)})`}>
+                <circle r="11" class="halo" />
+                <circle r="6" class="dot" />
+                <text x={['islamabad', 'singapore'].includes(p.id) ? -12 : 12} y={p.id === 'islamabad' ? -12 : p.id === 'sargodha' ? 18 : p.id === 'singapore' ? -12 : 6} text-anchor={['islamabad', 'singapore'].includes(p.id) ? 'end' : 'start'}>{p.name}</text>
+              </g>
+            ))}
+          </g>
+        </svg>
+        <figcaption>Country shapes from Natural Earth (public domain). Pins mark cities, not addresses.</figcaption>
+      </figure>
+
+      <ol class="steps" data-steps>
+        {journey.map((j, i) => (
+          <li>
+            <button type="button" data-step={i} data-place={j.place} aria-pressed={i === journey.length - 1 ? 'true' : 'false'}>
+              <span class="s-date">{j.date}</span>
+              <span class="s-kind">{j.kind}</span>
+              <span class="s-title">{j.title}</span>
+              <span class="s-text">{j.text}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-step]'));
+  const pins = Array.from(document.querySelectorAll<SVGGElement>('[data-pin]'));
+  const legs = Array.from(document.querySelectorAll<SVGPathElement>('[data-leg]'));
+  function select(i: number) {
+    buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    const place = buttons[i].dataset.place;
+    pins.forEach((p) => p.classList.toggle('active', p.dataset.pin === place));
+    legs.forEach((l) => {
+      const n = Number(l.dataset.leg);
+      l.classList.toggle('done', n <= i);
+      l.classList.toggle('now', n === i);
+    });
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => select(i)));
+  select(buttons.length - 1);
+</script>
+
+<style>
+  .map-sec { padding: 0 0 clamp(3rem, 7vw, 6rem); }
+  .jgrid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 1fr); gap: 2rem 3rem; align-items: start; }
+  .map { position: sticky; top: 5rem; }
+  .map svg { width: 100%; height: auto; background: var(--graphite-2); border-radius: var(--radius-m); border: 1px solid var(--line-dark); }
+  .land path { fill: #262b32; stroke: #343a42; stroke-width: 0.6; }
+  .land path.on { fill: #323a47; stroke: #4a5566; }
+  .legs path { fill: none; stroke: var(--muted-dark); stroke-opacity: 0.35; stroke-width: 1.4; stroke-dasharray: 3 4; }
+  .legs path.done { stroke: var(--cobalt); stroke-opacity: 0.85; stroke-dasharray: none; }
+  .legs path.now { stroke: var(--amber); stroke-opacity: 1; stroke-width: 2.2; }
+  .pins .dot { fill: var(--platinum); }
+  .pins .halo { fill: var(--amber); opacity: 0; transition: opacity 0.3s; }
+  .pins .active .halo { opacity: 0.3; }
+  .pins .active .dot { fill: var(--amber); }
+  .pins text { fill: var(--platinum); font-size: 19px; font-family: var(--font); font-weight: 600; paint-order: stroke; stroke: var(--graphite-2); stroke-width: 4px; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { margin: 0; }
+  .steps button { width: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; padding: 0.9rem 1rem; background: transparent; border: 0; border-left: 2px solid var(--line-dark); color: var(--platinum); cursor: pointer; }
+  .steps button:hover { background: var(--graphite-2); }
+  .steps button[aria-pressed='true'] { border-left-color: var(--amber); background: var(--graphite-2); }
+  .s-date { font-weight: 700; color: var(--white); }
+  .s-kind { font-size: 0.8rem; color: var(--muted-dark); align-self: center; }
+  .s-title { grid-column: 1 / -1; font-weight: 650; }
+  .s-text { grid-column: 1 / -1; font-size: var(--step--1); color: var(--muted-dark); }
+  @media (max-width: 900px) { .jgrid { grid-template-columns: 1fr; } .map { position: static; } }
+</style>

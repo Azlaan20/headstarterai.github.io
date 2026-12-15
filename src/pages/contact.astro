@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { profile } from '../data/profile';
+import { u } from '../lib/util';
+---
+<Base title="Contact" description="Contact Azlaan Ranjha about Werkstudent, HiWi or internship roles in signal processing, state estimation and automotive sensing in the Stuttgart region." current="">
+  <PageHead title="Contact" lede={profile.availability} crumbs={[{ href: 'contact/', label: 'Contact' }]} />
+  <section class="section">
+    <div class="wrap cgrid">
+      <form class="cform" data-form novalidate>
+        <div class="row2">
+          <label class="f">Your name<input name="from_name" required maxlength="100" autocomplete="name" /></label>
+          <label class="f">Email address<input name="reply_to" type="email" required maxlength="200" autocomplete="email" /></label>
+        </div>
+        <label class="f">Subject<input name="subject" required maxlength="150" /></label>
+        <label class="f">Message<textarea name="message" required rows="7" maxlength="5000"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <div class="send">
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="status" role="status" aria-live="polite" data-status></p>
+        </div>
+        <p class="small muted">Your name, email and message are sent once through EmailJS to my inbox and are not stored on this site. No cookies or analytics are used.</p>
+      </form>
+      <aside class="other">
+        <h2>Other ways to reach me</h2>
+        <ul>
+          <li><a class="textlink" href={profile.links.linkedin}>LinkedIn</a><span>Fastest for recruiters</span></li>
+          <li><a class="textlink" href={profile.links.github}>GitHub</a><span>Code and issues</span></li>
+          <li><a class="textlink" href={u('resume/')}>Résumé</a><span>Printable, with a PDF download</span></li>
+        </ul>
+        <p class="muted small">Based in {profile.location}. I reply in English; German messages are welcome too.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const SERVICE = 'service_tihj3zz';
+  const TEMPLATE = 'template_4rmi9bn';
+  const PUBLIC_KEY = 'Hdg6AIaiNqnkBHIW1'; // EmailJS public key: designed to be exposed in the browser
+  const form = document.querySelector('[data-form]') as HTMLFormElement;
+  const status = document.querySelector('[data-status]') as HTMLElement;
+  const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+  let lib: Promise<any> | null = null;
+  function loadLib() {
+    if (!lib) lib = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+      s.onload = () => { (window as any).emailjs.init({ publicKey: PUBLIC_KEY }); res((window as any).emailjs); };
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    return lib;
+  }
+  form.addEventListener('focusin', () => loadLib(), { once: true });
+  function last(): number { try { return Number(sessionStorage.getItem('sent') || 0); } catch { return 0; } }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.textContent = '';
+    if ((form.elements.namedItem('website') as HTMLInputElement).value) return;
+    const invalid = Array.from(form.querySelectorAll<HTMLInputElement>('input[required], textarea[required]')).find((el) => !el.checkValidity());
+    if (invalid) {
+      status.textContent = invalid.type === 'email' && invalid.value ? 'Enter a valid email address, for example name@example.com.' : `Fill in “${invalid.closest('label')?.firstChild?.textContent?.trim()}”.`;
+      invalid.focus();
+      return;
+    }
+    if (Date.now() - last() < 60_000) { status.textContent = 'Your previous message was sent less than a minute ago. Wait a moment before sending another.'; return; }
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const ej = await loadLib();
+      await ej.sendForm(SERVICE, TEMPLATE, form);
+      try { sessionStorage.setItem('sent', String(Date.now())); } catch {}
+      form.reset();
+      status.textContent = 'Message sent. Thank you, I will reply by email.';
+    } catch {
+      status.textContent = 'The message could not be sent. Check your connection and try again, or reach me on LinkedIn.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .cgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.8fr); gap: 3rem 5rem; }
+  .cform { display: grid; gap: 1.1rem; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .f { display: grid; gap: 0.35rem; font-weight: 600; font-size: var(--step--1); }
+  .f input, .f textarea { font-weight: 400; font-size: var(--step-0); padding: 0.75rem 0.85rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--white); min-height: 48px; }
+  .f input:focus, .f textarea:focus { border-color: var(--cobalt-ink); outline: 2px solid color-mix(in srgb, var(--cobalt-ink) 25%, transparent); outline-offset: 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .status { margin: 0; font-size: var(--step--1); }
+  .other h2 { font-size: var(--step-1); margin-bottom: 1rem; }
+  .other ul { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .other li { display: grid; padding: 0.8rem 0; border-top: 1px solid var(--line); margin: 0; }
+  .other li span { font-size: var(--step--1); color: var(--ink-2); }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+</style>

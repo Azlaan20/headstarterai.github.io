@@ -1,0 +1,32 @@
+{
+  "name": "azlaan-ranjha-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync:github": "node scripts/fetch-github.mjs",
+    "test": "vitest run",
+    "test:e2e": "python3 tests/e2e.py",
+    "assets": "python3 scripts/make-assets.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "astro": "^7.5.1",
+    "d3-geo": "^3.1.2",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
