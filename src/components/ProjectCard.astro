@@ -6,9 +6,9 @@ const { p, size = 'normal', headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 const searchText = [p.title, p.short, p.summary, ...(p.approach ?? []), ...(p.pipeline ?? []), ...p.tech, ...p.categories].join(' ');
 const text = (searchText + (/\b(EKF|UKF|Kalman)\b/.test(searchText) ? ' kalman filter' : '')).toLowerCase();
-const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? 'code' : p.evidence.startsWith('Report') ? 'report' : 'desc';
+const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? 'code' : p.evidence.startsWith('Report') || p.evidence.startsWith('Final') ? 'report' : 'desc';
 ---
-<article class:list={['pcard', size]} data-project
+<article class:list={['pcard', size]} data-project data-slug={p.slug}
   data-cats={p.categories.join('|')} data-tech={p.tech.join('|')} data-year={p.year} data-type={p.type}
   data-title={p.title.toLowerCase()} data-text={text}>
   <a class="hit" href={u(`projects/${p.slug}/`)}>
@@ -26,6 +26,8 @@ const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? '
       <H class="title">{p.title}</H>
       <p class="short">{p.short}</p>
       <p class="evidence" data-level={level}>{p.evidence}</p>
+      {p.validation === 'Simulation only' && <p class="simtag">Simulation only</p>}
+      {p.validation === 'Hardware prototype' && <p class="simtag hw">Built and measured</p>}
     </div>
   </a>
 </article>
@@ -46,6 +48,8 @@ const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? '
   .title { font-size: var(--step-1); line-height: 1.2; }
   .short { margin: 0; color: var(--ink-2); font-size: var(--step--1); flex: 1; }
   .evidence { margin-top: 0.3rem; }
+  .simtag { margin: 0; font-size: 0.75rem; font-weight: 650; color: var(--amber-ink); }
+  .simtag.hw { color: #0b5a54; }
   .wide .hit { grid-template-columns: 1.1fr 1fr; grid-template-rows: none; }
   .wide .thumb { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
   @media (max-width: 760px) { .wide .hit { grid-template-columns: 1fr; } .wide .thumb { aspect-ratio: 16/10; border-right: 0; border-bottom: 1px solid var(--line); } }

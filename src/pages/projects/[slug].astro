@@ -36,6 +36,7 @@ const ld = {
         <div>
           <ul class="tags">{p.categories.map((c) => <li>{c}</li>)}</ul>
           <h1>{p.title}</h1>
+          {p.validation && <p class:list={['vbadge', { sim: p.validation === 'Simulation only' }]}>{p.validation === 'Simulation only' ? 'Validated in simulation only, not on hardware or real data' : p.validation === 'Hardware prototype' ? 'Built and measured as a bench prototype' : p.validation}</p>}
           <p class="lede">{p.summary}</p>
           {p.links && (
             <p class="plinks">
@@ -60,7 +61,7 @@ const ld = {
     <section class="wrap herofig">
       <figure>
         <a href={img(hero.src)} class="frame"><img src={img(hero.src)} alt={hero.alt} width="1600" height="1000" fetchpriority="high" /></a>
-        <figcaption>{hero.caption}</figcaption>
+        <figcaption>{hero.caption}{hero.source && <span class="src"> Source: {hero.source}.</span>}</figcaption>
       </figure>
     </section>
   )}
@@ -72,15 +73,28 @@ const ld = {
         {p.pipeline && (<><h2>System</h2><Pipeline stages={p.pipeline} label={`${p.title}: signal chain`} /></>)}
         {p.approach && (
           <>
-            <h2>What I did</h2>
+            <h2>{p.type === 'Independent' ? 'What I did' : 'What was done'}</h2>
             <ol class="steps">{p.approach.map((a) => <li>{a}</li>)}</ol>
           </>
         )}
         {p.results && (
           <>
             <h2>Results</h2>
-            <dl class="facts">{p.results.map((r) => <div><dt>{r.value}</dt><dd>{r.label}</dd></div>)}</dl>
-            <p class="small muted note">Figures are copied from the project’s own outputs{p.evidence.startsWith('Code') ? ' (docs/figures/results.json in the repository) and can be regenerated with one script' : ' and report'}.</p>
+            <dl class="facts">{p.results.map((r) => <div><dt>{r.value}</dt><dd>{r.kind && <span class="rkind" data-kind={r.kind}>{r.kind}</span>}{r.label}</dd></div>)}</dl>
+            <p class="small muted note">Figures are copied from the project’s own outputs{p.evidence.startsWith('Code') ? ' (docs/figures/results.json in the repository) and can be regenerated with one script' : p.evidence.startsWith('Final report') ? ', the final report and the presentation; each is labelled as measured, simulated or reported' : ' and report'}.</p>
+          </>
+        )}
+        {p.sections && p.sections.map((sec) => (
+          <details class="sec" open>
+            <summary><h2>{sec.title}</h2></summary>
+            <ul>{sec.items.map((i) => <li>{i}</li>)}</ul>
+          </details>
+        ))}
+        {p.notClaimed && (
+          <>
+            <h2>Figures in the documents that are not repeated here</h2>
+            <p class="small muted">The source documents contain these claims, but they contradict each other or lack a described test, so they are left out.</p>
+            <ul>{p.notClaimed.map((l) => <li>{l}</li>)}</ul>
           </>
         )}
         {p.limitations && (
@@ -113,7 +127,7 @@ const ld = {
           {rest.map((m) => (
             <figure>
               <a class="frame" href={img(m.src)}><img src={img(m.src)} alt={m.alt} loading="lazy" decoding="async" width="1200" height="800" /></a>
-              <figcaption>{m.caption}</figcaption>
+              <figcaption><span class="mkind">{({ photo: 'Photo', plot: 'Plot', schematic: 'Schematic', screenshot: 'Screenshot', simulation: 'Simulation', render: 'Design render', measurement: 'Measurement' } as Record<string, string>)[m.kind]}</span> {m.caption}{m.source && <span class="src"> Source: {m.source}.</span>}</figcaption>
             </figure>
           ))}
         </div>
@@ -140,6 +154,19 @@ const ld = {
   .phead { padding: clamp(6.5rem, 11vw, 9rem) 0 2.5rem; border-bottom: 1px solid var(--line); }
   .phead-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); gap: 2rem 4rem; align-items: start; }
   .phead h1 { font-size: var(--step-4); margin: 1rem 0 1.2rem; max-width: 20ch; }
+  .vbadge { display: inline-block; margin: 0 0 1rem; padding: 0.35rem 0.7rem; border-radius: var(--radius-s); font-size: var(--step--1); font-weight: 600; background: color-mix(in srgb, #0f766e 12%, white); color: #0b5a54; border: 1px solid color-mix(in srgb, #0f766e 35%, white); }
+  .vbadge.sim { background: color-mix(in srgb, var(--amber) 16%, white); color: var(--amber-ink); border-color: color-mix(in srgb, var(--amber) 45%, white); }
+  .rkind { display: inline-block; margin-right: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 3px; font-size: 0.72rem; font-weight: 650; background: var(--paper-2); color: var(--ink); }
+  .rkind[data-kind='Measured'] { background: color-mix(in srgb, #0f766e 15%, white); color: #0b5a54; }
+  .rkind[data-kind='Simulation'] { background: color-mix(in srgb, var(--amber) 22%, white); color: var(--amber-ink); }
+  .mkind { font-weight: 650; color: var(--ink); }
+  .src { color: var(--ink-2); }
+  .sec { margin-top: 2.2rem; border-top: 1px solid var(--line); padding-top: 0.4rem; }
+  .sec summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  .sec summary::-webkit-details-marker { display: none; }
+  .sec summary::after { content: '−'; font-size: 1.4rem; color: var(--ink-2); }
+  .sec:not([open]) summary::after { content: '+'; }
+  .sec summary h2 { margin: 0.6rem 0 !important; }
   .lede { font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
   .plinks { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.5rem; }
   .meta { margin: 0; border-top: 2px solid var(--ink); }
