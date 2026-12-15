@@ -1,78 +1,86 @@
-# Azlaan Ranjha · Engineering Portfolio
+# Azlaan Ranjha | Engineering Portfolio
 
-**Live site:** [azlaan20.github.io/headstarterai.github.io](https://azlaan20.github.io/headstarterai.github.io/)
-
-Personal portfolio of Azlaan Ranjha, M.Sc. Electrical Engineering student at the University of Stuttgart, working on signal processing, state estimation and automotive sensing. The site presents projects, professional experience, research and interactive engineering demonstrations in a fast, accessible, multi-page format.
+[**Explore the portfolio**](https://azlaan20.github.io/headstarterai.github.io/) · [Projects](https://azlaan20.github.io/headstarterai.github.io/projects/) · [Engineering lab](https://azlaan20.github.io/headstarterai.github.io/lab/) · [Résumé](https://azlaan20.github.io/headstarterai.github.io/resume/) · [Contact](https://azlaan20.github.io/headstarterai.github.io/contact/)
 
 [![Deploy site](https://github.com/Azlaan20/headstarterai.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Azlaan20/headstarterai.github.io/actions/workflows/deploy.yml)
 
----
+I am an M.Sc. Electrical Engineering student at the University of Stuttgart, with interests in signal processing, state estimation, autonomous systems and scientific software. This repository contains the source of my professional portfolio and interactive engineering demonstrations.
 
-## Highlights
+## Selected engineering work
 
-- **Live Kalman filter hero.** A Three.js scene tracks a vehicle on a 3D circuit from noisy measurements in real time, with a static fallback for browsers without WebGL.
-- **20 project case studies.** Each states the problem, system design, method, verified results and limitations, and is labelled by the kind of evidence behind it.
-- **Engineering lab.** Four browser simulations: Kalman tracking, an FMCW radar range-Doppler map with CA-CFAR, a biosignal filter bench and PID control of a DC motor.
-- **GitHub explorer.** Repository data, languages and commit activity are fetched from the GitHub API at build time and refreshed weekly.
-- **Complete professional record.** Experience, education, research, certifications with issuer verification links, achievements, leadership and a printable résumé.
+| Project | Technical focus | Source |
+| --- | --- | --- |
+| FMCW MIMO radar pipeline | Range–Doppler processing, CFAR, TDM compensation, clustering and EKF tracking | [Repository](https://github.com/Azlaan20/fmcw-radar-pipeline) |
+| Vehicle state and road-friction estimation | Nonlinear vehicle modelling, EKF/UKF, sensor fusion and uncertainty evaluation | [Repository](https://github.com/Azlaan20/vehicle-state-estimation) |
+| Li-ion battery SOC estimation | HPPC identification, equivalent-circuit modelling and adaptive EKF | [Repository](https://github.com/Azlaan20/battery-soc-estimation) |
 
-## Quality
+These independent projects use simulated data. Their reported results describe the evaluated scenarios, not validated performance on physical vehicles, radar hardware or battery cells. See the individual repositories and portfolio case studies for methods, assumptions and limitations.
 
-| Area | Result |
-| --- | --- |
-| Lighthouse (mobile / desktop) | Performance 97–100 / 100; accessibility, best practices and SEO 100 |
-| Accessibility | 0 axe-core violations (WCAG 2.1 AA) across all 41 pages |
-| Links and errors | 0 broken links, 0 console errors |
-| Privacy | No analytics, no cookies, no tracking |
+The portfolio also covers hardware and coursework projects, professional experience, research, education and credentials. Project entries distinguish individual contributions, team work and the available supporting evidence.
 
-## Technology
+## About this website
 
-| Layer | Tools |
-| --- | --- |
-| Framework | [Astro](https://astro.build) (static, multi-page), TypeScript |
-| Graphics | Three.js, Canvas 2D, SVG; d3-geo for the build-time journey map |
-| Testing | Vitest (unit), Playwright with axe-core (end-to-end and accessibility), Lighthouse |
-| Hosting | GitHub Pages, deployed by GitHub Actions |
+The site is a static, multi-page Astro application with structured TypeScript content, reusable layouts, a Three.js Kalman-filter hero and four educational browser simulations covering PID control, Kalman tracking, signal filtering and radar detection. It includes a GitHub repository explorer, searchable project catalogue and printable résumé.
 
-## Getting started
+The simulations illustrate engineering principles using synthetic data; they are not production control or estimation software.
 
-Requires Node.js 22.
+## Development
+
+Requirements: Node.js 22 and npm.
 
 ```bash
-npm ci            # install dependencies
-npm run dev       # start the dev server at http://localhost:4321/headstarterai.github.io/
-npm test          # run unit tests
-npm run build     # build the static site into dist/
+npm ci
+npm run dev
+npm test
+npm run build
+npm run preview
 ```
 
-## Project structure
+The default development URL is `http://localhost:4321/headstarterai.github.io/`. The production build is written to `dist/`.
 
-```
+Additional commands:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run sync:github` | Refresh the public GitHub data snapshot; an optional GitHub token is read from the environment |
+| `npm run test:e2e` | Run Python-based browser checks; see the operations guide for prerequisites |
+| `npm run assets` | Regenerate site assets using the Python asset script |
+
+## Repository structure
+
+```text
 src/
-  data/        Content: profile, experience, projects, credentials, GitHub snapshot
-  pages/       One file per route, including dynamic project, research and lab pages
-  components/  Hero, page header, project card, pipeline diagram
-  scripts/     Hero simulation and lab demos
-  lib/         Shared simulation code (Kalman filter, FFT) and URL helpers
-  styles/      Design tokens and global styles
-public/        Images, report PDFs, résumé, favicon
-scripts/       GitHub sync and asset generation
-tests/         Unit and end-to-end tests
-docs/          Design, architecture, content inventory, QA report, operations
+  components/    Reusable Astro components
+  data/          Typed profile, project and experience content
+  layouts/       Shared page layout
+  lib/           Numerical utilities and simulation primitives
+  pages/         Static and generated routes
+  scripts/       Interactive hero and laboratory implementations
+  styles/        Global styles and design tokens
+public/          Public images, reports and résumé
+scripts/         Data refresh and asset generation
+tests/           Numerical and browser tests
+docs/            Architecture, design, content and operations
+.github/         CI and deployment workflows
 ```
 
-## Updating content
+## Verification and deployment
 
-All content lives in typed data files under `src/data/`. Adding an entry there creates the corresponding page, card, filters and counts automatically. See [`docs/operations.md`](docs/operations.md) for details.
+The [December 15, 2026 QA report](docs/qa-report.md) records local production-build checks across 41 pages, including link integrity, browser errors, automated accessibility and Lighthouse audits. Reported mobile performance scores were 97–100 and desktop scores were 100 on audited pages. These are historical laboratory measurements, not guaranteed live-site or field performance. Actual contact-form delivery was not included in that test run. Automated accessibility checks do not establish full WCAG conformance.
 
-## Deployment
+The [deployment workflow](.github/workflows/deploy.yml) is configured to run on pushes to `main`, weekly and on demand. It refreshes repository data, runs unit tests, builds the site and publishes to GitHub Pages when Pages is configured to use GitHub Actions. Consult the [workflow history](https://github.com/Azlaan20/headstarterai.github.io/actions/workflows/deploy.yml) for deployment status.
 
-Every push to `main` runs the [Deploy site](.github/workflows/deploy.yml) workflow, which refreshes the GitHub data, runs the tests, builds the site and publishes it to GitHub Pages. The workflow also runs weekly.
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Design system](docs/design.md)
+- [Content inventory](docs/content-inventory.md)
+- [Coverage](docs/coverage.md)
+- [Operations and maintenance](docs/operations.md)
+- [QA report](docs/qa-report.md)
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/azlaan-ranjha) · [GitHub](https://github.com/Azlaan20) · [Contact form](https://azlaan20.github.io/headstarterai.github.io/contact/)
+[LinkedIn](https://www.linkedin.com/in/azlaan-ranjha) · [GitHub](https://github.com/Azlaan20) · [Portfolio contact page](https://azlaan20.github.io/headstarterai.github.io/contact/)
 
----
-
-© 2026 Azlaan Ranjha. All rights reserved.
+© 2026 Azlaan Ranjha. All rights reserved. Third-party dependencies and assets remain subject to their respective licences.
