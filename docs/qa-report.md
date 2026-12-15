@@ -4,7 +4,7 @@
 
 Run on 15 December 2026 against the production build served locally. Earlier sections below are the baseline from the first release of this site.
 
-| Check | Baseline (main, a01214d) | After |
+| Check | Baseline (main before the December release) | After |
 | --- | --- | --- |
 | `npm test` (Vitest) | 4 of 4 | 35 of 35 (numerics, CSV, content consistency incl. SIPGA, availability, sideslip value, FYP figures and authorship wording) |
 | `astro check` | 4 type errors | 0 errors, 0 warnings |
@@ -41,7 +41,7 @@ Scores match the baseline below within run-to-run noise; the CSP and the extra h
 
 Screenshots before (`/tmp/screens` at the start of the pass) and after are in the deliverables package, at 1440, 820 and 390 px.
 
-Not tested: a live EmailJS delivery (needs your go-ahead: one message to your own inbox), production Lighthouse (blocked from this environment).
+Live contact-form test (authorised, one message, 15 December 2026, production commit `ff4ac88`): empty submit blocked in the browser with no request to EmailJS; the filled form returned HTTP 200 from EmailJS and showed "Message sent"; the message arrived in the configured inbox within seconds with the subject, name, message text and test marker intact, and its `Reply-To` header was the visitor's address, so replying goes to the sender. Failure and retry were tested with the EmailJS API intercepted (no extra real email). Production Lighthouse could not be run from this environment.
 
 
 Run on 15 December 2026 against the production build served locally (Playwright Chromium, Lighthouse 12, axe-core 4). Raw results: `tests/results/e2e.json`.

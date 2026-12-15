@@ -1,6 +1,10 @@
 # Security and privacy
 
-A full review of this repository's Git history was carried out on 15 December 2026. The live site and the current files contain no identity numbers, reference numbers, signatures, financial details, private contact details or photos of other people. Older commits still contain some documents of that kind; the findings and a removal plan were given to the owner privately, because listing them here would point to them. No passwords, tokens or private keys were found anywhere in the history.
+A full review of this repository's Git history was carried out on 15 December 2026. Older commits contained personal documents (letters with reference numbers, stipend details and signatures), photos of other people, unpublished joint coursework figures and a private email address.
+
+On 15 December 2026 the history was rewritten with `git-filter-repo` and every branch was force-pushed. The rewrite removed those files from all branches, replaced the private email address in file contents, and changed the author email of older commits to the GitHub no-reply address. The current files were not changed by the rewrite: the tree of `main` is byte-identical to the release before it, and the build, unit tests and type checks pass on it.
+
+Two things the owner cannot do alone: the read-only pull-request references and GitHub's caches still point to the old commits, so they stay reachable by commit ID until GitHub Support purges them (a request was filed on 15 December 2026); and copies anyone cloned earlier cannot be recalled. No passwords, tokens or private keys were found anywhere in the history.
 
 ## Application security
 
