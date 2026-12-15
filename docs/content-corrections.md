@@ -1,0 +1,15 @@
+# Content corrections log
+
+| Date | Item | Before | After | Basis |
+| --- | --- | --- | --- | --- |
+| 2026-12-15 | A*STAR SIPGA attachment | "Cardiac MRI data preparation" (experience, research page, about, journey, home) | Brain-age estimation from patient brain MRI; data preparation, model training and evaluation with Python on Linux in Docker. Research page moved to `/research/astar-brain-age-mri/` with a redirect | Azlaan's direct written correction in the December 2026 brief. No metrics, dataset sizes or demographics are given because none were supplied |
+| 2026-12-15 | Rennteam Uni Stuttgart | General driverless software role | C++ learning algorithm for adaptive vehicle-performance estimation: bounded lap-to-lap corrections, evaluated in simulation; ROS 2 diagnostics and safeguards; integration with parameter estimation and velocity planning in progress | Azlaan's brief. No internal names, signals, telemetry or code |
+| 2026-12-15 | HiWi, University of Stuttgart | Described as research | Engineering communication role, stated as "not a research role" | Azlaan's brief |
+| 2026-12-15 | Availability | Werkstudent, HiWi and internships | Technical Werkstudent and HiWi roles, Stuttgart region, up to 20 h per week, from January 2027. No internships | Azlaan's brief; start date to be confirmed |
+| 2026-12-15 | Holter monitor (FYP) | Short entry based on LinkedIn; implied individual work and heart-rate accuracy | Full case study from the final report and slides; team of four; claims verified one by one; inconsistent report figures excluded | `fyp-evidence.md` |
+| 2026-12-15 | ECG preprint | AUC 0.946 quoted as a headline | Removed as a headline; the preprint's separation limitation stated | Preprint text |
+| 2026-12-15 | Vehicle state estimation | Wet-section sideslip error 0.08° | 0.11° (0.08° was the dry section) | `results.json`, re-run |
+| 2026-12-15 | Flagship projects | Results without baselines | Each result names its baseline and is marked "Simulation" | `reproducibility.md` |
+| 2026-12-15 | Home figures | Certificate and repository counts | Three pipelines, one ECG prototype, months at EPCL (computed), two research outputs | Evidence on the linked pages |
+
+ECG and Holter terminology was not replaced: those pages are about cardiac signals and remain correct.
