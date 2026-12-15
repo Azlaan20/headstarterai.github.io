@@ -7,7 +7,7 @@ import { projects } from '../data/projects';
 import { u, range } from '../lib/util';
 const shown = roles.filter((r) => r.kind !== 'training' && r.id !== 'filder');
 const training = roles.filter((r) => r.kind === 'training');
-const top = projects.filter((p) => p.flagship || ['holter-monitor', 'dc-motor-pid', 'patch-antenna'].includes(p.slug));
+const top = ['holter-monitor', 'fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation', 'dc-motor-pid'].map((s) => projects.find((p) => p.slug === s)!);
 ---
 <Base title="Résumé" description="Résumé of Azlaan Ranjha, M.Sc. Electrical Engineering student at the University of Stuttgart: experience, projects, education and skills." current="">
   <div class="wrap tools no-print">
@@ -16,7 +16,7 @@ const top = projects.filter((p) => p.flagship || ['holter-monitor', 'dc-motor-pi
       <h1>Résumé</h1>
       <p class="t-btns">
         <a class="btn primary" href={u('documents/Azlaan_Ranjha_CV.pdf')} download>Download PDF</a>
-        <button class="btn" type="button" onclick="window.print()">Print</button>
+        <button class="btn" type="button" data-print>Print</button>
       </p>
     </div>
   </div>
@@ -25,7 +25,7 @@ const top = projects.filter((p) => p.flagship || ['holter-monitor', 'dc-motor-pi
     <header class="cv-head">
       <div>
         <p class="cv-name">{profile.name}</p>
-        <p class="cv-role">M.Sc. Electrical Engineering student, University of Stuttgart. Signal processing, state estimation and automotive sensing.</p>
+        <p class="cv-role">M.Sc. Electrical Engineering (Smart Information Processing), University of Stuttgart. Signal processing, state estimation and autonomous systems.</p>
       </div>
       <ul class="cv-contact">
         <li>{profile.location}</li>
@@ -56,7 +56,7 @@ const top = projects.filter((p) => p.flagship || ['holter-monitor', 'dc-motor-pi
       {top.map((p) => (
         <div class="item">
           <p class="i-head"><b><strong>{p.title}</strong></b><span>{p.year}</span></p>
-          <p class="i-text">{p.short}{p.results ? ` ${p.results[0].value}: ${p.results[0].label}.` : ''}</p>
+          <p class="i-text">{p.short}{p.validation === 'Simulation only' && p.results ? ` In simulation: ${p.results[1].value}, ${p.results[1].label}.` : ''}</p>
         </div>
       ))}
     </section>
@@ -92,6 +92,9 @@ const top = projects.filter((p) => p.flagship || ['holter-monitor', 'dc-motor-pi
     </section>
   </article>
 </Base>
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
 <style>
   .tools { padding-top: 6.5rem; }
   .t-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }

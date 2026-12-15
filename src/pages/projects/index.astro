@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projects, archive, allCategories } from '../../data/projects';
+import { pathways } from '../../data/pathways';
+import { roles } from '../../data/experience';
+import { u } from '../../lib/util';
+const focusMap = Object.fromEntries(pathways.map((p) => [p.slug, p.projects]));
 
 const sorted = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.year - a.year);
 const cats = allCategories.filter((c) => projects.some((p) => p.categories.includes(c)));
@@ -17,9 +21,12 @@ const techs = Object.entries(techCount).filter(([, n]) => n > 1).sort((a, b) => 
 
   <section class="section">
     <div class="wrap">
-      <form class="controls" data-filters role="search" onsubmit="return false">
+      <form class="controls" data-filters role="search">
         <label class="field">Search
           <input type="search" name="q" placeholder="Kalman, antenna, ESP32…" autocomplete="off" />
+        </label>
+        <label class="field">Focus
+          <select name="focus"><option value="">Any focus</option>{pathways.map((p) => <option value={p.slug}>{p.label}</option>)}</select>
         </label>
         <label class="field">Area
           <select name="cat"><option value="">All areas</option>{cats.map((c) => <option>{c}</option>)}</select>
@@ -44,6 +51,9 @@ const techs = Object.entries(techCount).filter(([, n]) => n > 1).sort((a, b) => 
         <button type="reset" class="btn">Clear filters</button>
       </form>
       <p class="result-count" aria-live="polite" data-count>{projects.length} projects</p>
+      {pathways.map((pw) => pw.roles.length > 0 && (
+        <p class="focus-roles" data-focus-roles={pw.slug} hidden>Related experience: {pw.roles.map((id, i) => { const r = roles.find((x) => x.id === id)!; return <>{i > 0 && ', '}<a href={u(`experience/#${r.id}`)}>{r.title}, {r.orgShort}</a></>; })}</p>
+      ))}
       <div class="grid" data-grid>
         {sorted.map((p) => <ProjectCard p={p} headingLevel="h2" />)}
       </div>
@@ -69,15 +79,18 @@ const techs = Object.entries(techCount).filter(([, n]) => n > 1).sort((a, b) => 
   </section>
 </Base>
 
+<script type="application/json" id="focus-map" set:html={JSON.stringify(focusMap)} />
 <script>
   const form = document.querySelector('[data-filters]') as HTMLFormElement;
+  form.addEventListener('submit', (e) => e.preventDefault());
   const grid = document.querySelector('[data-grid]') as HTMLElement;
   const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-project]'));
   const original = [...cards];
   const count = document.querySelector('[data-count]') as HTMLElement;
   const empty = document.querySelector('[data-empty]') as HTMLElement;
   const params = new URLSearchParams(location.search);
-  for (const k of ['q', 'cat', 'tech', 'type', 'year', 'sort']) {
+  const focusMap = JSON.parse(document.getElementById('focus-map')!.textContent!) as Record<string, string[]>;
+  for (const k of ['q', 'focus', 'cat', 'tech', 'type', 'year', 'sort']) {
     const v = params.get(k);
     const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
     if (v && el) el.value = v;
@@ -85,11 +98,14 @@ const techs = Object.entries(techCount).filter(([, n]) => n > 1).sort((a, b) => 
   function apply() {
     const f = new FormData(form);
     const q = String(f.get('q') || '').trim().toLowerCase();
+    const focus = String(f.get('focus') || '');
+    document.querySelectorAll<HTMLElement>('[data-focus-roles]').forEach((el) => (el.hidden = el.dataset.focusRoles !== focus));
     const cat = String(f.get('cat') || ''), tech = String(f.get('tech') || ''), type = String(f.get('type') || ''), year = String(f.get('year') || '');
     const sort = String(f.get('sort') || 'featured');
     let n = 0;
     for (const c of cards) {
       const ok = (!q || q.split(/\s+/).every((w) => c.dataset.text!.includes(w)))
+        && (!focus || (focusMap[focus] ?? []).includes(c.dataset.slug!))
         && (!cat || c.dataset.cats!.split('|').includes(cat))
         && (!tech || c.dataset.tech!.split('|').includes(tech))
         && (!type || c.dataset.type === type)
@@ -114,6 +130,7 @@ const techs = Object.entries(techCount).filter(([, n]) => n > 1).sort((a, b) => 
 </script>
 
 <style>
+  .focus-roles { font-size: var(--step--1); margin: -0.4rem 0 1rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem; }
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--white); }
   .archive { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
