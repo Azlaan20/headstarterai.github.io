@@ -17,7 +17,7 @@ const related = projects.filter((x) => x !== p && x.categories.some((c) => p.cat
 const demo = demos.find((d) => d.related === p.slug);
 const img = (src: string) => u(`media/projects/${p.slug}/${src}`);
 const href = (h: string) => (h.startsWith('documents/') ? file(h) : h);
-const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? 'code' : p.evidence.startsWith('Report') ? 'report' : 'desc';
+const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? 'code' : p.evidence.startsWith('Report') || p.evidence.startsWith('Final') ? 'report' : 'desc';
 const [hero, ...rest] = p.media ?? [];
 const ld = {
   '@type': 'CreativeWork',
@@ -81,7 +81,7 @@ const ld = {
           <>
             <h2>Results</h2>
             <dl class="facts">{p.results.map((r) => <div><dt>{r.value}</dt><dd>{r.kind && <span class="rkind" data-kind={r.kind}>{r.kind}</span>}{r.label}</dd></div>)}</dl>
-            <p class="small muted note">Figures are copied from the project’s own outputs{p.evidence.startsWith('Code') ? ' (docs/figures/results.json in the repository) and can be regenerated with one script' : p.evidence.startsWith('Final report') ? ', the final report and the presentation; each is labelled as measured, simulated or reported' : ' and report'}.</p>
+            <p class="small muted note">Figures are copied from the project’s own outputs{p.evidence.startsWith('Code') ? ' (docs/figures/results.json in the repository) and can be regenerated with one script' : p.evidence.startsWith('Final report') ? ', the final report and the presentation, which are not published because they are joint work; each figure is labelled as measured, simulated or reported' : ' and report'}.</p>
           </>
         )}
         {p.sections && p.sections.map((sec) => (

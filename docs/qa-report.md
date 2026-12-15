@@ -6,13 +6,13 @@ Run on 15 December 2026 against the production build served locally. Earlier sec
 
 | Check | Baseline (main, a01214d) | After |
 | --- | --- | --- |
-| `npm test` (Vitest) | 4 of 4 | 31 of 31 (numerics, CSV, content consistency incl. SIPGA and availability regressions) |
+| `npm test` (Vitest) | 4 of 4 | 35 of 35 (numerics, CSV, content consistency incl. SIPGA, availability, sideslip value, FYP figures and authorship wording) |
 | `astro check` | 4 type errors | 0 errors, 0 warnings |
 | `npm audit` | 4 moderate | 0 |
 | Pages, broken links, console errors, overflow at 390 px, axe violations | 41 / 0 / 0 / 0 / 0 | 41 / 0 / 0 / 0 / 0 (mobile pass with the CSP active) |
 | Old URL `/research/astar-cardiac-mri/` | n/a | Redirects to `/research/astar-brain-age-mri/` |
 | `?focus=biomedical` | n/a | "2 of 20 projects" |
-| Holter case-study images loaded | n/a | 20 of 20 |
+| Holter case study | n/a | No FYP figures published (held back pending rights); 10-stage signal chain and 4 labelled results render |
 | CSV export (Kalman, radar, filters, PID) | n/a | 84 / 8192 / 2048 / 4000 rows, parameters and seed in header lines |
 | PID with kp=10, ki=300, saturation off | Plot filled with NaN | "Unstable" warning, no crash |
 | Contact form when the EmailJS module fails to load once | Stuck: the failed import stayed cached | Second attempt loads and sends (API call intercepted in the test; no real email) |

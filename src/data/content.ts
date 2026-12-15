@@ -265,7 +265,7 @@ export const expertise = [
   {
     area: 'Machine learning, vision and neuroimaging',
     level: 'Preprint, research attachment, coursework and guided training',
-    skills: ['Neural-network ECG classification (2023 preprint)', 'Brain-age estimation from MRI (research attachment)', 'scikit-learn and TensorFlow', 'OpenCV, MediaPipe, MiDaS', 'Edge AI on Jetson Nano (courses)'],
+    skills: ['Neural-network ECG classification (2023 preprint)', 'Research context: brain-age estimation from MRI (A*STAR attachment)', 'scikit-learn and TensorFlow', 'OpenCV, MediaPipe, MiDaS', 'Edge AI on Jetson Nano (courses)'],
     evidence: [
       { label: 'ECG preprint', href: 'research/holter-ecg-preprint/' },
       { label: 'A*STAR brain-age research', href: 'research/astar-brain-age-mri/' },

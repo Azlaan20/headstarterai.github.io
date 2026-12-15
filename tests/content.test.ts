@@ -71,5 +71,28 @@ describe('content consistency', () => {
     expect(JSON.stringify(holter.results)).not.toMatch(/88/);
     expect(holter.team).toMatch(/Muhammad Saad Malik/);
   });
+  it('uses the wet-section sideslip result from results.json (1.44 deg to 0.11 deg), not the dry value', () => {
+    const vse = projects.find((p) => p.slug === 'vehicle-state-estimation')!;
+    const wet = vse.results!.find((r) => /wet section/.test(r.label))!;
+    expect(wet.value).toBe('1.44° → 0.11°');
+    expect(wet.label).toMatch(/dry section: 0\.08°/);
+  });
+  it('publishes no final-year project figures and claims no individual FYP role or award', () => {
+    const holter = projects.find((p) => p.slug === 'holter-monitor')!;
+    expect(holter.media ?? []).toHaveLength(0);
+    expect(holter.cover).toBeUndefined();
+    expect(existsSync('public/media/projects/holter-monitor')).toBe(false);
+    expect(JSON.stringify(holter)).not.toMatch(/gold medal|my focus/i);
+  });
+  it('describes flagship authorship with the agreed AI-assistance wording', () => {
+    projects.filter((p) => p.flagship).forEach((p) => {
+      expect(p.contribution).toMatch(/^Independent engineering project developed with AI-assisted programming tools\./);
+      expect(p.contribution).not.toMatch(/I designed and wrote/);
+    });
+  });
+  it('does not claim that Azlaan trained or evaluated the A*STAR models', () => {
+    const astar = JSON.stringify([roles.find((r) => r.id === 'astar'), research.find((r) => r.kind === 'Research attachment')]);
+    expect(astar).not.toMatch(/\b(trained|training|evaluated)\b/i);
+  });
   it('has credentials with dates', () => credentials.forEach((c) => expect(c.date).toMatch(ym)));
 });

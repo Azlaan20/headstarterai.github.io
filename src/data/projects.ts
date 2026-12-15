@@ -61,7 +61,7 @@ export interface Project {
   links?: { label: string; href: string }[];
   media?: Media[];
   cover?: string;
-  evidence: 'Code and reproducible figures' | 'Code' | 'Report with photos' | 'Report' | 'Live demo and code' | 'Description only' | 'Final report, slides and bench photos';
+  evidence: 'Code and reproducible figures' | 'Code' | 'Report with photos' | 'Report' | 'Live demo and code' | 'Description only' | 'Final report and slides (not published)';
 }
 
 const GH = 'https://github.com/Azlaan20/';
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent project: I designed and wrote the signal model, every processing stage, the tests and the evaluation, on NumPy and SciPy. AI coding assistants were used during development; the design, checks against theory and the results are my responsibility.',
+    contribution: 'Independent engineering project developed with AI-assisted programming tools. The implementation is supported by documented mathematical models, automated tests, reproducible experiments and comparisons against theoretical expectations.',
     problem:
       'A radar data sheet lists resolution and range, but whether a detection chain actually meets them depends on the threshold logic, the MIMO timing and the tracker. The aim was to build each stage, then check it against theory instead of eyeballing plots.',
     approach: [
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent project: I designed and wrote the vehicle and tyre model, both filters, the Monte Carlo evaluation and the tests, on NumPy and SciPy. AI coding assistants were used during development; the design, checks and results are my responsibility.',
+    contribution: 'Independent engineering project developed with AI-assisted programming tools. The implementation is supported by documented mathematical models, automated tests, reproducible experiments and comparisons against theoretical expectations.',
     problem:
       'Sideslip angle decides how close a car is to its grip limit, but no affordable sensor measures it. It has to be estimated, and the estimate breaks when the road friction changes and the model does not know.',
     approach: [
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     pipeline: ['IMU + wheel speeds', 'Single-track model', 'Pacejka tyres', 'EKF / UKF', 'Excitation gate', 'β, r, μ'],
     validation: 'Simulation only',
     results: [
-      { value: '1.44° → 0.11°', label: 'sideslip RMSE on the simulated wet section: EKF with fixed friction against EKF estimating friction', kind: 'Simulation' },
+      { value: '1.44° → 0.11°', label: 'sideslip RMSE on the simulated wet section, about 92 % lower: EKF with fixed friction against EKF estimating friction (dry section: 0.08°)', kind: 'Simulation' },
       { value: '0.2 s', label: 'time for the friction estimate to come within 0.1 of the true value after the first wet manoeuvre', kind: 'Simulation' },
       { value: '2.76', label: 'time-averaged NEES over 25 Monte Carlo runs (3 is ideal for three states)', kind: 'Simulation' },
       { value: '0.30° vs 2.09°', label: 'sideslip RMSE through a 10 s GNSS outage, friction-estimating EKF against fixed-friction EKF', kind: 'Simulation' },
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent project: I designed and wrote the test simulation, parameter identification, four estimators and the evaluation, on NumPy and SciPy. AI coding assistants were used during development; the design, checks and results are my responsibility.',
+    contribution: 'Independent engineering project developed with AI-assisted programming tools. The implementation is supported by documented mathematical models, automated tests, reproducible experiments and comparisons against theoretical expectations.',
     problem:
       'State of charge cannot be measured directly. Counting current drifts, and a model-based filter is only as good as its parameters, which change as the cell ages.',
     approach: [
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     featured: true,
     org: 'Department of Electrical Engineering, College of Electrical and Mechanical Engineering, NUST, Rawalpindi. B.E. Electrical Engineering, 2025.',
     team: 'Azlaan Ranjha, Bilal Younas Chaudhary, Rana Abdullah Azhar and Muhammad Saad Malik. Supervisor: Sobia Hayee.',
-    contribution: 'Team project. My focus was the software and signal-processing side: the Python application and its digital filters. The documents do not assign individual responsibilities, so this split comes from my own account.',
+    contribution: 'Team project. This page describes what the team built and measured; it does not assign individual roles.',
     validation: 'Hardware prototype',
     problem:
       'Commercial Holter monitors are expensive, record for a limited time and are read out only afterwards. The team set out to acquire a clean ECG with low-cost parts: a signal of only a few millivolts, buried in 50 Hz mains hum, baseline wander and muscle noise, has to be amplified and filtered enough for a microcontroller ADC to digitise it.',
@@ -290,29 +290,7 @@ export const projects: Project[] = [
       'Heart-rate and R-peak analytics were not completed in the delivered software.',
     ],
     links: [{ label: 'Earlier ECG classification preprint (2023)', href: 'https://arxiv.org/abs/2310.13965' }],
-    media: [
-      { src: 'architecture.webp', alt: 'Block diagram: electrodes on a body, relays, lead system, instrumentation amplifier, high-pass, notch and band-pass filters, offset and limiter, ESP32 with relay control and battery voltage measurement, serial link to a laptop GUI', caption: 'System block diagram. The ESP32 also drives the relays and measures the battery voltage.', kind: 'schematic', source: 'Final presentation, slide 5' },
-      { src: 'scope-before-offset.webp', alt: 'Oscilloscope showing a clean repeating ECG waveform with P, QRS and T waves', caption: 'Measured: ECG from the electrodes after amplification and filtering, before the offset stage.', kind: 'measurement', source: 'Final presentation, slide 68; report figure 48' },
-      { src: 'python-gui.webp', alt: 'Desktop application with a green ECG trace, display settings, trigger controls and a statistics panel', caption: 'The Python desktop application plotting a live ECG.', kind: 'screenshot', source: 'Final presentation, slide 73; report figure 31' },
-      { src: 'scope-ina-stage.webp', alt: 'Oscilloscope showing a noisy ECG with heavy high-frequency noise', caption: 'Measured: output of the instrumentation amplifier with a first-order band-pass, before the full filter chain.', kind: 'measurement', source: 'Final presentation, slide 63' },
-      { src: 'scope-after-filters.webp', alt: 'Oscilloscope showing ECG peaks with reduced noise after all filters', caption: 'Measured: the signal after all analog filters, an intermediate step in the bench tuning.', kind: 'measurement', source: 'Final presentation, slide 64' },
-      { src: 'scope-battery-relay.webp', alt: 'Oscilloscope photo of an ECG trace recorded with battery power and relay switching', caption: 'Measured: battery-powered front end with relay-selected leads.', kind: 'measurement', source: 'Final presentation, slide 70' },
-      { src: 'breadboard-ina-rld.webp', alt: 'Breadboard with three op-amps forming an instrumentation amplifier and a right-leg driver, with labelled connections', caption: 'Breadboard: discrete instrumentation amplifier and right-leg driver.', kind: 'photo', source: 'Final presentation, slide 41; report figure 25' },
-      { src: 'breadboard-hpf.webp', alt: 'Breadboard with RC stages and an op-amp forming a high-pass filter, with labelled input and output', caption: 'Breadboard: hybrid high-pass filter (3rd-order passive plus 1st-order active).', kind: 'photo', source: 'Final presentation, slide 42; report figure 22' },
-      { src: 'breadboard-notch.webp', alt: 'Breadboard with an active Twin-T notch filter, labelled input from high-pass and output to band-pass', caption: 'Breadboard: active Twin-T notch filter for 50 Hz.', kind: 'photo', source: 'Final presentation, slide 43; report figure 23' },
-      { src: 'pole-zero-hpf.webp', alt: 'Pole-zero map with poles on the left half plane and a zero at the origin', caption: 'Simulation: pole-zero map of the high-pass design.', kind: 'plot', source: 'Final presentation, slide 10' },
-      { src: 'proteus-ecg-generator.webp', alt: 'Proteus analogue analysis plot of a periodic synthetic ECG', caption: 'Simulation: synthetic ECG from the Proteus generator circuit, used to test the filters.', kind: 'simulation', source: 'Final presentation, slide 17; report figure 32' },
-      { src: 'schematic-twin-t.webp', alt: 'Proteus schematic of two cascaded op-amp stages with Twin-T networks', caption: 'Simulation schematic: Twin-T notch stages.', kind: 'schematic', source: 'Final presentation, slide 23' },
-      { src: 'sweep-notch-4th.webp', alt: 'AC sweep: gain against frequency with a narrow deep notch', caption: 'Simulation: AC sweep of the 4th-order notch (gain in dB against frequency in Hz).', kind: 'simulation', source: 'Final presentation, slide 26; report figure 36' },
-      { src: 'sweep-bandpass.webp', alt: 'AC sweep of a band-pass response: gain rises, stays flat and falls', caption: 'Simulation: AC sweep of the band-pass stage (gain in dB against frequency in Hz).', kind: 'simulation', source: 'Final presentation, slide 29' },
-      { src: 'schematic-offset-limiter.webp', alt: 'Schematic of an op-amp offset stage followed by two Zener diodes clamping the output', caption: 'Schematic: offset generation and Zener limiter before the ADC.', kind: 'schematic', source: 'Final presentation, slide 30; report figure 38' },
-      { src: 'schematic-power.webp', alt: 'Schematic of two battery packs feeding 7809 and 7909 regulators with decoupling capacitors', caption: 'Schematic: ±9 V supply from Li-ion packs.', kind: 'schematic', source: 'Final presentation, slide 34; report figure 40' },
-      { src: 'pcb-3d-render.webp', alt: '3D render of a green PCB with ICs, resistors, connectors and an ESP32 footprint', caption: 'Design: 3D render of the custom PCB.', kind: 'render', source: 'Final presentation, slide 49; report figure 49' },
-      { src: 'pcb-annotated.webp', alt: 'PCB render annotated with the relay module, power button, ESP32 and USB port, lead switching buttons and female jack', caption: 'Design: PCB layout with the main parts labelled.', kind: 'render', source: 'Final presentation, slide 55' },
-      { src: 'enclosure-cad.webp', alt: 'CAD render of a dark box-shaped enclosure with the PCB inside', caption: 'Design: CAD model of the 3D-printed enclosure.', kind: 'render', source: 'Final presentation, slide 53' },
-    ],
-    cover: 'scope-before-offset.webp',
-    evidence: 'Final report, slides and bench photos',
+    evidence: 'Final report and slides (not published)',
   },
   {
     slug: 'pose-estimation',

@@ -60,7 +60,11 @@
     "unknown_url_status": 404,
     "projects_focus_biomedical": "2 of 20 projects",
     "old_sipga_url_redirects_to": "/research/astar-brain-age-mri/",
-    "holter_images_loaded": "20 of 20",
+    "holter_page": {
+      "images": 1,
+      "signal_chain_stages": 10,
+      "results": 4
+    },
     "csv_kalman-tracker": "kalman-tracker-seed3.csv: 84 rows, 9 parameter lines",
     "csv_fmcw-radar": "fmcw-range-doppler-seed1.csv: 8192 rows, 14 parameter lines",
     "csv_filter-designer": "ecg-filter-bench-seed5.csv: 2048 rows, 13 parameter lines",
