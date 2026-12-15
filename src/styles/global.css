@@ -206,7 +206,7 @@ figcaption { font-size: var(--step--1); color: var(--ink-2); margin-top: 0.6rem;
 .facts:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
 .facts:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
 .facts:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 900px) { .facts.row4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .facts.row4:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 600px) {
   .facts:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; }
 }

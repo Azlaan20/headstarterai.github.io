@@ -1,6 +1,7 @@
 ---
 import { track, CVKalman, rng } from '../lib/sim';
 import { u } from '../lib/util';
+import { profile } from '../data/profile';
 
 // Build-time render of the same simulation, used before WebGL starts and as
 // the permanent fallback when WebGL or JavaScript is unavailable.
@@ -43,13 +44,15 @@ const last = est[est.length - 1];
 
   <div class="wrap hero-grid">
     <div class="intro">
-      <p class="hello">Electrical engineer and M.Sc. student at the University of Stuttgart</p>
+      <p class="hello">M.Sc. Electrical Engineering (Smart Information Processing), University of Stuttgart</p>
       <h1 id="hero-title">Azlaan Ranjha</h1>
-      <p class="claim">I turn noisy measurements into estimates that a controller, or an engineer, can trust.</p>
-      <p class="sub">Radar signal processing, Kalman filtering, vehicle and battery state estimation. Before that: power-plant protection, industrial automation, a biomedical prototype and a research attachment in Singapore.</p>
+      <p class="claim">I build estimators and signal-processing systems that turn noisy measurements into reliable information.</p>
+      <p class="sub">Kalman filtering, radar processing and vehicle and battery state estimation in simulation; a C++ learning algorithm for the Rennteam Stuttgart driverless car; an ECG front end built and measured on the bench. Before that: power-plant protection at Engro and brain-age research from MRI at A*STAR.</p>
+      <p class="avail">{profile.availability}</p>
       <div class="cta">
-        <a class="btn primary" href={u('projects/')}>Explore the projects</a>
-        <a class="btn" href={u('resume/')}>Open the résumé</a>
+        <a class="btn primary" href={u('documents/Azlaan_Ranjha_CV.pdf')} download>Download CV (PDF)</a>
+        <a class="btn" href={u('projects/')}>See the projects</a>
+        <a class="btn" href={u('contact/')}>Contact</a>
       </div>
     </div>
 
@@ -107,7 +110,8 @@ const last = est[est.length - 1];
   .hello { color: var(--muted-dark); margin-bottom: 1rem; font-size: var(--step--1); }
   h1 { font-size: var(--step-5); font-stretch: 125%; font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; max-width: none; color: var(--white); }
   .claim { font-size: var(--step-2); line-height: 1.22; font-weight: 600; font-stretch: 104%; letter-spacing: -0.015em; max-width: 24ch; margin: 1.4rem 0 1rem; color: var(--white); }
-  .sub { max-width: 54ch; color: var(--muted-dark); }
+  .sub { max-width: 58ch; color: var(--muted-dark); }
+  .avail { max-width: 58ch; color: var(--white); font-weight: 600; border-left: 3px solid var(--amber); padding-left: 0.8rem; margin: 1rem 0 0; }
   .cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
   .readout { border: 1px solid var(--line-dark); border-radius: var(--radius-m); padding: 1.1rem 1.2rem; background: rgb(22 25 29 / 0.72); backdrop-filter: blur(6px); font-size: var(--step--1); }
   .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0 0 0.9rem; color: var(--platinum); }

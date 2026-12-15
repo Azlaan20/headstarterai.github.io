@@ -23,7 +23,7 @@ for (let i = 1; i < journey.length; i++) {
   if (a.id === b.id) continue;
   const interp = geoInterpolate([a.lon, a.lat], [b.lon, b.lat]);
   const pts = Array.from({ length: 33 }, (_, k) => projection(interp(k / 32))!);
-  legs.push({ d: 'M' + pts.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L'), i });
+  legs.push({ d: 'M' + pts.map((p) => p.map((v: number) => v.toFixed(1)).join(' ')).join('L'), i });
 }
 const used = [...new Set(journey.map((j) => j.place))].map((id) => P[id]);
 ---
