@@ -27,8 +27,8 @@ const ld = r.href ? { '@type': 'ScholarlyArticle', headline: r.title, url: r.hre
       <p>{r.myRole}</p>
       <h2>Limits</h2>
       <ul>{r.limitations.map((l) => <li>{l}</li>)}</ul>
-      {r.slug === 'holter-ecg-preprint' && <p><a class="textlink" href={u('projects/holter-monitor/')}>The final-year hardware prototype that followed</a></p>}
-      {r.slug === 'astar-cardiac-mri' && <p><a class="textlink" href={u('experience/#astar')}>The role on the experience page</a></p>}
+      {r.slug === 'holter-ecg-preprint' && <p class="xref">This 2023 preprint is separate from the 2025 final-year project. Its classification results come from a public dataset and say nothing about the hardware prototype. <a class="textlink" href={u('projects/holter-monitor/')}>The final-year Holter monitor</a></p>}
+      {r.slug === 'astar-brain-age-mri' && <p><a class="textlink" href={u('experience/#astar')}>The role on the experience page</a></p>}
     </div>
   </article>
 </Base>
