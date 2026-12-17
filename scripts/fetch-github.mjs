@@ -1,3 +1,4 @@
+import { githubApi, snapshotSchema } from './snapshot.mjs';
 // Build-time GitHub sync.
 // Fetches every public repository of the account (paginated), its languages and
 // the account's recent public commits, then writes src/data/github.json.
@@ -23,7 +24,7 @@ const headers = {
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
 async function get(url) {
-  const res = await fetch(url, { headers });
+  const res = await fetch(githubApi(url), { headers, redirect: 'error' });
   if (res.status === 403 || res.status === 429) {
     const reset = res.headers.get('x-ratelimit-reset');
     throw new Error(`HTTP ${res.status} at ${url}: rate limited or forbidden (resets ${reset ? new Date(reset * 1000).toISOString() : 'unknown'})`);
@@ -111,7 +112,7 @@ async function main() {
   }
   snapshot.source = 'GitHub REST API via scripts/fetch-github.mjs';
   const tmp = OUT + '.tmp';
-  await writeFile(tmp, JSON.stringify(snapshot, null, 2) + '\n');
+  await writeFile(tmp, JSON.stringify(snapshotSchema.parse(snapshot), null, 2) + '\n');
   await rename(tmp, OUT); // atomic replace
   console.log(`github.json: ${list.length} repositories, ${Object.values(weeks).reduce((a, b) => a + b, 0)} commits in the last year`);
 }
