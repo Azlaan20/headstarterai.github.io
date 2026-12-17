@@ -38,7 +38,7 @@
     },
     {
       "name": "customer-support-chatbot",
-      "description": "Simulated interview support chat with streamed guidance, cancellation, retries and tab-local ratings.",
+      "description": "Interview support demo with a curated guide, optional on-device AI coaching and tab-local ratings.",
       "url": "https://github.com/Azlaan20/customer-support-chatbot",
       "homepage": null,
       "topics": [
@@ -302,7 +302,7 @@
     },
     {
       "name": "flashcard_saas",
-      "description": "Free Next.js study demo with manual flashcards, Clerk development sign-in and per-account Firestore libraries.",
+      "description": "Free study demo with manual cards, optional on-device AI drafts, Clerk development sign-in and Firestore libraries.",
       "url": "https://github.com/Azlaan20/flashcard_saas",
       "homepage": "https://flashcard-saas-alpha-one.vercel.app",
       "topics": [
