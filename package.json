@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "sync:github": "node scripts/fetch-github.mjs",
+    "sync:github": "node scripts/check-github.mjs",
     "test": "vitest run",
     "test:e2e": "python3 tests/e2e.py",
     "assets": "python3 scripts/make-assets.py"

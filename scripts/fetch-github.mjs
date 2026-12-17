@@ -1,18 +1,18 @@
 import { githubApi, snapshotSchema } from './snapshot.mjs';
 // Build-time GitHub sync.
 // Fetches every public repository of the account (paginated), its languages and
-// the account's recent public commits, then writes src/data/github.json.
+// the account's recent public commits, validated in memory for static rendering.
 // A token is optional: set GITHUB_TOKEN to raise the rate limit. It is only read
 // from the environment and never written to the output.
 // If the API is unreachable or rate-limited, the previous snapshot is kept so
 // that builds never fail because of GitHub.
-import { readFile, writeFile, rename } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
+
 import path from 'node:path';
 
 const USER = process.env.GITHUB_USER || 'Azlaan20';
-const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const OUT = path.join(ROOT, 'src/data/github.json');
+const ROOT = process.cwd();
+
 const OVERRIDES = path.join(ROOT, 'src/data/github-overrides.json');
 const API = 'https://api.github.com';
 
@@ -45,7 +45,7 @@ async function paginate(url) {
   return out;
 }
 
-async function main() {
+export async function fetchSnapshot() {
   let overrides = { hidden: [], featured: [], notes: {}, contributions: [] };
   try { overrides = JSON.parse(await readFile(OVERRIDES, 'utf8')); } catch {}
 
@@ -111,18 +111,5 @@ async function main() {
     if (!r.name || !r.url || Number.isNaN(Date.parse(r.pushed))) throw new Error(`Malformed repository record: ${r.name}`);
   }
   snapshot.source = 'GitHub REST API via scripts/fetch-github.mjs';
-  const tmp = OUT + '.tmp';
-  await writeFile(tmp, JSON.stringify(snapshotSchema.parse(snapshot), null, 2) + '\n');
-  await rename(tmp, OUT); // atomic replace
-  console.log(`github.json: ${list.length} repositories, ${Object.values(weeks).reduce((a, b) => a + b, 0)} commits in the last year`);
+  return snapshotSchema.parse(snapshot);
 }
-
-main().catch(async (err) => {
-  try {
-    await readFile(OUT, 'utf8');
-    console.warn(`GitHub sync skipped (${err.message}); keeping the previous snapshot.`);
-  } catch {
-    console.error(`GitHub sync failed and no snapshot exists: ${err.message}`);
-    process.exit(1);
-  }
-});
