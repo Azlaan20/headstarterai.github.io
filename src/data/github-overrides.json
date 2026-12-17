@@ -12,6 +12,9 @@
     "DSP_Semester_Project",
     "Arduino_Self_Driving_Car"
   ],
+  "descriptions": {
+    "flashcard_saas": "Free Next.js study demo with manual flashcards, Clerk development sign-in and per-account Firestore libraries."
+  },
   "notes": {
     "headstarterai.github.io": "Source of this website.",
     "Azlaan20": "Profile README."

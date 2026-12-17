@@ -71,7 +71,7 @@ async function main() {
     }
     list.push({
       name: r.name,
-      description: r.description,
+      description: overrides.descriptions?.[r.name] ?? r.description,
       url: r.html_url,
       homepage: r.homepage || null,
       topics: r.topics || [],
