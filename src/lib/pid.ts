@@ -44,7 +44,7 @@ export function pidMetrics(r: PidResult, ref: number, dt = MOTOR.DT): PidMetrics
   }
   let settle: number | null = 0;
   for (let i = n - 1; i >= 0; i--) if (Math.abs(th[i] - ref) > 0.02 * Math.abs(ref)) { settle = (i + 1) * dt; break; }
-  if (settle !== null && settle >= (n - 1) * dt) settle = null;
+  if (settle >= (n - 1) * dt) settle = null;
   return {
     riseS: t10 >= 0 && t90 >= 0 ? t90 - t10 : null,
     overshootPct: Math.max(0, ((peak - ref) / ref) * 100),

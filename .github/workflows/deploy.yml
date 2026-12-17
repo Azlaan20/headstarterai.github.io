@@ -29,12 +29,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Refresh GitHub snapshot
-        run: npm run sync:github
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm test
       - run: npm run build
+        env:
+          REFRESH_GITHUB: '1'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

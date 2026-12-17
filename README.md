@@ -42,7 +42,7 @@ Additional commands:
 
 | Command | Purpose |
 | --- | --- |
-| `npm run sync:github` | Refresh the public GitHub data snapshot; an optional GitHub token is read from the environment |
+| `npm run sync:github` | Validate the live public GitHub snapshot without writing it to disk. Set REFRESH_GITHUB=1 during build to render fresh data in memory. An optional GITHUB_TOKEN raises the rate limit. Offline builds use the checked-in fallback. |
 | `npm run test:e2e` | Run Python-based browser checks; see the operations guide for prerequisites |
 | `npm run assets` | Regenerate site assets using the Python asset script |
 
