@@ -96,3 +96,8 @@ describe('content consistency', () => {
   });
   it('has credentials with dates', () => credentials.forEach((c) => expect(c.date).toMatch(ym)));
 });
+it('links the pose benchmark and distinguishes model output from accuracy', () => {
+  const pose = projects.find(p => p.slug === 'pose-estimation')!;
+  expect(pose.links?.some(link => link.href.endsWith('Computer_Vision_Project#reproduce-the-cpu-benchmark'))).toBe(true);
+  expect(pose.summary).toContain('without ground-truth accuracy labels');
+});

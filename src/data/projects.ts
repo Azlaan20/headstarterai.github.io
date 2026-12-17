@@ -297,12 +297,12 @@ export const projects: Project[] = [
     title: 'Real-time pose estimation for human-computer interaction',
     short: 'Webcam gesture interface with MediaPipe landmarks, MiDaS depth and rule-based gesture logic.',
     summary:
-      'A webcam-based gesture interface in Python. MediaPipe detected 2D body landmarks, MiDaS estimated relative depth, and rule-based logic recognised gestures such as a T-pose and raised hands. OpenCV displayed the camera feed and depth maps, and landmark tracking was compared with SIFT keypoints.',
+      'A webcam-based gesture interface in Python. MediaPipe detected 2D body landmarks, MiDaS estimated relative depth, and rule-based logic recognised gestures such as a T-pose and raised hands. OpenCV displayed the camera feed and depth maps, and SIFT highlighted texture features independently of the body joints. A follow-up CPU benchmark runs MediaPipe and MiDaS on a short clip assembled from project screenshots. It measures latency and detection counts without ground-truth accuracy labels.',
     year: 2025,
     period: 'March to June 2025',
     type: 'Course team project',
     categories: ['Computer vision'],
-    tech: ['Python', 'OpenCV', 'MediaPipe', 'MiDaS', 'PyTorch'],
+    tech: ['Python', 'OpenCV', 'MediaPipe', 'MiDaS', 'PyTorch', 'ONNX Runtime'],
     status: 'Complete',
     org: 'NUST, Computer Vision (CS447)',
     team: 'Two-person team with Adnan Sami.',
@@ -311,6 +311,7 @@ export const projects: Project[] = [
     limitations: ['Gestures are recognised with hand-written rules, so new gestures need new rules rather than training data.'],
     links: [
       { label: 'Source code', href: GH + 'Computer_Vision_Project' },
+      { label: 'Reproduce the CPU benchmark', href: GH + 'Computer_Vision_Project#reproduce-the-cpu-benchmark' },
       { label: 'Project report (PDF)', href: GH + 'Computer_Vision_Project/blob/main/Project_Report.pdf' },
     ],
     media: [{ src: 'depth-map.webp', alt: 'Relative depth map of a person in front of a webcam, bright near and dark far', caption: 'MiDaS relative depth of the webcam scene.', kind: 'screenshot' }],
