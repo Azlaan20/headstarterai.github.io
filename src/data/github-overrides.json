@@ -13,6 +13,7 @@
     "Arduino_Self_Driving_Car"
   ],
   "descriptions": {
+    "customer-support-chatbot": "Simulated interview support chat with streamed guidance, cancellation, retries and tab-local ratings.",
     "flashcard_saas": "Free Next.js study demo with manual flashcards, Clerk development sign-in and per-account Firestore libraries."
   },
   "notes": {

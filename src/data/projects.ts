@@ -648,18 +648,18 @@ export const projects: Project[] = [
   {
     slug: 'customer-support-chatbot',
     title: 'Customer support chatbot',
-    short: 'Conversational support interface prototype in Next.js.',
-    summary: 'A Headstarter AI fellowship prototype of a conversational support interface. I worked on the chat interface and message flow.',
+    short: 'Try a simulated interview help desk with streamed replies.',
+    summary: 'This Headstarter AI fellowship project uses a curated guide for interview practice and device checks. Visitors can stop or retry a reply and rate it in the current tab. The demo uses no live AI or official support data.',
     year: 2024,
     period: 'August 2024',
     type: 'Fellowship',
     categories: ['Software'],
-    tech: ['Next.js', 'React', 'Firebase'],
+    tech: ['Next.js', 'React', 'Playwright'],
     status: 'Complete',
     org: 'Headstarter AI',
     contribution: 'Chat interface and message flow.',
-    links: [{ label: 'Source code', href: GH + 'customer-support-chatbot' }],
-    evidence: 'Code',
+    links: [{ label: 'Live demo', href: 'https://customer-support-chatbot-ecru.vercel.app' }, { label: 'Source code', href: GH + 'customer-support-chatbot' }],
+    evidence: 'Live demo and code',
   },
 ];
 

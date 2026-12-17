@@ -38,7 +38,7 @@
     },
     {
       "name": "customer-support-chatbot",
-      "description": "Support chatbot with streaming OpenAI responses and answer ratings stored in Firestore (Next.js, Material UI)",
+      "description": "Simulated interview support chat with streamed guidance, cancellation, retries and tab-local ratings.",
       "url": "https://github.com/Azlaan20/customer-support-chatbot",
       "homepage": null,
       "topics": [
