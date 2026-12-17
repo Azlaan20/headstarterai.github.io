@@ -119,7 +119,7 @@ export const roles: Role[] = [
     summary: 'Project-based software engineering fellowship.',
     points: [
       'Built PantryTracker, a Next.js and Firebase app for managing inventory.',
-      'Built an AI-assisted flashcard app that generates study cards from text.',
+      'Built a flashcard app with account-specific Firestore libraries and keyboard controls for reviewing cards.',
       'Worked on the chat interface and message flow of a customer-support chatbot prototype.',
       'Used Git and documented local setup and deployment requirements.',
     ],

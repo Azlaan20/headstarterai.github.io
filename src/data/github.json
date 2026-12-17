@@ -302,7 +302,7 @@
     },
     {
       "name": "flashcard_saas",
-      "description": "AI flashcard generator: paste text, get study cards from the OpenAI API, saved per user (Next.js, Clerk, Firebase, Stripe)",
+      "description": "Free Next.js study demo with manual flashcards, Clerk development sign-in and per-account Firestore libraries.",
       "url": "https://github.com/Azlaan20/flashcard_saas",
       "homepage": "https://flashcard-saas-alpha-one.vercel.app",
       "topics": [
