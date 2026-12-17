@@ -276,9 +276,9 @@
     },
     {
       "name": "pantryTracker_app",
-      "description": "Pantry inventory app with real-time Firestore sync, search and restock alerts (Next.js, Firebase)",
+      "description": "Pantry inventory app with private inventories, live Firestore sync and search (Next.js, Firebase)",
       "url": "https://github.com/Azlaan20/pantryTracker_app",
-      "homepage": "https://pantry-tracker-app-ruddy.vercel.app",
+      "homepage": "https://pantry-tracker-app-two.vercel.app",
       "topics": [
         "firebase",
         "nextjs",
