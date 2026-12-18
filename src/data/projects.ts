@@ -631,7 +631,7 @@ export const projects: Project[] = [
     slug: 'flashcard-saas',
     title: 'Flashcard study app',
     short: 'Turn term and definition pairs into cards, save decks and flip through them.',
-    summary: 'I built this Next.js study app during the Headstarter AI fellowship. Each account has its own Firestore library. The free demo uses Clerk development authentication, so use sample notes only. Supported browsers can draft cards from English notes with on-device AI. Manual creation works without a model. Payments are disabled.',
+    summary: 'I built this Next.js study app during the Headstarter AI fellowship. Each account has its own Firestore library. The demo uses Clerk production authentication. Use sample notes only. Supported browsers can draft cards from English notes with on-device AI. Manual creation works without a model. Payments are disabled.',
     year: 2024,
     period: 'August to September 2024',
     type: 'Fellowship',

@@ -101,3 +101,8 @@ it('links the pose benchmark and distinguishes model output from accuracy', () =
   expect(pose.links?.some(link => link.href.endsWith('Computer_Vision_Project#reproduce-the-cpu-benchmark'))).toBe(true);
   expect(pose.summary).toContain('without ground-truth accuracy labels');
 });
+it('identifies the live Clerk configuration and keeps the demo disclaimer', () => {
+  const app = projects.find(p => p.slug === 'flashcard-saas')!;
+  expect(app.summary).toContain('Clerk production authentication');
+  expect(app.summary).toContain('Use sample notes only');
+});

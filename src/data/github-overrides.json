@@ -14,7 +14,7 @@
   ],
   "descriptions": {
     "customer-support-chatbot": "Interview support demo with a curated guide, optional on-device AI coaching and tab-local ratings.",
-    "flashcard_saas": "Free study demo with manual cards, optional on-device AI drafts, Clerk development sign-in and Firestore libraries."
+    "flashcard_saas": "Free study demo with manual cards, optional on-device AI drafts, Clerk sign-in and Firestore libraries."
   },
   "notes": {
     "headstarterai.github.io": "Source of this website.",
