@@ -302,7 +302,7 @@
     },
     {
       "name": "flashcard_saas",
-      "description": "Free study demo with manual cards, optional on-device AI drafts, Clerk development sign-in and Firestore libraries.",
+      "description": "Free study demo with manual cards, optional on-device AI drafts, Clerk sign-in and Firestore libraries.",
       "url": "https://github.com/Azlaan20/flashcard_saas",
       "homepage": "https://flashcard-saas-alpha-one.vercel.app",
       "topics": [
