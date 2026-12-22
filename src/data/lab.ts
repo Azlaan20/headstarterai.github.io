@@ -1,5 +1,5 @@
-// Interactive demos. Each is an educational simulation written for this site;
-// none of them replays measured data.
+// Interactive demos. Four are educational simulations written for this site. The two with `recorded`
+// replay runs on public recordings, calculated in advance by scripts/replay_*.py.
 export const demos = [
   {
     slug: 'kalman-tracker',
@@ -28,5 +28,21 @@ export const demos = [
     short: 'Tune Kp, Ki and Kd on a geared DC motor model and read rise time, overshoot and settling time from the step response.',
     concepts: ['PID tuning', 'Step response', 'Actuator saturation'],
     related: 'dc-motor-pid',
+  },
+  {
+    slug: 'battery-replay',
+    title: 'Battery charge on recorded drives',
+    short: 'Replay three recorded drive cycles of a real cell and compare the Kalman filter with simple charge counting.',
+    concepts: ['State of charge', 'Uncertainty band', 'Sensor errors'],
+    related: 'battery-soc-estimation',
+    recorded: true,
+  },
+  {
+    slug: 'vehicle-replay',
+    title: 'Sideslip on recorded race-car drives',
+    short: 'Replay 20 seconds of recorded driving and see where the sideslip estimate holds and where it misses.',
+    concepts: ['Sideslip', 'Kalman filter', 'With and without GNSS'],
+    related: 'vehicle-state-estimation',
+    recorded: true,
   },
 ] as const;

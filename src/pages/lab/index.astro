@@ -5,8 +5,8 @@ import { demos } from '../../data/lab';
 import { projects } from '../../data/projects';
 import { u } from '../../lib/util';
 ---
-<Base title="Engineering lab" description="Interactive browser simulations by Azlaan Ranjha: a Kalman filter tracker, an FMCW radar range-Doppler map, a biosignal filter bench and PID control of a DC motor." theme="dark" current="lab/">
-  <PageHead dark title="Engineering lab" lede="Four small simulations that show the ideas behind my projects. They run entirely in your browser, use textbook models and are made for exploring, not for reporting results." crumbs={[{ href: 'lab/', label: 'Lab' }]} />
+<Base title="Engineering lab" description="Interactive browser demos by Azlaan Ranjha: Kalman tracking, FMCW radar, biosignal filters, PID control, and replays of battery and race-car recordings." theme="dark" current="lab/">
+  <PageHead dark title="Engineering lab" lede="Four small simulations that show the ideas behind my projects, and two replays of public recordings. Everything runs in your browser." crumbs={[{ href: 'lab/', label: 'Lab' }]} />
   <section class="band labs-sec">
     <div class="wrap">
       <ol class="labs">
@@ -24,7 +24,7 @@ import { u } from '../../lib/util';
           );
         })}
       </ol>
-      <p class="note">All four are educational simulations written for this site. Where a parameter comes from one of my projects, the demo says so; everything else uses standard textbook values.</p>
+      <p class="note">The first four are educational simulations written for this site, not a source of results. Where a parameter comes from one of my projects, the demo says so; everything else uses standard textbook values. The two replays show results that were calculated in advance.</p>
     </div>
   </section>
 </Base>

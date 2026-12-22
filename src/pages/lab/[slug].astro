@@ -18,7 +18,7 @@ const next = demos[(i + 1) % demos.length];
       <div class="lhead">
         <h1>{d.title}</h1>
         <p class="lede">{d.short}</p>
-        <p class="sim">Educational simulation running in your browser.</p>
+        <p class="sim">{'recorded' in d ? 'Replay of public recordings, calculated in advance. Not a live system.' : 'Educational simulation running in your browser.'}</p>
       </div>
 
       <div class="demo" data-demo={d.slug}>
@@ -157,6 +157,39 @@ const next = demos[(i + 1) % demos.length];
             </div>
           </>
         )}
+        {(d.slug === 'battery-replay' || d.slug === 'vehicle-replay') && (
+          <>
+            <div class="stage stack">
+              <canvas class="c-map" data-plot aria-label={d.slug === 'battery-replay' ? 'State of charge over time: reference in amber, filter estimate in blue with its 95 percent band, charge counting in grey' : 'Sideslip angle over time: reference in amber, estimate without GNSS in blue with its 95 percent band, estimate with GNSS in grey'}></canvas>
+              <canvas class="c-strip" data-extra aria-label={d.slug === 'battery-replay' ? 'Measured current over time' : 'Lateral acceleration over time'}></canvas>
+            </div>
+            <div class="panel">
+              <label class="pick">Recording <select name="clip"></select></label>
+              <Range name="pos" label="Position" min={0} max={1000} step={1} value={0} />
+              <button type="button" class="pbtn" data-pause>Play</button>
+              <dl class="stats">
+                <div><dt>Reference (amber)</dt><dd data-stat="truth">–</dd></div>
+                <div><dt>Estimate (blue), 95 % band</dt><dd data-stat="estimate">–</dd></div>
+                <div><dt>RMS error of the estimate</dt><dd data-stat="rmse">–</dd></div>
+                <div><dt>{d.slug === 'battery-replay' ? 'RMS error, counting (grey)' : 'RMS error with GNSS (grey)'}</dt><dd data-stat="simple">–</dd></div>
+              </dl>
+              {d.slug === 'battery-replay' ? (
+                <div class="explain">
+                  <p>Current, voltage and temperature were measured on a Panasonic 18650PF cell. Sensor errors were added by calculation, and both methods start with a wrong charge of 70 % instead of 100 %. Counting never recovers from that. The filter corrects itself with the voltage.</p>
+                  <p>Shown are the held-out cycles with the smallest, the middle and the largest error. The last one, at -20 °C, is colder than the range of the main test (-10 to 25 °C). There the band is too narrow, and the truth leaves it at times. Errors count after the first 10 minutes. The reference is counted charge, not a direct measurement.</p>
+                  <p>Data: P. Kollmeyer, Panasonic 18650PF Li-ion Battery Data, <a href="https://doi.org/10.17632/wykht8y7tg.1">doi:10.17632/wykht8y7tg.1</a>, CC BY 4.0, reduced to 500 points per cycle.</p>
+                </div>
+              ) : (
+                <div class="explain">
+                  <p>The filter sees the recorded inertial sensors, wheel speeds and steering angle. The reference is a GNSS/INS unit in the car. Without GNSS the error is largest in hard corners and misses the limit of 0.30° that was set before the test.</p>
+                  <p>Of all windows of 20 seconds of each car, the one with the middle and the one with the largest error are shown.</p>
+                  <p>Data: Revs Vehicle Dynamics Database, J. C. Kegelman, L. K. Harbott, J. C. Gerdes, Stanford University, <a href="https://github.com/Azlaan20/vehicle-state-estimation/blob/main/docs/DATASET.md">sources</a>, ODC-By 1.0, reduced to 10 values per second.</p>
+                </div>
+              )}
+              <p class="explain">The numbers were calculated in advance with the <a href={`https://github.com/Azlaan20/${rel.slug}`}>project code</a>. This page only draws them.</p>
+            </div>
+          </>
+        )}
       </div>
 
       <div class="foot">
@@ -174,6 +207,8 @@ const next = demos[(i + 1) % demos.length];
     'fmcw-radar': () => import('../../scripts/lab/radar'),
     'filter-designer': () => import('../../scripts/lab/filters'),
     'pid-motor': () => import('../../scripts/lab/pid'),
+    'battery-replay': () => import('../../scripts/lab/replay'),
+    'vehicle-replay': () => import('../../scripts/lab/replay'),
   };
   loaders[el.dataset.demo!]?.().then((m) => m.mount(el)).catch((e) => console.error(e));
 </script>
@@ -207,6 +242,9 @@ const next = demos[(i + 1) % demos.length];
   .pbtn, .presets button { min-height: 40px; border-radius: 999px; border: 1px solid var(--line-dark); background: transparent; color: var(--platinum); cursor: pointer; padding: 0.4rem 1rem; font-size: var(--step--1); }
   .pbtn:hover, .presets button:hover { border-color: var(--amber); color: var(--white); }
   .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; }
+  .pick { display: grid; gap: 0.3rem; font-size: var(--step--1); color: var(--platinum); }
+  .pick select { min-height: 40px; padding: 0.3rem 0.5rem; border-radius: var(--radius-s); border: 1px solid var(--line-dark); background: var(--graphite); color: var(--white); font: inherit; max-width: 100%; }
+  .explain a { color: var(--platinum); }
   .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
   .seedf { display: inline-flex; gap: 0.4rem; align-items: center; font-size: var(--step--1); color: var(--platinum); }
   .seedf input { width: 5rem; min-height: 40px; padding: 0.3rem 0.5rem; border-radius: var(--radius-s); border: 1px solid var(--line-dark); background: var(--graphite); color: var(--white); }
