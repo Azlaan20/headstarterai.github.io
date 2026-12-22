@@ -346,7 +346,7 @@ export const projects: Project[] = [
     title: 'Low Cost Efficient Holter Monitor',
     short: 'Final-year team project: three-lead ECG front end, multi-stage analog filtering, ESP32 acquisition and a PyQt desktop app, built and tested on the bench.',
     summary:
-      'A four-member final-year project at NUST that built a working ECG acquisition chain: electrodes, relay-selected leads, a discrete instrumentation amplifier with right-leg drive, high-pass, Twin-T notch and band-pass filters, an offset and limiter stage, ESP32 sampling over USB serial, and a Python desktop application for live plotting, digital filtering and CSV export. It was designed in simulation, built stage by stage on breadboards, measured on an oscilloscope, and laid out on a custom PCB. It is an academic prototype, not a medical device.',
+      'A four-member final-year project at NUST that built a working ECG acquisition chain: electrodes, relay-selected leads, a discrete instrumentation amplifier with right-leg drive, high-pass, Twin-T notch and band-pass filters, an offset and limiter stage, ESP32 sampling over USB serial, and a Python desktop application for live plotting, digital filtering and CSV export. It was designed in simulation, built stage by stage on breadboards, measured on an oscilloscope, and then built on a custom PCB that ran with a live ECG in the desktop application. It is an academic prototype, not a medical device.',
     year: 2025,
     period: 'September 2024 to June 2025',
     type: 'Final-year team project',
@@ -392,8 +392,8 @@ export const projects: Project[] = [
         title: 'Hardware build',
         items: [
           'Every stage was built and checked on a breadboard before integration.',
-          'A custom double-sided PCB was laid out with separated analog and digital grounds, the ESP32, relays, regulators and filter stages on one board.',
-          'An enclosure was modelled in CAD for 3D printing. The documents show renders of the PCB and enclosure but no photograph of the assembled unit, so those two are shown here as designs.',
+          'A custom double-sided PCB was laid out with separated analog and digital grounds, the ESP32, relays, regulators and filter stages on one board. The board was built, and a video from the end of the project shows it running with a live ECG on the oscilloscope and in the desktop application.',
+          'An enclosure was modelled in CAD for 3D printing. It is shown here as a design. The PCB pictures on this page are renders.',
         ],
       },
       {
