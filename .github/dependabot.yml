@@ -6,8 +6,6 @@ updates:
     cooldown: { default-days: 7 }
     # Major versions are tested by hand. Security updates are not affected.
     ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
-    # Major versions are tested by hand. Security updates are not affected.
-    ignore: [{ dependency-name: "*", update-types: ["version-update:semver-major"] }]
     groups: { npm: { patterns: ["*"] } }
   - package-ecosystem: github-actions
     directory: /
