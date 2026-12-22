@@ -32,7 +32,8 @@ export interface Media {
   source?: string; // where the original figure comes from, e.g. "Final presentation, slide 5"
 }
 
-export type ResultKind = 'Simulation' | 'Measured' | 'Design' | 'Reported';
+// 'Public recordings': computed on measured data published by others, with a held-out split
+export type ResultKind = 'Simulation' | 'Public recordings' | 'Measured' | 'Design' | 'Reported';
 
 export interface Project {
   slug: string;
@@ -56,7 +57,7 @@ export interface Project {
   results?: { value: string; label: string; kind?: ResultKind }[];
   sections?: { title: string; items: string[] }[];
   notClaimed?: string[];
-  validation?: 'Simulation only' | 'Hardware prototype' | 'Coursework hardware' | 'Software deployed';
+  validation?: 'Simulation only' | 'Simulation and public recordings' | 'Hardware prototype' | 'Coursework hardware' | 'Software deployed';
   limitations?: string[];
   links?: { label: string; href: string }[];
   media?: Media[];
@@ -70,9 +71,9 @@ export const projects: Project[] = [
   {
     slug: 'fmcw-radar-pipeline',
     title: 'FMCW MIMO radar: raw ADC data to object tracks',
-    short: 'A 77 GHz TDM-MIMO automotive radar chain built from the beat signal up to a multi-target tracker.',
+    short: 'A 77 GHz TDM-MIMO radar chain from the beat signal to a multi-target tracker, tested in simulation and on public radar recordings.',
     summary:
-      'A Python implementation of the complete processing chain of an automotive radar: IF-signal simulation with extended targets, range-Doppler processing, CA- and OS-CFAR detection, angle estimation on the virtual array with TDM Doppler compensation, DBSCAN clustering and a Doppler-aided EKF tracker scored with OSPA.',
+      'A Python implementation of the complete processing chain of an automotive radar: IF-signal simulation with extended targets, range-Doppler processing, CA- and OS-CFAR detection, angle estimation on the virtual array with TDM Doppler compensation, DBSCAN clustering and a Doppler-aided EKF tracker. It is checked against theory in simulation and against camera labels on public raw data of a 77 GHz radar.',
     year: 2026,
     period: 'December 2026',
     type: 'Independent',
@@ -90,37 +91,45 @@ export const projects: Project[] = [
       'Range and Doppler FFTs with windowing, then cell-averaging and ordered-statistic CFAR. False-alarm rate and detection probability were measured by Monte Carlo and compared with the closed-form expressions.',
       'Corrected the phase error that time-division multiplexing introduces for moving targets before angle FFT on the virtual array.',
       'Clustered detections with DBSCAN and tracked them with an EKF that uses radial velocity as a measurement. Scored against ground truth with the OSPA metric.',
+      'Replayed ten public recordings of a 77 GHz radar through the same chain. Settings and limits were fixed on five development recordings, then five held-out recordings were scored once.',
     ],
     pipeline: ['IF signal', 'Range FFT', 'Doppler FFT', 'CFAR', 'TDM phase fix', 'Angle FFT', 'DBSCAN', 'Doppler EKF'],
-    validation: 'Simulation only',
+    validation: 'Simulation and public recordings',
     results: [
+      { value: '0.81', label: 'recall of moving road users within 2 m on five held-out recordings (limit set before: 0.80), with 0.33 unmatched clusters per frame', kind: 'Public recordings' },
+      { value: '0.38 m, 2.6°', label: 'RMS difference in range and azimuth to the camera labels, which are not a survey', kind: 'Public recordings' },
+      { value: '0.598', label: 'tracking accuracy (MOTA) on the held-out recordings: just below the limit of 0.60 set before, so missed', kind: 'Public recordings' },
       { value: '0.005', label: 'largest gap between Monte Carlo CA-CFAR detection probability and the closed-form value', kind: 'Simulation' },
       { value: '7.24° → 0.09°', label: 'largest azimuth error of a simulated 10 m/s target, without and with TDM Doppler compensation', kind: 'Simulation' },
       { value: '100 % vs 0 %', label: 'detection of a weak target 23 dB below its neighbour, OS-CFAR against CA-CFAR', kind: 'Simulation' },
       { value: '1.29 m vs 1.38 m', label: 'mean OSPA on the simulated urban scene: Doppler-aided EKF against a position-only Kalman filter', kind: 'Simulation' },
     ],
     limitations: [
-      'All data is simulated. The model has no multipath, antenna coupling or hardware phase noise, so real sensor data would need calibration first.',
+      'The reference for the recordings is a camera method, not a survey. An unmatched cluster can be a road user without a label.',
+      'Parked and waiting road users are mostly lost, because the chain removes static echoes.',
+      'A frame takes 151 ms in Python with OS-CFAR, and the sensor delivers one every 33 ms. The chain runs offline only.',
+      'Doppler in the tracker brought a small gain in simulation and none on the recordings.',
       'The tracker uses nearest-neighbour association, which is fine for the tested scenes but not for dense traffic.',
       'With OS-CFAR in front of the tracker the mean OSPA is worse (1.52 m) than with CA-CFAR, because OS-CFAR passes more clutter in this scene.',
     ],
-    links: [{ label: 'Source code', href: GH + 'fmcw-radar-pipeline' }],
+    links: [{ label: 'Source code', href: GH + 'fmcw-radar-pipeline' }, { label: 'Evaluation', href: GH + 'fmcw-radar-pipeline/blob/main/docs/EVALUATION.md' }, { label: 'Datasets', href: GH + 'fmcw-radar-pipeline/blob/main/docs/DATASET.md' }, { label: 'How to reproduce it', href: GH + 'fmcw-radar-pipeline/blob/main/docs/REPRODUCIBILITY.md' }],
     media: [
-      { src: 'birdseye-tracks.webp', alt: 'Bird’s-eye plot of three vehicle tracks with radar detections and estimated paths', caption: 'Estimated tracks against ground truth for three extended targets.', kind: 'plot' },
+      { src: 'measured-frame.webp', alt: 'Range-Doppler map and bird’s-eye view of one recorded radar frame with detections and camera labels', caption: 'One frame of a held-out public recording with one missed detection. Data: Gao et al., doi:10.21227/xm40-jx59, CC BY 4.0.', kind: 'plot' },
+      { src: 'birdseye-tracks.webp', alt: 'Bird’s-eye plot of three vehicle tracks with radar detections and estimated paths', caption: 'Simulated scene: estimated tracks against ground truth for three extended targets.', kind: 'plot' },
       { src: 'range-doppler.webp', alt: 'Range-Doppler map with bright target returns and CFAR detections marked', caption: 'Range-Doppler map with CFAR detections.', kind: 'plot' },
       { src: 'cfar-pd-vs-snr.webp', alt: 'Detection probability against SNR for CA- and OS-CFAR with theory curves', caption: 'Measured detection probability follows the theoretical curves.', kind: 'plot' },
       { src: 'tdm-angle-error.webp', alt: 'Angle error against target velocity with and without TDM compensation', caption: 'TDM Doppler compensation removes the velocity-dependent angle bias.', kind: 'plot' },
       { src: 'ospa.webp', alt: 'OSPA distance over time for two trackers', caption: 'OSPA distance over the scenario.', kind: 'plot' },
     ],
-    cover: 'birdseye-tracks.webp',
+    cover: 'measured-frame.webp',
     evidence: 'Code and reproducible figures',
   },
   {
     slug: 'vehicle-state-estimation',
     title: 'Vehicle state and road-friction estimation (EKF vs UKF)',
-    short: 'Sideslip, yaw rate, gyro bias and tyre-road friction for a Formula Student car from standard sensors.',
+    short: 'Sideslip, yaw rate, gyro bias and tyre-road friction from standard sensors, tested in simulation and on public recordings of a race car.',
     summary:
-      'EKF and UKF estimators built on a nonlinear single-track model with Pacejka Magic-Formula tyres. They fuse IMU, wheel speeds, steering angle and GNSS and estimate the friction coefficient online, with updates gated on tyre excitation.',
+      'EKF and UKF estimators built on a nonlinear single-track model with Pacejka Magic-Formula tyres. They fuse IMU, wheel speeds, steering angle and GNSS and estimate the friction coefficient online, with updates gated on tyre excitation. The filters are tested in simulation, on an independent two-track model and on public recordings of a 1963 Corvette race car.',
     year: 2026,
     period: 'December 2026',
     type: 'Independent',
@@ -137,35 +146,43 @@ export const projects: Project[] = [
       'Nonlinear single-track model with Pacejka tyres, simulated through a dry-to-wet transition with realistic accelerometer bias and roll.',
       'EKF and UKF with friction as a state. The friction update is frozen when the tyres are barely loaded, because then the measurements carry no information about it.',
       'Tuned with Monte Carlo NEES so the filters report honest uncertainty, then stressed with a GNSS outage and ±20 % tyre-stiffness error.',
+      'Built a second truth model with another structure (two-track, combined slip, load transfer), so the filter no longer knows the shape of the truth.',
+      'Replayed recorded drives with a GNSS/INS unit as reference. Splits and limits were committed before the held-out data were scored once.',
     ],
     pipeline: ['IMU + wheel speeds', 'Single-track model', 'Pacejka tyres', 'EKF / UKF', 'Excitation gate', 'β, r, μ'],
-    validation: 'Simulation only',
+    validation: 'Simulation and public recordings',
     results: [
+      { value: '0.15°', label: 'sideslip RMSE on 115 s of held-out recorded driving without GNSS; always answering zero gives 0.32°, integration 6.4°', kind: 'Public recordings' },
+      { value: '0.17° vs 0.51°', label: 'sideslip RMSE after a friction step on the independent model: friction estimated against friction fixed', kind: 'Simulation' },
+      { value: '72 %', label: 'of the time the truth lies inside the 95 % interval when mass, centre of gravity and tyres are wrong. The limit set before was 80 %, so missed', kind: 'Simulation' },
       { value: '1.44° → 0.11°', label: 'sideslip RMSE on the simulated wet section, about 92 % lower: EKF with fixed friction against EKF estimating friction (dry section: 0.08°)', kind: 'Simulation' },
       { value: '0.2 s', label: 'time for the friction estimate to come within 0.1 of the true value after the first wet manoeuvre', kind: 'Simulation' },
       { value: '2.76', label: 'time-averaged NEES over 25 Monte Carlo runs (3 is ideal for three states)', kind: 'Simulation' },
       { value: '0.30° vs 2.09°', label: 'sideslip RMSE through a 10 s GNSS outage, friction-estimating EKF against fixed-friction EKF', kind: 'Simulation' },
     ],
     limitations: [
-      'Validated in simulation only. A real car adds load transfer, camber and suspension effects that the single-track model ignores.',
+      'The held-out recordings are short, on dry road and reach only 1.3° of sideslip. Large sideslip, wet road and a Formula Student car were not tested with recorded data.',
+      'The recordings hold no friction reference. Estimating friction made sideslip worse there (0.50° instead of 0.15°) unless it was limited to hard cornering.',
+      'The reference unit also supplied the yaw rate and accelerations that the filter uses.',
       'Friction is observable only during cornering or braking; on straights the estimate holds its last value by design.',
       'The time-averaged NEES is close to ideal, but the instantaneous NEES stays inside its 95 % bounds only about 56 % of the time, so the covariance is not consistent at every moment.',
     ],
-    links: [{ label: 'Source code', href: GH + 'vehicle-state-estimation' }],
+    links: [{ label: 'Source code', href: GH + 'vehicle-state-estimation' }, { label: 'Evaluation', href: GH + 'vehicle-state-estimation/blob/main/docs/EVALUATION.md' }, { label: 'Datasets', href: GH + 'vehicle-state-estimation/blob/main/docs/DATASET.md' }, { label: 'How to reproduce it', href: GH + 'vehicle-state-estimation/blob/main/docs/REPRODUCIBILITY.md' }],
     media: [
-      { src: 'beta-mu-timeseries.webp', alt: 'Time series of sideslip and friction estimates against truth through a dry-to-wet change', caption: 'Sideslip and friction estimates through a dry-to-wet transition.', kind: 'plot' },
-      { src: 'gnss-outage.webp', alt: 'Sideslip error of three filters during a GNSS outage', caption: 'Behaviour during a 10 s GNSS outage.', kind: 'plot' },
-      { src: 'nees-consistency.webp', alt: 'Average NEES over time with 95 % confidence bounds', caption: 'Monte Carlo NEES stays inside its confidence bounds.', kind: 'plot' },
+      { src: 'recorded-drive.webp', alt: 'Sideslip over time on a recorded drive: reference and filter estimate with uncertainty band', caption: 'Held-out recorded drive against a GNSS/INS reference. Data: Kegelman, Harbott, Gerdes, 2013 Targa Sixty-Six, Revs Vehicle Dynamics Database, ODC-By 1.0.', kind: 'plot' },
+      { src: 'beta-mu-timeseries.webp', alt: 'Time series of sideslip and friction estimates against truth through a dry-to-wet change', caption: 'Simulation: sideslip and friction estimates through a dry-to-wet transition.', kind: 'plot' },
+      { src: 'gnss-outage.webp', alt: 'Sideslip error of three filters during a GNSS outage', caption: 'Simulation: behaviour during a 10 s GNSS outage.', kind: 'plot' },
+      { src: 'nees-consistency.webp', alt: 'Average NEES over time with 95 % confidence bounds', caption: 'Simulation: average NEES over 25 runs with its 95 % bounds.', kind: 'plot' },
     ],
-    cover: 'beta-mu-timeseries.webp',
+    cover: 'recorded-drive.webp',
     evidence: 'Code and reproducible figures',
   },
   {
     slug: 'battery-soc-estimation',
     title: 'Li-ion battery SOC estimation: HPPC identification to adaptive EKF',
-    short: 'Identify a 2RC cell model from a pulse test, then estimate state of charge on a fresh and an aged cell.',
+    short: 'Identify a 2RC cell model from pulse tests, then estimate state of charge, in simulation and on public recordings of real cells from -20 to 40 °C.',
     summary:
-      'A battery-management workflow in Python. A 2RC equivalent-circuit model is identified from a simulated HPPC test, then drives coulomb counting, an EKF, a UKF and an adaptive EKF on a five-hour EV drive cycle with realistic sensor errors.',
+      'A battery-management workflow in Python. A 2RC equivalent-circuit model is identified from pulse tests, then drives coulomb counting, an EKF, a UKF and an adaptive EKF. It is tested on a simulated cell and on public laboratory recordings of an LG cell and of ageing Oxford cells.',
     year: 2026,
     period: 'December 2026',
     type: 'Independent',
@@ -181,29 +198,39 @@ export const projects: Project[] = [
     approach: [
       'Simulated an HPPC pulse test and fitted the OCV curve and SOC-dependent R0, R1, τ1, R2, τ2 by nonlinear least squares.',
       'Ran coulomb counting, EKF and UKF on a drive cycle with current-sensor bias and voltage noise, starting from a 30 % wrong initial SOC.',
-      'Added an adaptive EKF that also estimates resistance growth, and tested all filters on a cell with 10 % less capacity and 50 % more resistance.',
+      'Added an adaptive EKF that also estimates resistance growth, and tested all filters on a simulated cell with 10 % less capacity and 50 % more resistance.',
+      'Identified the same model from recorded tests of an LG 18650HG2 cell at six temperatures. Splits and limits were committed, then 45 held-out drive cycles were scored once.',
+      'Carried the model of one fresh Oxford cell over to six other cells and their whole life.',
     ],
     pipeline: ['HPPC test', 'Least-squares fit', '2RC model', 'EKF / UKF', 'Adaptive EKF', 'SOC ± 3σ'],
-    validation: 'Simulation only',
+    validation: 'Simulation and public recordings',
     results: [
+      { value: '2.3 pp', label: 'mean SOC RMS error of the standard EKF on 32 held-out drive cycles from -10 to 25 °C (percentage points). The limit set before was 1.5 pp, so missed, like all its other limits on this cell', kind: 'Public recordings' },
+      { value: '1.2 pp', label: 'the same cycles with the adaptive EKF, which is better under changing load; worst with cold and high load', kind: 'Public recordings' },
+      { value: '4.2 → 0.6 pp', label: 'SOC RMS error on six ageing cells at constant current: model of a fresh cell against updated capacity, taken from the slow discharge of the same check-up', kind: 'Public recordings' },
       { value: '5.6 mV', label: 'largest OCV identification error between 10 and 95 % SOC, on simulated HPPC data', kind: 'Simulation' },
       { value: '0.10 pp', label: 'SOC RMS error of the adaptive EKF on the simulated fresh cell (percentage points of SOC)', kind: 'Simulation' },
       { value: '1.27 → 0.25 pp', label: 'SOC RMS error on the simulated aged cell: standard EKF against adaptive EKF', kind: 'Simulation' },
       { value: '1.52×', label: 'estimated resistance growth on the aged cell, true value 1.50×', kind: 'Simulation' },
     ],
     limitations: [
-      'Temperature is held constant and the cell data is simulated, so thermal effects and real cell-to-cell spread are not covered.',
-      'R1 and τ1 are identified less precisely (12 % and 19 %) because the pulse test excites the fast branch only briefly.',
-      'On the aged cell the standard EKF’s 3σ band contains the true SOC only about 10 % of the time, which is the failure the adaptive filter is meant to fix.',
+      'SOC cannot be measured. The reference for the recordings is counted charge, uncertain by about one percentage point.',
+      'The recordings hold one LG cell and one Oxford cell type. There is no drive cycle on an aged cell, no LFP cell and no pack.',
+      'The model ignores that resistance falls with load, which is the likely reason for errors in the cold. Sensor errors in the recorded tests were added by calculation.',
+      'At constant current, online resistance estimation is worse than doing nothing (5.2 against 4.2 pp), because resistance and SOC look alike.',
+      'In the simulation, R1 and τ1 are identified less precisely (12 % and 19 %) because the pulse test excites the fast branch only briefly.',
+      'On the simulated aged cell the standard EKF’s 3σ band contains the true SOC only about 10 % of the time, which is the failure the adaptive filter is meant to fix.',
     ],
-    links: [{ label: 'Source code', href: GH + 'battery-soc-estimation' }],
+    links: [{ label: 'Source code', href: GH + 'battery-soc-estimation' }, { label: 'Evaluation', href: GH + 'battery-soc-estimation/blob/main/docs/EVALUATION.md' }, { label: 'Datasets', href: GH + 'battery-soc-estimation/blob/main/docs/DATASET.md' }, { label: 'How to reproduce it', href: GH + 'battery-soc-estimation/blob/main/docs/REPRODUCIBILITY.md' }],
     media: [
-      { src: 'soc-aged-cell.webp', alt: 'SOC error of four estimators on an aged cell with 3-sigma bounds', caption: 'Aged cell: only the adaptive EKF stays inside its bounds.', kind: 'plot' },
-      { src: 'soc-fresh-cell.webp', alt: 'SOC estimates on a fresh cell converging from a wrong initial guess', caption: 'Fresh cell, starting from a 30 % wrong guess.', kind: 'plot' },
-      { src: 'identification.webp', alt: 'Identified OCV curve and RC parameters against SOC', caption: 'Identified OCV curve and RC parameters.', kind: 'plot' },
-      { src: 'drive-cycle.webp', alt: 'Current and voltage of the five-hour drive cycle', caption: 'Five-hour EV drive cycle used for evaluation.', kind: 'plot' },
+      { src: 'measured-temperature.webp', alt: 'SOC error of each held-out drive cycle against temperature for several estimators', caption: 'Held-out drive cycles of a real cell; each point is one cycle. Data: LG 18650HG2 Li-ion Battery Data, doi:10.17632/b5mj79w5w9.2, CC BY 4.0.', kind: 'plot' },
+      { src: 'measured-ageing.webp', alt: 'SOC and capacity error of six ageing cells against remaining capacity', caption: 'Six ageing cells at constant current. Contains information from the Oxford Battery Degradation Dataset 1, ODbL 1.0.', kind: 'plot' },
+      { src: 'soc-aged-cell.webp', alt: 'SOC error of four estimators on an aged cell with 3-sigma bounds', caption: 'Simulated aged cell: only the adaptive EKF stays inside its bounds.', kind: 'plot' },
+      { src: 'soc-fresh-cell.webp', alt: 'SOC estimates on a fresh cell converging from a wrong initial guess', caption: 'Simulated fresh cell, starting from a 30 % wrong guess.', kind: 'plot' },
+      { src: 'identification.webp', alt: 'Identified OCV curve and RC parameters against SOC', caption: 'Simulation: identified OCV curve and RC parameters.', kind: 'plot' },
+      { src: 'drive-cycle.webp', alt: 'Current and voltage of the five-hour drive cycle', caption: 'Simulated five-hour EV drive cycle.', kind: 'plot' },
     ],
-    cover: 'soc-aged-cell.webp',
+    cover: 'measured-temperature.webp',
     evidence: 'Code and reproducible figures',
   },
   {

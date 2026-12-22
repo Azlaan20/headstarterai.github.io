@@ -64,7 +64,18 @@ describe('content consistency', () => {
       expect(p.results?.length).toBeGreaterThan(0);
       p.results!.forEach((r) => expect(r.kind, `${p.slug}: ${r.value}`).toBe('Simulation'));
     });
-    projects.filter((p) => p.flagship).forEach((p) => expect(p.validation).toBe('Simulation only'));
+    projects.filter((p) => p.flagship).forEach((p) => expect(p.validation).toBe('Simulation and public recordings'));
+  });
+  it('labels every flagship result as simulation or public recording, and shows both', () => {
+    projects.filter((p) => p.flagship).forEach((p) => {
+      p.results!.forEach((r) => expect(['Simulation', 'Public recordings'], `${p.slug}: ${r.value}`).toContain(r.kind));
+      expect(p.results![0].kind, p.slug).toBe('Public recordings');
+      expect(p.results!.some((r) => r.kind === 'Simulation'), p.slug).toBe(true);
+    });
+  });
+  it('shows the missed limits of the flagship projects', () => {
+    ['fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation'].forEach((s) =>
+      expect(JSON.stringify(projects.find((p) => p.slug === s)!.results), s).toMatch(/missed/));
   });
   it('keeps the preprint separate from the Holter prototype results', () => {
     const holter = projects.find((p) => p.slug === 'holter-monitor')!;

@@ -27,6 +27,7 @@ const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? '
       <p class="short">{p.short}</p>
       <p class="evidence" data-level={level}>{p.evidence}</p>
       {p.validation === 'Simulation only' && <p class="simtag">Simulation only</p>}
+      {p.validation === 'Simulation and public recordings' && <p class="simtag hw">Simulation and public recordings</p>}
       {p.validation === 'Hardware prototype' && <p class="simtag hw">Built and measured</p>}
     </div>
   </a>
