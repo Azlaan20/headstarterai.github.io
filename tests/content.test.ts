@@ -109,11 +109,28 @@ describe('content consistency', () => {
 });
 it('links the pose benchmark and distinguishes model output from accuracy', () => {
   const pose = projects.find(p => p.slug === 'pose-estimation')!;
-  expect(pose.links?.some(link => link.href.endsWith('Computer_Vision_Project#reproduce-the-cpu-benchmark'))).toBe(true);
+  expect(pose.links?.some(link => link.href.endsWith('Computer_Vision_Project/blob/main/docs/COURSEWORK_2025.md#reproduce-the-cpu-benchmark'))).toBe(true);
   expect(pose.summary).toContain('without ground-truth accuracy labels');
 });
 it('identifies the live Clerk configuration and keeps the demo disclaimer', () => {
   const app = projects.find(p => p.slug === 'flashcard-saas')!;
   expect(app.summary).toContain('Clerk production authentication');
   expect(app.summary).toContain('Use sample notes only');
+});
+it('labels recorded replays and names the source of their data', () => {
+  const recorded = demos.filter(d => 'recorded' in d);
+  expect(recorded.map(d => d.slug)).toEqual(['battery-replay', 'vehicle-replay']);
+  for (const d of recorded) {
+    const { clips } = JSON.parse(readFileSync(`public/data/replay-${d.slug.split('-')[0]}.json`, 'utf8'));
+    for (const c of clips) {
+      for (const k of ['truth', 'estimate', 'sd', 'simple', 'extra']) expect(c[k].length).toBe(c.t.length);
+      const start = d.slug === 'battery-replay' ? 10 : 0; // battery errors count after 10 minutes
+      const errors = c.truth.map((v: number, i: number) => v - c.estimate[i]).filter((_: number, i: number) => c.t[i] >= start);
+      const rms = Math.sqrt(errors.reduce((a: number, v: number) => a + v ** 2, 0) / errors.length);
+      expect(Math.abs(rms - c.rmse)).toBeLessThan(0.05 * c.rmse + 0.02); // the stored curve matches the stated error
+    }
+  }
+  const page = readFileSync('src/pages/lab/[slug].astro', 'utf8');
+  expect(page).toContain('CC BY 4.0');
+  expect(page).toContain('ODC-By 1.0');
 });
