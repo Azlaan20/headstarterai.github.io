@@ -209,7 +209,7 @@ export const projects: Project[] = [
   {
     slug: 'industrial-ai-ops',
     title: 'Industrial incident triage with cited evidence and human approval',
-    short: 'Sorts shop-floor reports, quotes the matching manual passage and waits for a person to decide. Runs on one computer, on synthetic data.',
+    short: 'Sorts shop-floor reports, quotes the matching manual passage and waits for a person to decide. Synthetic data, with an online demo.',
     summary:
       'A local web service that takes a free-text incident report, classifies it with sentence embeddings and a small trained model, and quotes the document passages that apply. Fixed rules decide who has to review it, and only a person can approve it. Approved work goes to a simulated dispatcher with retries, dead letters and a tamper-evident audit trail. An n8n workflow covers intake and follow-up.',
     year: 2026,
@@ -239,9 +239,11 @@ export const projects: Project[] = [
     limitations: [
       'All tickets are synthetic. Tickets, labels and classifier come from the same source, so real reports would probably score lower.',
       'Two of its own accuracy targets were missed, and 15 of 54 harmless reports were sent to safety review as well.',
-      'A local demonstration: it connects to no equipment, sends no messages and must not be used for safety decisions.',
+      'The online demo replays assessments recorded from the real engine. Assessing your own text needs a local installation.',
+      'A demonstration: it connects to no equipment, sends no messages and must not be used for safety decisions.',
     ],
     links: [
+      { label: 'Online demo', href: 'https://azlaan20.github.io/industrial-ai-ops-validation/' },
       { label: 'Source code', href: GH + 'industrial-ai-ops-validation' },
       { label: 'Evaluation and error analysis', href: GH + 'industrial-ai-ops-validation/blob/main/docs/EVALUATION.md' },
     ],
@@ -251,7 +253,7 @@ export const projects: Project[] = [
       { src: 'metrics.webp', alt: 'Dashboard metrics with incident counts by status, review route, severity and category', caption: 'Operating figures counted from the local database.', kind: 'screenshot' },
     ],
     cover: 'incident-detail.webp',
-    evidence: 'Code and reproducible figures',
+    evidence: 'Live demo and code',
   },
   {
     slug: 'holter-monitor',
