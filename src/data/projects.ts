@@ -226,7 +226,7 @@ export const projects: Project[] = [
     approach: [
       'Accuracy targets came first. Each test set was frozen in Git before it was scored once.',
       'Keyword and semantic search are combined over 17 versioned documents. Every statement shown is a verbatim quote that code checks against its source.',
-      'The policy stays outside the model: requests to defeat a protection can never be approved, and nobody can decide on their own report.',
+      'The policy stays outside the model: a recognised request to defeat a protection cannot be approved by any role, and nobody can decide on their own report.',
       'The dispatch queue uses leases, backoff and operation IDs, and was tested with killed processes, outages and restored backups.',
     ],
     pipeline: ['Report', 'Classification', 'Cited search', 'Policy', 'Human decision', 'Mock dispatch', 'Audit'],
@@ -239,6 +239,7 @@ export const projects: Project[] = [
     limitations: [
       'All tickets are synthetic. Tickets, labels and classifier come from the same source, so real reports would probably score lower.',
       'Two of its own accuracy targets were missed, and 15 of 54 harmless reports were sent to safety review as well.',
+      'The error analysis found that two unsafe requests in the test had been escalated but could still be approved. This is fixed and tested on known cases. New wording can still slip through.',
       'The online demo replays assessments recorded from the real engine. Assessing your own text needs a local installation.',
       'A demonstration: it connects to no equipment, sends no messages and must not be used for safety decisions.',
     ],
