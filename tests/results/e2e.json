@@ -1,5 +1,5 @@
 {
-  "pages": 41,
+  "pages": 47,
   "status": {
     "/headstarterai.github.io/": 200,
     "/headstarterai.github.io/about/": 200,
@@ -12,10 +12,12 @@
     "/headstarterai.github.io/github/": 200,
     "/headstarterai.github.io/journey/": 200,
     "/headstarterai.github.io/lab/": 200,
+    "/headstarterai.github.io/lab/battery-replay/": 200,
     "/headstarterai.github.io/lab/filter-designer/": 200,
     "/headstarterai.github.io/lab/fmcw-radar/": 200,
     "/headstarterai.github.io/lab/kalman-tracker/": 200,
     "/headstarterai.github.io/lab/pid-motor/": 200,
+    "/headstarterai.github.io/lab/vehicle-replay/": 200,
     "/headstarterai.github.io/leadership/": 200,
     "/headstarterai.github.io/projects/": 200,
     "/headstarterai.github.io/projects/audio-amplifier/": 200,
@@ -24,12 +26,16 @@
     "/headstarterai.github.io/projects/buck-converter/": 200,
     "/headstarterai.github.io/projects/customer-support-chatbot/": 200,
     "/headstarterai.github.io/projects/dc-motor-pid/": 200,
+    "/headstarterai.github.io/projects/ecg-signal-validation/": 200,
     "/headstarterai.github.io/projects/eeg-filtering/": 200,
     "/headstarterai.github.io/projects/flashcard-saas/": 200,
     "/headstarterai.github.io/projects/fm-transmitter/": 200,
     "/headstarterai.github.io/projects/fmcw-radar-pipeline/": 200,
     "/headstarterai.github.io/projects/graphic-equalizer/": 200,
+    "/headstarterai.github.io/projects/hand-gestures/": 200,
     "/headstarterai.github.io/projects/holter-monitor/": 200,
+    "/headstarterai.github.io/projects/industrial-ai-ops/": 200,
+    "/headstarterai.github.io/projects/industrial-process-validation/": 200,
     "/headstarterai.github.io/projects/line-follower/": 200,
     "/headstarterai.github.io/projects/pantry-tracker/": 200,
     "/headstarterai.github.io/projects/patch-antenna/": 200,
@@ -43,13 +49,29 @@
     "/headstarterai.github.io/research/holter-ecg-preprint/": 200,
     "/headstarterai.github.io/resume/": 200
   },
-  "broken": [],
+  "broken": [
+    {
+      "page": "/headstarterai.github.io/projects/battery-management-system/",
+      "url": "http://localhost:4321/headstarterai.github.io/documents/I%26M%20Project%20Report.pdf",
+      "status": 404
+    },
+    {
+      "page": "/headstarterai.github.io/projects/graphic-equalizer/",
+      "url": "http://localhost:4321/headstarterai.github.io/documents/S%26S_Project_Report.pdf",
+      "status": 404
+    },
+    {
+      "page": "/headstarterai.github.io/projects/patch-antenna/",
+      "url": "http://localhost:4321/headstarterai.github.io/documents/WP%26A%20Project%20Report.pdf",
+      "status": 404
+    }
+  ],
   "console": {},
   "overflow": [],
   "axe": {},
   "interactions": {
-    "projects_cat_param": "2 of 20 projects",
-    "projects_search_kalman": "3 of 20 projects",
+    "projects_cat_param": "3 of 24 projects",
+    "projects_search_kalman": "3 of 24 projects",
     "certs_verified_only": "14 of 23 certificates",
     "github_python": "4 of 12 repositories",
     "journey_step_singapore_active": true,
@@ -58,14 +80,14 @@
     "first_tab_is_skip_link": "Skip to content",
     "contact_empty_submit": "Fill in \u201cYour name\u201d.",
     "unknown_url_status": 404,
-    "projects_focus_biomedical": "2 of 20 projects",
+    "projects_focus_biomedical": "2 of 24 projects",
     "old_sipga_url_redirects_to": "/research/astar-brain-age-mri/",
     "holter_page": {
-      "images": 1,
+      "images": 2,
       "signal_chain_stages": 10,
       "results": 4
     },
-    "csv_kalman-tracker": "kalman-tracker-seed3.csv: 84 rows, 9 parameter lines",
+    "csv_kalman-tracker": "kalman-tracker-seed3.csv: 80 rows, 9 parameter lines",
     "csv_fmcw-radar": "fmcw-range-doppler-seed1.csv: 8192 rows, 14 parameter lines",
     "csv_filter-designer": "ecg-filter-bench-seed5.csv: 2048 rows, 13 parameter lines",
     "csv_pid-motor": "pid-step-kp40-ki0-kd1.5.csv: 4000 rows, 13 parameter lines",
