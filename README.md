@@ -14,7 +14,7 @@ I am an M.Sc. Electrical Engineering student at the University of Stuttgart, wit
 | Vehicle state and road-friction estimation | Nonlinear vehicle modelling, EKF/UKF, sensor fusion and uncertainty evaluation | [Repository](https://github.com/Azlaan20/vehicle-state-estimation) |
 | Li-ion battery SOC estimation | HPPC identification, equivalent-circuit modelling and adaptive EKF | [Repository](https://github.com/Azlaan20/battery-soc-estimation) |
 
-These independent projects use simulated data. Their reported results describe the evaluated scenarios, not validated performance on physical vehicles, radar hardware or battery cells. See the individual repositories and portfolio case studies for methods, assumptions and limitations.
+These independent projects are tested in simulation and offline on public recordings made by others. Their reported results describe the evaluated scenarios and recordings, not the performance of a radar, vehicle or battery system in use. See the individual repositories and portfolio case studies for methods, assumptions and limitations.
 
 The portfolio also covers hardware and coursework projects, professional experience, research, education and credentials. Project entries distinguish individual contributions, team work and the available supporting evidence.
 

@@ -27,7 +27,7 @@ const epcl = roles.find((r) => r.id === 'epcl')!;
 const epclMonths = (Number(epcl.end!.slice(0, 4)) - Number(epcl.start.slice(0, 4))) * 12 + Number(epcl.end!.slice(5)) - Number(epcl.start.slice(5)) + 1;
 // Evidence, not volume: each figure points to something a reviewer can open.
 const stats = [
-  { value: String(flagship.length), label: 'estimation pipelines in Python with tests and CI, evaluated in simulation', href: 'projects/?focus=estimation' },
+  { value: String(flagship.length), label: 'estimation pipelines in Python with tests and CI, evaluated in simulation and on public recordings', href: 'projects/?focus=estimation' },
   { value: '1', label: 'ECG hardware prototype built, measured and documented by a four-person team', href: 'projects/holter-monitor/' },
   { value: `${epclMonths} months`, label: 'as a graduate engineering trainee in power and protection at a petrochemical plant', href: 'experience/#epcl' },
   { value: '2', label: 'research outputs: an ECG preprint (2023) and a funded MRI brain-age attachment at A*STAR (2024)', href: 'research/' },
@@ -78,18 +78,18 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
   <section class="band flagship" aria-labelledby="flag-h">
     <div class="wrap">
       <div class="section-title">
-        <h2 id="flag-h">Three estimation pipelines, implemented and evaluated in simulation</h2>
-        <p>Independent projects from late 2026. Each is tested, reproducible from a single script and checked against theory or simulated ground truth. None has been run on real sensor data yet.</p>
+        <h2 id="flag-h">Three estimation pipelines, tested in simulation and on public recordings</h2>
+        <p>Independent projects from late 2026. Each is tested, reproducible from scripts and checked against theory, simulated ground truth and held-out measurements published by others. Limits were set before scoring, and missed ones are shown. None has run on own hardware.</p>
       </div>
       {flagship.map((p, i) => (
         <article class="flag">
           <div class="flag-text">
-            <p class="flag-n">{['Radar', 'Vehicle dynamics', 'Battery'][i]}, simulation</p>
+            <p class="flag-n">{['Radar', 'Vehicle dynamics', 'Battery'][i]}</p>
             <h3><a href={u(`projects/${p.slug}/`)}>{p.title}</a></h3>
             <p class="muted">{p.short}</p>
             <Pipeline stages={p.pipeline!} label="Processing chain" />
             <dl class="facts compact">
-              {p.results!.slice(0, 3).map((r) => <div><dt>{r.value}</dt><dd>{r.label}</dd></div>)}
+              {p.results!.slice(0, 3).map((r) => <div><dt>{r.value}</dt><dd>{r.label} <span class="muted">({r.kind})</span></dd></div>)}
             </dl>
             <p class="flag-links">
               <a class="btn primary" href={u(`projects/${p.slug}/`)}>Read the case study</a>
