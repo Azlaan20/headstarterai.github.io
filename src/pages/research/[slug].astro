@@ -22,7 +22,7 @@ const ld = r.href ? { '@type': 'ScholarlyArticle', headline: r.title, url: r.hre
     <div class="wrap measure">
       <h2>Summary</h2>
       <p>{r.summary}</p>
-      <dl class="facts">{r.findings.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>
+      {r.findings.length > 0 && <dl class="facts">{r.findings.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}</dl>}
       <h2>My role</h2>
       <p>{r.myRole}</p>
       <h2>Limits</h2>

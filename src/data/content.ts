@@ -70,14 +70,12 @@ export const research = [
     href: 'https://arxiv.org/abs/2310.13965',
     summary:
       'Proposes a low-cost, portable wireless Holter monitor: ECG captured through electrodes is sent over Wi-Fi to the cloud and classified by a deep neural network. Oversampling addresses the class imbalance of the training data and the model is fine-tuned for the task.',
-    findings: [
-      { value: '> 88 %', label: 'classification accuracy reported in the preprint abstract, on a public ECG dataset' },
-    ],
+    findings: [],
     myRole: 'First author of the preprint.',
     limitations: [
       'Evaluated on a public dataset, not on recordings from the prototype hardware.',
       'Not peer reviewed. The code repository is private until a publication decision is made.',
-      'Distinct from the 2025 final-year Holter monitor: the classifier was not integrated into that hardware, and its accuracy is not a property of the prototype.',
+      'Distinct from the 2025 final-year Holter monitor: the classifier was not integrated into that hardware.',
     ],
     tags: ['Biomedical signal processing', 'Deep learning', 'IoT'],
   },
