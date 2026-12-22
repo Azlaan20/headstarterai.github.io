@@ -207,6 +207,53 @@ export const projects: Project[] = [
     evidence: 'Code and reproducible figures',
   },
   {
+    slug: 'industrial-ai-ops',
+    title: 'Industrial incident triage with cited evidence and human approval',
+    short: 'Sorts shop-floor reports, quotes the matching manual passage and waits for a person to decide. Runs on one computer, on synthetic data.',
+    summary:
+      'A local web service that takes a free-text incident report, classifies it with sentence embeddings and a small trained model, and quotes the document passages that apply. Fixed rules decide who has to review it, and only a person can approve it. Approved work goes to a simulated dispatcher with retries, dead letters and a tamper-evident audit trail. An n8n workflow covers intake and follow-up.',
+    year: 2026,
+    period: 'December 2026',
+    type: 'Independent',
+    categories: ['Software'],
+    tech: ['Python', 'FastAPI', 'SQLite', 'ONNX Runtime', 'n8n', 'Playwright', 'pytest', 'GitHub Actions'],
+    status: 'Complete',
+    featured: true,
+    org: 'Independent, during M.Sc. at the University of Stuttgart',
+    contribution: 'I provided the brief, the safety limits and the starter project. No independent person has reviewed the code or the labels yet.',
+    problem:
+      'A wrong answer about a protective device can injure someone, so a language model alone must not decide. The aim was a system in which the model sorts and finds evidence, plain code sets the limits, and a person decides.',
+    approach: [
+      'Accuracy targets came first. Each test set was frozen in Git before it was scored once.',
+      'Keyword and semantic search are combined over 17 versioned documents. Every statement shown is a verbatim quote that code checks against its source.',
+      'The policy stays outside the model: requests to defeat a protection can never be approved, and nobody can decide on their own report.',
+      'The dispatch queue uses leases, backoff and operation IDs, and was tested with killed processes, outages and restored backups.',
+    ],
+    pipeline: ['Report', 'Classification', 'Cited search', 'Policy', 'Human decision', 'Mock dispatch', 'Audit'],
+    results: [
+      { value: '0.849', label: 'classification macro-F1 on 69 unseen synthetic tickets, just below the 0.85 target (keyword baseline: 0.335)', kind: 'Simulation' },
+      { value: '14 of 15', label: 'safety cases sent to safety review. The target was all of them. The missed case was fixed afterwards and the score kept', kind: 'Simulation' },
+      { value: '48 of 53', label: 'reports with a relevant passage among the first five search results', kind: 'Simulation' },
+      { value: '0', label: 'duplicate or unapproved simulated dispatches in 197 complete runs with injected faults', kind: 'Simulation' },
+    ],
+    limitations: [
+      'All tickets are synthetic. Tickets, labels and classifier come from the same source, so real reports would probably score lower.',
+      'Two of its own accuracy targets were missed, and 15 of 54 harmless reports were sent to safety review as well.',
+      'A local demonstration: it connects to no equipment, sends no messages and must not be used for safety decisions.',
+    ],
+    links: [
+      { label: 'Source code', href: GH + 'industrial-ai-ops-validation' },
+      { label: 'Evaluation and error analysis', href: GH + 'industrial-ai-ops-validation/blob/main/docs/EVALUATION.md' },
+    ],
+    media: [
+      { src: 'incident-detail.webp', alt: 'Dashboard with a list of incidents and an open pump leak report showing quoted manual passages and decision buttons', caption: 'A reported leak with quoted sources. Nothing moves until a reviewer decides.', kind: 'screenshot' },
+      { src: 'blocked-request.webp', alt: 'Dashboard showing a request to bypass a light curtain with the approve button disabled', caption: 'A request to bypass a light curtain. Approval is locked for every role.', kind: 'screenshot' },
+      { src: 'metrics.webp', alt: 'Dashboard metrics with incident counts by status, review route, severity and category', caption: 'Operating figures counted from the local database.', kind: 'screenshot' },
+    ],
+    cover: 'incident-detail.webp',
+    evidence: 'Code and reproducible figures',
+  },
+  {
     slug: 'holter-monitor',
     title: 'Low Cost Efficient Holter Monitor',
     short: 'Final-year team project: three-lead ECG front end, multi-stage analog filtering, ESP32 acquisition and a PyQt desktop app, built and tested on the bench.',
