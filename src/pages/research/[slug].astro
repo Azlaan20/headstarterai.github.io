@@ -15,7 +15,7 @@ const ld = r.href ? { '@type': 'ScholarlyArticle', headline: r.title, url: r.hre
       <p class="lede">{r.venue}</p>
       <p class="muted">{r.authors}</p>
       <p class="status">{r.status}</p>
-      {r.href && <p><a class="btn primary" href={r.href}>Read on arXiv</a></p>}
+      {r.href && <p><a class="btn primary" href={r.href}>Read on arXiv</a>{r.slug === 'holter-ecg-preprint' && <a class="btn" href="https://github.com/Azlaan20/Cloud_Connected_Wireless_Holter_Monitor" style="margin-left:.6rem">Corrected code</a>}</p>}
     </div>
   </header>
   <article class="section">

@@ -74,7 +74,7 @@ export const research = [
     myRole: 'First author of the preprint.',
     limitations: [
       'Evaluated on a public dataset, not on recordings from the prototype hardware.',
-      'Not peer reviewed. The code repository is private until a publication decision is made.',
+      'Not peer reviewed. The code was corrected in December 2026 and is public. The corrected results replace those in the preprint.',
       'Distinct from the 2025 final-year Holter monitor: the classifier was not integrated into that hardware.',
     ],
     tags: ['Biomedical signal processing', 'Deep learning', 'IoT'],
