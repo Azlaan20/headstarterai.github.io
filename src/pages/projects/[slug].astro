@@ -61,7 +61,7 @@ const ld = {
     <section class="wrap herofig">
       <figure>
         <a href={img(hero.src)} class="frame"><img src={img(hero.src)} alt={hero.alt} width="1600" height="1000" fetchpriority="high" /></a>
-        <figcaption>{hero.caption}{hero.source && <span class="src"> Source: {hero.source}.</span>}</figcaption>
+        <figcaption>{hero.kind === 'diagram' && <span class="mkind">Explanatory diagram</span>} {hero.caption}{hero.source && <span class="src"> Source: {hero.source}.</span>}</figcaption>
       </figure>
     </section>
   )}
@@ -103,8 +103,8 @@ const ld = {
             <ul>{p.limitations.map((l) => <li>{l}</li>)}</ul>
           </>
         )}
-        {!p.media?.length && p.evidence === 'Description only' && (
-          <p class="small muted note">No public photos, code or report exist for this project, so this page describes it in words only. Material is available on request.</p>
+        {p.evidence === 'Description only' && (
+          <p class="small muted note">No public photos, code or report exist for this project, so this page rests on a description. Material is available on request.</p>
         )}
       </div>
       <aside class="side">
@@ -127,7 +127,7 @@ const ld = {
           {rest.map((m) => (
             <figure>
               <a class="frame" href={img(m.src)}><img src={img(m.src)} alt={m.alt} loading="lazy" decoding="async" width="1200" height="800" /></a>
-              <figcaption><span class="mkind">{({ photo: 'Photo', plot: 'Plot', schematic: 'Schematic', screenshot: 'Screenshot', simulation: 'Simulation', render: 'Design render', measurement: 'Measurement' } as Record<string, string>)[m.kind]}</span> {m.caption}{m.source && <span class="src"> Source: {m.source}.</span>}</figcaption>
+              <figcaption><span class="mkind">{({ photo: 'Photo', plot: 'Plot', schematic: 'Schematic', screenshot: 'Screenshot', simulation: 'Simulation', render: 'Design render', measurement: 'Measurement', diagram: 'Diagram' } as Record<string, string>)[m.kind]}</span> {m.caption}{m.source && <span class="src"> Source: {m.source}.</span>}</figcaption>
             </figure>
           ))}
         </div>

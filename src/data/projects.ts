@@ -28,7 +28,7 @@ export interface Media {
   src: string; // relative to /media/projects/<slug>/
   alt: string;
   caption: string;
-  kind: 'photo' | 'plot' | 'schematic' | 'screenshot' | 'simulation' | 'render' | 'measurement';
+  kind: 'photo' | 'plot' | 'schematic' | 'screenshot' | 'simulation' | 'render' | 'measurement' | 'diagram';
   source?: string; // where the original figure comes from, e.g. "Final presentation, slide 5"
 }
 
@@ -92,15 +92,17 @@ export const projects: Project[] = [
       'Corrected the phase error that time-division multiplexing introduces for moving targets before angle FFT on the virtual array.',
       'Clustered detections with DBSCAN and tracked them with an EKF that uses radial velocity as a measurement. Scored against ground truth with the OSPA metric.',
       'Replayed ten public recordings of a 77 GHz radar through the same chain. Settings and limits were fixed on five development recordings, then five held-out recordings were scored once.',
-      'Added a slow background estimate that keeps people visible who stop, and a faster OS-CFAR with identical detections. Both were scored in simulation under a second protocol fixed beforehand.',
+      'The first tracker missed its limit. A changed one was frozen and scored once on twelve recordings that nobody had used in this project before.',
+      'Added a slow background estimate that keeps people visible who stop, and a faster OS-CFAR with identical detections. Both were scored in simulation. On recordings the faster CFAR gives the same detections, the slow background fails.',
     ],
     pipeline: ['IF signal', 'Range FFT', 'Doppler FFT', 'CFAR', 'TDM phase fix', 'Angle FFT', 'DBSCAN', 'Doppler EKF'],
     validation: 'Simulation and public recordings',
     results: [
-      { value: '0.81', label: 'recall of moving road users within 2 m on five held-out recordings (limit set before: 0.80), with 0.33 unmatched clusters per frame', kind: 'Public recordings' },
-      { value: '0.38 m, 2.6°', label: 'RMS difference in range and azimuth to the camera labels, which are not a survey', kind: 'Public recordings' },
-      { value: '0.598', label: 'tracking accuracy (MOTA) on the held-out recordings: just below the limit of 0.60 set before, so missed', kind: 'Public recordings' },
-      { value: '3 % → 100 %', label: 'of the time a simulated person who stops walking is still tracked, before and after the slow background. It needs a radar with stable phase', kind: 'Simulation' },
+      { value: '0.618', label: 'tracking accuracy (MOTA) on twelve new recordings, limit 0.60, so met. It varies a lot: 0.20 to 0.81 is the 95 % interval over recordings', kind: 'Public recordings' },
+      { value: '0.92', label: 'recall of moving road users within 2 m on the same recordings (limit 0.80), with 0.44 unmatched clusters per frame', kind: 'Public recordings' },
+      { value: '0.598', label: 'tracking accuracy in the first test: just below the limit of 0.60 set before, so missed. That result stays', kind: 'Public recordings' },
+      { value: '0.34 m, 2.9°', label: 'RMS difference in range and azimuth to the camera labels, which are not a survey', kind: 'Public recordings' },
+      { value: '3 % → 100 %', label: 'of the time a simulated person who stops walking is still tracked, before and after the slow background. On recordings it reaches only 28 %', kind: 'Simulation' },
       { value: '13 ms', label: 'computing time per simulated frame on a laptop, longest 23 ms. The first version took 151 ms on recorded frames', kind: 'Simulation' },
       { value: '0.005', label: 'largest gap between Monte Carlo CA-CFAR detection probability and the closed-form value', kind: 'Simulation' },
       { value: '7.24° → 0.09°', label: 'largest azimuth error of a simulated 10 m/s target, without and with TDM Doppler compensation', kind: 'Simulation' },
@@ -109,15 +111,18 @@ export const projects: Project[] = [
     ],
     limitations: [
       'The reference for the recordings is a camera method, not a survey. An unmatched cluster can be a road user without a label.',
-      'On the recordings, parked and waiting road users are mostly lost, because the chain removes static echoes. The slow background is tested in simulation only. If the radar phase drifts, it gives about nine false tracks per frame.',
+      'On the recordings, parked and waiting road users are mostly lost, because the chain removes static echoes. The slow background solves this in simulation but not on recordings, where it adds seven times more tracks without a label.',
       'The computing time leaves out the sensor, the transfer and the pauses of an ordinary operating system, so it is no real-time claim.',
-      'Doppler in the tracker brought a small gain in simulation and none on the recordings.',
+      'The new tracker counts fewer false tracks but changes the number of an object more often: 53 instead of 29 times.',
+      'Radial speed in the tracker brings little on recordings: 0.026 in tracking accuracy.',
       'The tracker uses nearest-neighbour association, which is fine for the tested scenes but not for dense traffic.',
       'With OS-CFAR in front of the tracker the mean OSPA is worse (1.52 m) than with CA-CFAR, because OS-CFAR passes more clutter in this scene.',
     ],
     links: [{ label: 'Source code', href: GH + 'fmcw-radar-pipeline' }, { label: 'Evaluation', href: GH + 'fmcw-radar-pipeline/blob/main/docs/EVALUATION.md' }, { label: 'Datasets', href: GH + 'fmcw-radar-pipeline/blob/main/docs/DATASET.md' }, { label: 'How to reproduce it', href: GH + 'fmcw-radar-pipeline/blob/main/docs/REPRODUCIBILITY.md' }],
     media: [
       { src: 'measured-frame.webp', alt: 'Range-Doppler map and bird’s-eye view of one recorded radar frame with detections and camera labels', caption: 'One frame of a held-out public recording with one missed detection. Data: Gao et al., doi:10.21227/xm40-jx59, CC BY 4.0.', kind: 'plot' },
+      { src: 'new-recordings.webp', alt: 'Tracking accuracy of the old and the new tracker on each of ten new recordings', caption: 'Twelve new recordings, ten of them with moving road users. The new tracker is better in six and worse in four.', kind: 'plot' },
+      { src: 'tracking-failure.webp', alt: 'Bird’s-eye view of a weak recording with long tracks that have no camera label', caption: 'A weak recording: the long orange tracks move like real objects, but no label belongs to them.', kind: 'plot' },
       { src: 'birdseye-tracks.webp', alt: 'Bird’s-eye plot of three vehicle tracks with radar detections and estimated paths', caption: 'Simulated scene: estimated tracks against ground truth for three extended targets.', kind: 'plot' },
       { src: 'range-doppler.webp', alt: 'Range-Doppler map with bright target returns and CFAR detections marked', caption: 'Range-Doppler map with CFAR detections.', kind: 'plot' },
       { src: 'cfar-pd-vs-snr.webp', alt: 'Detection probability against SNR for CA- and OS-CFAR with theory curves', caption: 'Measured detection probability follows the theoretical curves.', kind: 'plot' },
@@ -152,12 +157,14 @@ export const projects: Project[] = [
       'Built a second truth model with another structure (two-track, combined slip, load transfer), so the filter no longer knows the shape of the truth.',
       'Replayed recorded drives with a GNSS/INS unit as reference. Splits and limits were committed before the held-out data were scored once.',
       'Told the filter that its vehicle data can be wrong (a Schmidt-Kalman filter), and scored it on a second car and a second track.',
+      'Scored the frozen filter once more on six new drives of the race car, 70 minutes in total.',
     ],
     pipeline: ['IMU + wheel speeds', 'Single-track model', 'Pacejka tyres', 'EKF / UKF', 'Excitation gate', 'β, r, μ'],
     validation: 'Simulation and public recordings',
     results: [
-      { value: '0.53°, 0.50°', label: 'sideslip RMSE without GNSS on a Ferrari and on a second track; always answering zero gives 1.63° and 1.00°. The limit set before was 0.30°, so missed. With GNSS: 0.29° and 0.33°', kind: 'Public recordings' },
-      { value: '14 of 15', label: 'criteria of the second protocol met, the one above is the miss', kind: 'Public recordings' },
+      { value: '0.58°', label: 'sideslip RMSE without GNSS on six new drives of a race car; always answering zero gives 1.16°. The limit set before was 0.30°, so missed. With GNSS: 0.39°, missed too', kind: 'Public recordings' },
+      { value: '13 of 15', label: 'criteria of the third protocol met. Missed: the error above, and the 95 % interval, which holds 62 % of the time without and 74 % with GNSS', kind: 'Public recordings' },
+      { value: '0.53°, 0.50°', label: 'the same error in the second test, on a Ferrari and on a second track', kind: 'Public recordings' },
       { value: '77 % → 95 %', label: 'of the time the truth lies inside the 95 % interval when mass, centre of gravity and tyres are wrong: first against second version', kind: 'Simulation' },
       { value: '0.15°', label: 'sideslip RMSE of the first test, 115 s of calm driving without GNSS. It does not carry over to harder driving', kind: 'Public recordings' },
       { value: '0.17° vs 0.51°', label: 'sideslip RMSE after a friction step on the independent model: friction estimated against friction fixed', kind: 'Simulation' },
@@ -168,7 +175,9 @@ export const projects: Project[] = [
     ],
     limitations: [
       'All recordings are on dry road. Large sideslip, wet road and a Formula Student car were not tested with recorded data.',
-      'The second version is more honest about its uncertainty, but with exactly known vehicle data it is less accurate (0.22° instead of 0.15° in simulation).',
+      'The sensors of a normal car do not hold enough information for 0.30°: a direct fit of sideslip to their signals reaches only 0.46° to 0.57° on new drives.',
+      'On real drives the filter is surer than it should be. Its interval must not be used for safety decisions.',
+      'The second version is more honest about its uncertainty in simulation, but with exactly known vehicle data it is less accurate (0.22° instead of 0.15° in simulation).',
       'The recordings hold no friction reference. Estimating friction made sideslip worse there (0.50° instead of 0.15°) unless it was limited to hard cornering.',
       'The reference unit also supplied the yaw rate and accelerations that the filter uses.',
       'Friction is observable only during cornering or braking; on straights the estimate holds its last value by design.',
@@ -177,6 +186,7 @@ export const projects: Project[] = [
     links: [{ label: 'Source code', href: GH + 'vehicle-state-estimation' }, { label: 'Evaluation', href: GH + 'vehicle-state-estimation/blob/main/docs/EVALUATION.md' }, { label: 'Datasets', href: GH + 'vehicle-state-estimation/blob/main/docs/DATASET.md' }, { label: 'How to reproduce it', href: GH + 'vehicle-state-estimation/blob/main/docs/REPRODUCIBILITY.md' }],
     media: [
       { src: 'recorded-drive.webp', alt: 'Sideslip over time on a recorded drive: reference and filter estimate with uncertainty band', caption: 'Held-out recorded drive against a GNSS/INS reference. Data: Kegelman, Harbott, Gerdes, 2013 Targa Sixty-Six, Revs Vehicle Dynamics Database, ODC-By 1.0.', kind: 'plot' },
+      { src: 'six-drives.webp', alt: 'Sideslip error of six drives for always zero, without GNSS and with GNSS, and the limit of 0.30 degrees', caption: 'Six new drives. Better than doing nothing in each of them, but above the limit in all.', kind: 'plot' },
       { src: 'beta-mu-timeseries.webp', alt: 'Time series of sideslip and friction estimates against truth through a dry-to-wet change', caption: 'Simulation: sideslip and friction estimates through a dry-to-wet transition.', kind: 'plot' },
       { src: 'gnss-outage.webp', alt: 'Sideslip error of three filters during a GNSS outage', caption: 'Simulation: behaviour during a 10 s GNSS outage.', kind: 'plot' },
       { src: 'nees-consistency.webp', alt: 'Average NEES over time with 95 % confidence bounds', caption: 'Simulation: average NEES over 25 runs with its 95 % bounds.', kind: 'plot' },
@@ -189,7 +199,7 @@ export const projects: Project[] = [
     title: 'Li-ion battery SOC estimation: HPPC identification to adaptive EKF',
     short: 'Identify a 2RC cell model from pulse tests, then estimate state of charge, in simulation and on public recordings of real cells from -20 to 40 °C.',
     summary:
-      'A battery-management workflow in Python. A 2RC equivalent-circuit model is identified from pulse tests, then drives coulomb counting, an EKF, a UKF and an adaptive EKF. It is tested on a simulated cell and on public laboratory recordings of an LG cell, a Panasonic cell and ageing Oxford cells.',
+      'A battery-management workflow in Python. A 2RC equivalent-circuit model is identified from pulse tests, then drives coulomb counting, an EKF, a UKF and an adaptive EKF. It is tested on a simulated cell and on public laboratory recordings of an LG, a Panasonic and a Samsung cell and on ageing Oxford cells.',
     year: 2026,
     period: 'December 2026',
     type: 'Independent',
@@ -208,13 +218,16 @@ export const projects: Project[] = [
       'Added an adaptive EKF that also estimates resistance growth, and tested all filters on a simulated cell with 10 % less capacity and 50 % more resistance.',
       'Identified the same model from recorded tests of an LG 18650HG2 cell at six temperatures. Splits and limits were committed, then 45 held-out drive cycles were scored once.',
       'Let the resistance fall with current, after the first test had shown errors in the cold, and scored the new model on 35 held-out cycles of a Panasonic cell.',
+      'Added the offset of the current sensor as a state and scored it on 53 held-out cycles of a third cell, a Samsung 30T.',
       'Carried the model of one fresh Oxford cell over to six other cells and their whole life.',
     ],
     pipeline: ['HPPC test', 'Least-squares fit', '2RC model', 'EKF / UKF', 'Adaptive EKF', 'SOC ± 3σ'],
     validation: 'Simulation and public recordings',
     results: [
-      { value: '0.96 pp', label: 'mean SOC RMS error of the improved EKF on held-out drive cycles of a second cell from -10 to 25 °C (limit 1.5 pp). The first model gives 1.60 pp there', kind: 'Public recordings' },
-      { value: '8 of 9', label: 'criteria of the second protocol met. Missed: with sensor errors, the 95 % band holds 86 % of the time instead of 90 %', kind: 'Public recordings' },
+      { value: '0.96 pp', label: 'mean SOC RMS error of the improved EKF on held-out drive cycles of a Panasonic cell from -10 to 25 °C (limit 1.5 pp). The first model gives 1.60 pp there', kind: 'Public recordings' },
+      { value: '7 of 9', label: 'criteria met on a third cell. Missed: the error with sensor errors and a wrong start (2.1 pp, limit 2.0), and at -10 °C counting current is better', kind: 'Public recordings' },
+      { value: '86 % → 91 %', label: 'of the time the 95 % band holds on the third cell when the current sensor is off: without and with the offset as a state (limit 90 %)', kind: 'Public recordings' },
+      { value: '8 of 9', label: 'criteria met on the Panasonic cell before that change. Missed: the 95 % band held 86 % of the time instead of 90 %', kind: 'Public recordings' },
       { value: '2.3 pp', label: 'mean SOC RMS error of the first EKF on 32 held-out drive cycles from -10 to 25 °C (percentage points). The limit set before was 1.5 pp, so missed, like all its other limits on this cell', kind: 'Public recordings' },
       { value: '1.2 pp', label: 'the same cycles with the adaptive EKF, which is better under changing load; worst with cold and high load', kind: 'Public recordings' },
       { value: '4.2 → 0.6 pp', label: 'SOC RMS error on six ageing cells at constant current: model of a fresh cell against updated capacity, taken from the slow discharge of the same check-up', kind: 'Public recordings' },
@@ -225,7 +238,7 @@ export const projects: Project[] = [
     ],
     limitations: [
       'SOC cannot be measured. The reference for the recordings is counted charge, uncertain by about one percentage point.',
-      'The recordings hold one LG cell, one Panasonic cell and one Oxford cell type. There is no drive cycle on an aged cell, no LFP cell and no pack.',
+      'The recordings hold one LG, one Panasonic and one Samsung cell and one Oxford cell type. There is no drive cycle on an aged cell, no LFP cell and no pack.',
       'The improved model is fitted to one cell. Its reference can be off by up to 3 points at the end of a cycle. Sensor errors in the recorded tests were added by calculation.',
       'At constant current, online resistance estimation is worse than doing nothing (5.2 against 4.2 pp), because resistance and SOC look alike.',
       'In the simulation, R1 and τ1 are identified less precisely (12 % and 19 %) because the pulse test excites the fast branch only briefly.',
@@ -234,6 +247,7 @@ export const projects: Project[] = [
     links: [{ label: 'Source code', href: GH + 'battery-soc-estimation' }, { label: 'Evaluation', href: GH + 'battery-soc-estimation/blob/main/docs/EVALUATION.md' }, { label: 'Datasets', href: GH + 'battery-soc-estimation/blob/main/docs/DATASET.md' }, { label: 'How to reproduce it', href: GH + 'battery-soc-estimation/blob/main/docs/REPRODUCIBILITY.md' }],
     media: [
       { src: 'measured-temperature.webp', alt: 'SOC error of each held-out drive cycle against temperature for several estimators', caption: 'Held-out drive cycles of a real cell; each point is one cycle. Data: LG 18650HG2 Li-ion Battery Data, doi:10.17632/b5mj79w5w9.2, CC BY 4.0.', kind: 'plot' },
+      { src: 'third-cell.webp', alt: 'Error and coverage on Samsung drive cycles with and without the offset state', caption: 'Third cell with sensor errors added by calculation: the offset state lowers the error and makes the band honest. Data: Samsung INR21700 30T, McMaster University, CC BY 4.0.', kind: 'plot' },
       { src: 'measured-ageing.webp', alt: 'SOC and capacity error of six ageing cells against remaining capacity', caption: 'Six ageing cells at constant current. Contains information from the Oxford Battery Degradation Dataset 1, ODbL 1.0.', kind: 'plot' },
       { src: 'soc-aged-cell.webp', alt: 'SOC error of four estimators on an aged cell with 3-sigma bounds', caption: 'Simulated aged cell: only the adaptive EKF stays inside its bounds.', kind: 'plot' },
       { src: 'soc-fresh-cell.webp', alt: 'SOC estimates on a fresh cell converging from a wrong initial guess', caption: 'Simulated fresh cell, starting from a 30 % wrong guess.', kind: 'plot' },
@@ -315,7 +329,7 @@ export const projects: Project[] = [
       'Two level loops with PI control, tuned by the SIMC rules, with flow feedforward and anti-windup.',
       'Eight controller states with a fixed transition table. Outputs are on in one state only, and after a fault the operator has to reset and start again.',
       'Seven residuals compare measurements that belong together, for example the level of a tank with its flows. A CUSUM adds up lasting deviations.',
-      'Code, scenarios and limits were frozen by hash before each of two evaluations. Every CI run repeats them.',
+      'Code, scenarios and limits were frozen by hash before each of three evaluations. Every CI run repeats them.',
       'After the first evaluation, the controller learned to measure the capacity of a fouled valve, the high-level trip got a second channel, and the baseline was corrected so that the comparison is fair.',
       'State machine and interlocks also exist in Structured Text, compiled by an open-source compiler and compared with the Python version.',
     ],
@@ -323,7 +337,8 @@ export const projects: Project[] = [
     validation: 'Simulation and public recordings',
     results: [
       { value: '14 of 15', label: 'limits met in the first evaluation. Missed: one of 16 held-out scenarios, where a level was off by 31.3 mm instead of at most 30 mm', kind: 'Simulation' },
-      { value: '24 of 24', label: 'limits met in the second evaluation, with new random runs and nine more limits', kind: 'Simulation' },
+      { value: '28 of 28', label: 'limits met in the third evaluation, with new random runs and thirteen more limits', kind: 'Simulation' },
+      { value: '80 of 80', label: 'faults of ten types that were never used before were found, 71 with the right cause', kind: 'Simulation' },
       { value: '99.7 %', label: 'of 672 injected faults found, against 44.9 % with simple limits. Neither raised a false alarm', kind: 'Simulation' },
       { value: '3.6 vs 14.0 mm', label: 'level deviation after a demand step: PI with feedforward against plain PI, median of 60 runs', kind: 'Simulation' },
       { value: '0', label: 'interlock violations, forbidden outputs or forbidden state changes in 1,440 random runs', kind: 'Simulation' },
@@ -332,7 +347,7 @@ export const projects: Project[] = [
     limitations: [
       'The plant is simulated and its parameters are invented. No real equipment was connected.',
       'Detector and simulator share the same physics, so the detection rate is optimistic. On measured data the method was not better than simple limits.',
-      'A worn pump is always found, but in 11 of 24 runs named as another fault. This was better in the first version.',
+      'A constant error of the valve position sensor is found, but named as another fault in 7 of 8 runs.',
       'One failed level switch is covered. If the level transmitter is wrong at the same time, nothing trips. Nothing was assessed against a safety standard.',
       'The Structured Text never ran on a PLC, and Python on a desktop computer gives no real-time guarantee.',
     ],
@@ -544,6 +559,10 @@ export const projects: Project[] = [
       'Heart-rate and R-peak analytics were not completed in the delivered software.',
     ],
     links: [{ label: 'Earlier ECG classification preprint (2023)', href: 'https://arxiv.org/abs/2310.13965' }],
+    media: [
+      { src: 'diagram.webp', alt: 'Block diagram from the electrodes through the analog filters and the ESP32 to the desktop application', caption: 'How the prototype works, redrawn from its description. No photo or figure of the team project is shown.', kind: 'diagram' },
+    ],
+    cover: 'diagram.webp',
     evidence: 'Final report and slides (not published)',
   },
   {
@@ -593,6 +612,10 @@ export const projects: Project[] = [
       'Simulated the converter in Proteus, then built and tested the circuit for regulation and transient response.',
     ],
     pipeline: ['Reference', 'Analog PID (RC)', 'TL494 PWM', 'Buck stage, 150 µH', 'Output voltage', 'Feedback divider'],
+    media: [
+      { src: 'diagram.webp', alt: 'Circuit of a buck converter with switch, diode, inductor and capacitor, and a loop of divider, PID controller and TL494', caption: 'The power stage in black and the control loop in blue. Drawn for this page, no component list.', kind: 'diagram' },
+    ],
+    cover: 'diagram.webp',
     evidence: 'Description only',
   },
   {
@@ -611,6 +634,10 @@ export const projects: Project[] = [
     team: 'With Bilal Younas and Rana Abdullah.',
     contribution: 'Shared datapath design and testbench verification.',
     pipeline: ['Program memory', 'Instruction decode', 'Register file', 'ALU', 'Data memory', 'I/O ports'],
+    media: [
+      { src: 'diagram.webp', alt: 'Datapath with program memory, decoder, register file, arithmetic unit, data memory and ports', caption: 'The datapath with separate memories for instructions and data. Drawn for this page.', kind: 'diagram' },
+    ],
+    cover: 'diagram.webp',
     evidence: 'Description only',
   },
   {
@@ -842,6 +869,10 @@ export const projects: Project[] = [
     org: 'NUST',
     contribution: 'Firmware and testing.',
     pipeline: ['Keypad', 'PIC18F452', 'Mode logic', 'LCD / PWM out'],
+    media: [
+      { src: 'diagram.webp', alt: 'Keypad, microcontroller, display and four modes: calculator, game, waveforms and lock', caption: 'Inputs, outputs and the four modes. Drawn for this page.', kind: 'diagram' },
+    ],
+    cover: 'diagram.webp',
     evidence: 'Description only',
   },
   {
@@ -860,6 +891,10 @@ export const projects: Project[] = [
     contribution: 'Shared build and firmware.',
     pipeline: ['IR array', 'Error from line', 'Steering control', 'Motor driver'],
     links: [{ label: 'Source code and videos', href: GH + 'Arduino_Self_Driving_Car' }],
+    media: [
+      { src: 'diagram.webp', alt: 'Three positions of a robot on a line and the wheel speeds that follow, with the signal chain below', caption: 'How the robot steers. Drawn for this page. The videos of the real robot are in the repository.', kind: 'diagram' },
+    ],
+    cover: 'diagram.webp',
     evidence: 'Code',
   },
   {
@@ -879,6 +914,11 @@ export const projects: Project[] = [
       { label: 'Live demo', href: 'https://pantry-tracker-app-two.vercel.app' },
       { label: 'Source code', href: GH + 'pantryTracker_app' },
     ],
+    media: [
+      { src: 'list.webp', alt: 'Inventory with four foods, their quantities and buttons to change them', caption: 'The app with test data, run locally with emulated services.', kind: 'screenshot' },
+      { src: 'search.webp', alt: 'The same inventory after typing the letter r into the search field', caption: 'The search shows matching items while typing.', kind: 'screenshot' },
+    ],
+    cover: 'list.webp',
     evidence: 'Live demo and code',
   },
   {
@@ -898,6 +938,10 @@ export const projects: Project[] = [
       { label: 'Live demo', href: 'https://flashcard-saas-alpha-one.vercel.app' },
       { label: 'Source code', href: GH + 'flashcard_saas' },
     ],
+    media: [
+      { src: 'start.webp', alt: 'Start page with the text Turn your notes into flashcards and an example card about osmosis', caption: 'Start page of the public demo. The editor needs an account.', kind: 'screenshot' },
+    ],
+    cover: 'start.webp',
     evidence: 'Live demo and code',
   },
   {
@@ -914,6 +958,10 @@ export const projects: Project[] = [
     org: 'Headstarter AI',
     contribution: 'Chat interface and message flow.',
     links: [{ label: 'Live demo', href: 'https://customer-support-chatbot-ecru.vercel.app' }, { label: 'Source code', href: GH + 'customer-support-chatbot' }],
+    media: [
+      { src: 'chat.webp', alt: 'Chat window with a question about preparation and the reply of the guide', caption: 'A question and its prepared answer in the public demo.', kind: 'screenshot' },
+    ],
+    cover: 'chat.webp',
     evidence: 'Live demo and code',
   },
 ];

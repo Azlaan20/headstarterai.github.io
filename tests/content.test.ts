@@ -42,6 +42,11 @@ describe('content consistency', () => {
       if (p.cover) expect(existsSync(`public/media/projects/${p.slug}/${p.cover}`)).toBe(true);
     });
   });
+  it('shows a picture for every project and says which ones are only drawings', () => {
+    projects.forEach((p) => expect(p.media?.length && p.cover, p.slug).toBeTruthy());
+    const drawn = projects.filter((p) => p.media!.some((m) => m.kind === 'diagram'));
+    drawn.forEach((p) => p.media!.filter((m) => m.kind === 'diagram').forEach((m) => expect(m.caption, p.slug).toMatch(/[Dd]rawn/)));
+  });
   it('links to local documents that exist', () => {
     const local = [...projects.flatMap((p) => (p.links ?? []).map((l) => l.href)), ...reports.map((r) => r.file)].filter((h) => h.startsWith('documents/'));
     local.forEach((h) => expect(existsSync(`public/${h}`), h).toBe(true));
@@ -90,9 +95,8 @@ describe('content consistency', () => {
   });
   it('publishes no final-year project figures and claims no individual FYP role or award', () => {
     const holter = projects.find((p) => p.slug === 'holter-monitor')!;
-    expect(holter.media ?? []).toHaveLength(0);
-    expect(holter.cover).toBeUndefined();
-    expect(existsSync('public/media/projects/holter-monitor')).toBe(false);
+    expect(holter.media!.map((m) => m.kind)).toEqual(['diagram']);
+    expect(readdirSync('public/media/projects/holter-monitor')).toEqual(['diagram.webp']);
     expect(JSON.stringify(holter)).not.toMatch(/gold medal|my focus/i);
   });
   it('describes flagship authorship with the agreed AI-assistance wording', () => {

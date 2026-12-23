@@ -1,0 +1,144 @@
+"""Explanatory diagrams for projects without public photos or figures.
+
+    python scripts/make-diagrams.py            # writes SVG files to scripts/diagrams/
+    python scripts/make-diagrams.py --render   # and WebP files for the pages, needs Edge or Chrome and Pillow
+
+The diagrams show only what the text of the project page says. They are drawings, not photos or measurements,
+and every one says so in the picture itself.
+"""
+import argparse, io, pathlib, shutil, subprocess, tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / 'scripts' / 'diagrams'
+INK, INK2, LINE, PAPER, WHITE = '#15181b', '#4a535c', '#9aa5af', '#eef1f3', '#fbfcfd'
+AMBER, COBALT = '#8f5200', '#2c4bd1'
+FONT = "font-family=\"Archivo,'Segoe UI',Arial,sans-serif\""
+
+
+def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;')
+def text(x, y, t, size=26, color=INK, weight=500, anchor='middle'):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{esc(t)}</text>'
+def box(x, y, w, h, title, lines=(), color=INK):
+    n, top = len(lines), y + h / 2 + 9 - 16 * len(lines)
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{WHITE}" stroke="{color}" stroke-width="3"/>'
+    s += text(x + w / 2, top, title, 27, color, 700)
+    return s + ''.join(text(x + w / 2, top + 33 * (i + 1), t, 22, INK2) for i, t in enumerate(lines))
+def line(*p, color=INK, w=3, dash='', arrow=False):
+    d = 'M' + ' L'.join(f'{a} {b}' for a, b in p)
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}"' + (f' stroke-dasharray="{dash}"' if dash else '') + (f' marker-end="url(#{"c" if color == COBALT else "a" if color == AMBER else "k"})"' if arrow else '') + '/>'
+def page(title, body):
+    m = ''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for i, c in (('k', INK), ('c', COBALT), ('a', AMBER)))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" {FONT}><defs>{m}</defs>'
+            f'<rect width="1600" height="1000" fill="{PAPER}"/>{text(70, 92, title, 42, INK, 750, "start")}'
+            f'{body}{text(70, 958, "Explanatory diagram, drawn for this page. No photo, no measurement.", 22, INK2, 500, "start")}</svg>\n')
+
+
+def holter():
+    b = ''
+    row1 = [('Electrodes', ['three limb leads,', 'relay selects one']), ('Instrumentation amp', ['three OP07, right-leg', 'drive against hum']), ('High-pass', ['cutoff below 1 Hz,', 'baseline wander']), ('Twin-T notch', ['50 Hz'])]
+    row2 = [('Band-pass', ['about 0.5 to 100 Hz']), ('Offset and limiter', ['0 to 3.3 V,', 'Zener protection']), ('ESP32', ['12-bit ADC,', 'mean of 10 readings']), ('Desktop app', ['PyQt: live plot,', 'filters, CSV export'])]
+    for r, (row, y) in enumerate(((row1, 200), (row2, 560))):
+        for i, (t, l) in enumerate(row):
+            x = 70 + i * 385
+            b += box(x, y, 305, 170, t, l, AMBER if r == 0 or i < 2 else COBALT)
+            if i < 3: b += line((x + 305, y + 85), (x + 380, y + 85), arrow=True)
+    b += line((1378, 370), (1378, 465), (222, 465), (222, 555), arrow=True)
+    b += text(795, 445, 'analog, on ±9 V from batteries, separate from the mains', 24, AMBER, 600)
+    b += text(1032, 545, 'analog in', 21, INK2) + text(1185, 610, 'USB', 21, INK2)
+    b += text(222, 792, 'a few millivolts at the electrodes', 23, INK2) + text(222, 824, 'become a signal the ADC can read', 23, INK2)
+    b += text(1185, 792, 'Academic prototype, not a medical device', 23, INK2)
+    return page('Holter monitor: from electrode to screen', b)
+
+
+def buck():
+    b = line((130, 260), (330, 260)) + line((430, 260), (600, 260)) + text(130, 240, 'Input', 26, AMBER, 700)
+    b += line((330, 260), (420, 215), w=5) + '<circle cx="330" cy="260" r="7" fill="#15181b"/><circle cx="430" cy="260" r="7" fill="#15181b"/>' + text(385, 185, 'switch', 24, INK2)
+    b += line((520, 260), (520, 360)) + '<path d="M490 420 L550 420 L520 362 Z" fill="none" stroke="#15181b" stroke-width="3"/><path d="M490 360 L550 360" stroke="#15181b" stroke-width="4"/>' + line((520, 420), (520, 520)) + text(455, 400, 'diode', 24, INK2)
+    b += '<path d="M600 260 ' + ' '.join('a22 22 0 0 1 44 0' for _ in range(5)) + '" fill="none" stroke="#15181b" stroke-width="4"/>' + text(710, 215, 'inductor, 150 µH', 24, INK2)
+    b += line((820, 260), (1450, 260)) + text(1450, 240, 'Output', 26, COBALT, 700, 'end')
+    b += line((930, 260), (930, 370)) + line((895, 370), (965, 370), w=5) + line((895, 390), (965, 390), w=5) + line((930, 390), (930, 520)) + text(980, 390, 'capacitor', 24, INK2, 500, 'start')
+    b += line((1180, 260), (1180, 330)) + f'<rect x="1160" y="330" width="40" height="110" fill="{WHITE}" stroke="#15181b" stroke-width="3"/>' + line((1180, 440), (1180, 520)) + text(1215, 395, 'load', 24, INK2, 500, 'start')
+    b += line((130, 520), (1450, 520))
+    b += box(1210, 620, 270, 150, 'Divider', ['measures the output'], COBALT) + line((1380, 260), (1380, 615), color=COBALT, arrow=True)
+    b += box(800, 620, 300, 150, 'Error, analog PID', ['resistors and capacitors'], COBALT) + line((1210, 695), (1105, 695), color=COBALT, arrow=True)
+    b += box(400, 620, 290, 150, 'TL494', ['pulse width follows', 'the controller'], COBALT) + line((800, 695), (695, 695), color=COBALT, arrow=True)
+    b += line((400, 695), (300, 695), (300, 300), (365, 250), color=COBALT, arrow=True) + text(285, 600, 'PWM', 24, COBALT, 700, 'end')
+    b += line((950, 860), (950, 775), arrow=True) + text(950, 890, 'reference voltage', 24, INK2)
+    return page('Buck converter with an analog control loop', b)
+
+
+def risc():
+    b = box(70, 210, 290, 170, 'Program memory', ['instructions only'], AMBER) + box(470, 210, 290, 170, 'Instruction decode', ['fetch, decode, execute'])
+    b += box(70, 560, 290, 130, 'Program counter', ['next address, jumps']) + line((215, 560), (215, 385), arrow=True) + line((360, 295), (465, 295), arrow=True)
+    b += line((615, 380), (615, 625), (365, 625), arrow=True) + text(630, 600, 'jumps', 22, INK2, 500, 'start')
+    b += box(880, 210, 270, 170, 'Register file', ['operands']) + line((760, 295), (875, 295), arrow=True)
+    b += '<path d="M1250 200 L1420 245 L1420 345 L1250 390 L1250 325 L1285 295 L1250 265 Z" fill="#fbfcfd" stroke="#2c4bd1" stroke-width="3"/>' + text(1355, 305, 'ALU', 30, COBALT, 700)
+    b += line((1150, 235), (1245, 235), arrow=True) + line((1150, 355), (1245, 355), arrow=True)
+    b += box(880, 560, 270, 130, 'Data memory', ['data only'], AMBER) + box(1250, 560, 270, 130, 'I/O ports', ['inputs and outputs'])
+    b += line((1420, 295), (1550, 295), (1550, 470), (1015, 470), (1015, 385), color=COBALT, arrow=True) + text(1290, 455, '16-bit result', 23, COBALT, 600)
+    b += line((1015, 470), (1015, 555), color=COBALT, arrow=True) + line((1385, 470), (1385, 555), color=COBALT, arrow=True)
+    b += text(795, 800, 'Harvard architecture: instructions and data have separate memories,', 26, INK2) + text(795, 838, 'so both can be read in the same clock cycle.', 26, INK2)
+    return page('16-bit RISC microcontroller: datapath', b)
+
+
+def pic():
+    b = ''
+    for r in range(4):
+        for c in range(4): b += f'<rect x="{90 + 72 * c}" y="{300 + 72 * r}" width="58" height="58" rx="8" fill="{WHITE}" stroke="{AMBER}" stroke-width="3"/>' + text(119 + 72 * c, 338 + 72 * r, '123A456B789C*0#D'[4 * r + c], 26, AMBER, 600)
+    b += text(227, 270, 'Keypad', 28, AMBER, 700) + line((390, 440), (520, 440), arrow=True)
+    b += box(525, 330, 300, 220, 'PIC18F452', ['reads the keypad,', 'runs the selected mode'])
+    b += f'<rect x="1050" y="210" width="450" height="130" rx="8" fill="{WHITE}" stroke="{COBALT}" stroke-width="3"/>' + text(1275, 268, 'character display', 28, COBALT, 700) + text(1275, 306, 'menu, results, game board', 22, INK2)
+    b += line((825, 390), (930, 390), (930, 275), (1045, 275), arrow=True) + line((825, 490), (930, 490), (930, 560), (1045, 560), arrow=True)
+    b += box(1050, 490, 180, 140, 'PWM', ['pulses']) + line((1230, 560), (1315, 560), arrow=True) + box(1320, 490, 180, 140, 'Filter', ['smooth wave'], COBALT)
+    for i, (t, l) in enumerate((('Calculator', 'arithmetic'), ('Tic-Tac-Toe', 'two players'), ('Waveforms', 'PWM and filter'), ('PIN lock', 'four digits'))):
+        b += box(90 + 365 * i, 730, 315, 120, t, [l])
+    b += line((675, 550), (675, 680), dash='8 8') + line((247, 680), (1342, 680), dash='8 8') + ''.join(line((247 + 365 * i, 680), (247 + 365 * i, 725), arrow=True) for i in range(4)) + text(700, 625, 'four modes', 23, INK2, 500, 'start')
+    return page('PIC18F452 multi-function system', b)
+
+
+def follower():
+    b = ''
+    for i, (x, off, t, l) in enumerate(((90, 0, 'Line in the middle', 'both sides equal speed'), (595, 62, 'Line to the right', 'left wheels faster'), (1100, -62, 'Line to the left', 'right wheels faster'))):
+        cx = x + 205
+        b += f'<rect x="{x}" y="180" width="410" height="400" rx="10" fill="{WHITE}" stroke="{LINE}" stroke-width="2"/>'
+        b += f'<path d="M{cx} 575 C{cx} 440 {cx + off} 400 {cx + 1.7 * off} 185" fill="none" stroke="#15181b" stroke-width="30"/>'
+        b += f'<rect x="{cx - 85}" y="370" width="170" height="165" rx="14" fill="{PAPER}" stroke="#15181b" stroke-width="3" opacity="0.93"/>'
+        for s, side in ((-1, 'l'), (1, 'r')):
+            fast = off == 0 or (off > 0) == (side == 'l')
+            for y in (385, 475): b += f'<rect x="{cx + s * 100 - 13}" y="{y}" width="26" height="48" rx="6" fill="#4a535c"/>'
+            b += line((cx + s * 140, 510), (cx + s * 140, 390 if fast else 450), color=COBALT, w=6, arrow=True)
+        for k in range(5):
+            on = abs((k - 2) * 32 - off) < 20
+            b += f'<circle cx="{cx + (k - 2) * 32}" cy="352" r="11" fill="{AMBER if on else WHITE}" stroke="{AMBER}" stroke-width="3"/>'
+        b += text(cx, 630, t, 27, INK, 700) + text(cx, 664, l, 23, INK2)
+    for i, (t, l, c) in enumerate((('IR sensors', 'dark or light', AMBER), ('Arduino', 'where is the line?', INK), ('Motor driver', 'speed left and right', COBALT), ('Wheels', 'steer by difference', COBALT))):
+        b += box(90 + 370 * i, 740, 300, 120, t, [l], c)
+        if i < 3: b += line((390 + 370 * i, 800), (455 + 370 * i, 800), arrow=True)
+    return page('Line follower: steering by the difference of the wheel speeds', b)
+
+
+DIAGRAMS = {'holter-monitor': holter, 'buck-converter': buck, 'risc-fpga': risc, 'pic18-embedded-system': pic, 'line-follower': follower}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--render', action='store_true')
+    ap.add_argument('--browser', default=shutil.which('msedge') or r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe')
+    a = ap.parse_args()
+    OUT.mkdir(exist_ok=True)
+    for slug, f in DIAGRAMS.items():
+        svg = OUT / f'{slug}.svg'
+        svg.write_text(f(), encoding='utf-8', newline='\n')
+        if a.render:
+            from PIL import Image
+            with tempfile.TemporaryDirectory() as t:
+                png = pathlib.Path(t) / 'x.png'
+                subprocess.run([a.browser, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--user-data-dir={t}/p', '--window-size=1600,1000', f'--screenshot={png}', svg.as_uri()], check=True, capture_output=True, timeout=60)
+                folder = ROOT / 'public' / 'media' / 'projects' / slug
+                folder.mkdir(parents=True, exist_ok=True)
+                Image.open(io.BytesIO(png.read_bytes())).convert('RGB').save(folder / 'diagram.webp', quality=88, method=6)
+        print(slug)
+
+
+if __name__ == '__main__':
+    main()
