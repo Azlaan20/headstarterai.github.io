@@ -112,6 +112,7 @@ export const projects: Project[] = [
     limitations: [
       'The reference for the recordings is a camera method, not a survey. An unmatched cluster can be a road user without a label.',
       'On the recordings, parked and waiting road users are mostly lost, because the chain removes static echoes. The slow background solves this in simulation but not on recordings, where it adds seven times more tracks without a label.',
+      'Keeping the last position of a stopped object for 10 s was tested too and missed two of three limits: 11 % more tracks without a label and a tracking accuracy of 0.587. It is off.',
       'The computing time leaves out the sensor, the transfer and the pauses of an ordinary operating system, so it is no real-time claim.',
       'The new tracker counts fewer false tracks but changes the number of an object more often: 53 instead of 29 times.',
       'Radial speed in the tracker brings little on recordings: 0.026 in tracking accuracy.',
@@ -202,7 +203,7 @@ export const projects: Project[] = [
     title: 'Li-ion battery SOC estimation: HPPC identification to adaptive EKF',
     short: 'Identify a 2RC cell model from pulse tests, then estimate state of charge, in simulation and on public recordings of real cells from -20 to 40 °C.',
     summary:
-      'A battery-management workflow in Python. A 2RC equivalent-circuit model is identified from pulse tests, then drives coulomb counting, an EKF, a UKF and an adaptive EKF. It is tested on a simulated cell and on public laboratory recordings of an LG, a Panasonic and a Samsung cell and on ageing Oxford cells.',
+      'A battery-management workflow in Python. A 2RC equivalent-circuit model is identified from pulse tests, then drives coulomb counting, an EKF, a UKF and an adaptive EKF. It is tested on a simulated cell and on public laboratory recordings of an LG, a Panasonic, a Samsung and a Turnigy cell and on ageing Oxford cells.',
     year: 2026,
     period: 'December 2026',
     type: 'Independent',
@@ -222,6 +223,7 @@ export const projects: Project[] = [
       'Identified the same model from recorded tests of an LG 18650HG2 cell at six temperatures. Splits and limits were committed, then 45 held-out drive cycles were scored once.',
       'Let the resistance fall with current, after the first test had shown errors in the cold, and scored the new model on 35 held-out cycles of a Panasonic cell.',
       'Added the offset of the current sensor as a state and scored it on 53 held-out cycles of a third cell, a Samsung 30T.',
+      'Built a filter for model errors that last for minutes, because of the misses on that cell, and scored it on 47 held-out cycles of a fourth cell.',
       'Carried the model of one fresh Oxford cell over to six other cells and their whole life.',
     ],
     pipeline: ['HPPC test', 'Least-squares fit', '2RC model', 'EKF / UKF', 'Adaptive EKF', 'SOC ± 3σ'],
@@ -229,6 +231,7 @@ export const projects: Project[] = [
     results: [
       { value: '0.96 pp', label: 'mean SOC RMS error of the improved EKF on held-out drive cycles of a Panasonic cell from -10 to 25 °C (limit 1.5 pp). The first model gives 1.60 pp there', kind: 'Public recordings' },
       { value: '7 of 9', label: 'criteria met on a third cell. Missed: the error with sensor errors and a wrong start (2.1 pp, limit 2.0), and at -10 °C counting current is better', kind: 'Public recordings' },
+      { value: '0.87 pp', label: 'mean SOC RMS error on a fourth cell with sensor errors and a wrong start (limit 2.0), for the filter with the offset state and for the newer one alike. The newer one meets 8 of 9 criteria, the older all 9', kind: 'Public recordings' },
       { value: '86 % → 91 %', label: 'of the time the 95 % band holds on the third cell when the current sensor is off: without and with the offset as a state (limit 90 %)', kind: 'Public recordings' },
       { value: '8 of 9', label: 'criteria met on the Panasonic cell before that change. Missed: the 95 % band held 86 % of the time instead of 90 %', kind: 'Public recordings' },
       { value: '2.3 pp', label: 'mean SOC RMS error of the first EKF on 32 held-out drive cycles from -10 to 25 °C (percentage points). The limit set before was 1.5 pp, so missed, like all its other limits on this cell', kind: 'Public recordings' },
@@ -241,7 +244,8 @@ export const projects: Project[] = [
     ],
     limitations: [
       'SOC cannot be measured. The reference for the recordings is counted charge, uncertain by about one percentage point.',
-      'The recordings hold one LG, one Panasonic and one Samsung cell and one Oxford cell type. There is no drive cycle on an aged cell, no LFP cell and no pack.',
+      'The newer filter is no improvement: on the Samsung cell it is even worse (2.4 against 2.1 pp), so the misses there stay. Below 0 °C the cell model is the weak point.',
+      'The recordings hold one LG, one Panasonic, one Samsung and one Turnigy cell and one Oxford cell type. There is no drive cycle on an aged cell, no LFP cell and no pack.',
       'The improved model is fitted to one cell. Its reference can be off by up to 3 points at the end of a cycle. Sensor errors in the recorded tests were added by calculation.',
       'At constant current, online resistance estimation is worse than doing nothing (5.2 against 4.2 pp), because resistance and SOC look alike.',
       'In the simulation, R1 and τ1 are identified less precisely (12 % and 19 %) because the pulse test excites the fast branch only briefly.',
@@ -251,6 +255,7 @@ export const projects: Project[] = [
     media: [
       { src: 'measured-temperature.webp', alt: 'SOC error of each held-out drive cycle against temperature for several estimators', caption: 'Held-out drive cycles of a real cell; each point is one cycle. Data: LG 18650HG2 Li-ion Battery Data, doi:10.17632/b5mj79w5w9.2, CC BY 4.0.', kind: 'plot' },
       { src: 'third-cell.webp', alt: 'Error and coverage on Samsung drive cycles with and without the offset state', caption: 'Third cell with sensor errors added by calculation: the offset state lowers the error and makes the band honest. Data: Samsung INR21700 30T, McMaster University, CC BY 4.0.', kind: 'plot' },
+      { src: 'fourth-cell.webp', alt: 'Error and coverage of three filters on Turnigy drive cycles by temperature', caption: 'Fourth cell, sensor errors added by calculation: all three filters stay under the limit, and the newest is not better. Data: Turnigy Graphene 5000mAh 65C, P. Kollmeyer and M. Skells, doi:10.17632/4fx8cjprxm.1, CC BY 4.0.', kind: 'plot' },
       { src: 'measured-ageing.webp', alt: 'SOC and capacity error of six ageing cells against remaining capacity', caption: 'Six ageing cells at constant current. Contains information from the Oxford Battery Degradation Dataset 1, ODbL 1.0.', kind: 'plot' },
       { src: 'soc-aged-cell.webp', alt: 'SOC error of four estimators on an aged cell with 3-sigma bounds', caption: 'Simulated aged cell: only the adaptive EKF stays inside its bounds.', kind: 'plot' },
       { src: 'soc-fresh-cell.webp', alt: 'SOC estimates on a fresh cell converging from a wrong initial guess', caption: 'Simulated fresh cell, starting from a 30 % wrong guess.', kind: 'plot' },
@@ -350,14 +355,14 @@ export const projects: Project[] = [
       { value: '14 of 15', label: 'limits met in the first evaluation. Missed: one of 16 held-out scenarios, where a level was off by 31.3 mm instead of at most 30 mm', kind: 'Simulation' },
       { value: '28 of 28', label: 'limits met in the third evaluation, with new random runs and thirteen more limits', kind: 'Simulation' },
       { value: '80 of 80', label: 'faults of ten types that were never used before were found, 71 with the right cause', kind: 'Simulation' },
-      { value: '99.7 %', label: 'of 672 injected faults found, against 44.9 % with simple limits. Neither raised a false alarm', kind: 'Simulation' },
+      { value: '99.6 %', label: 'of 672 injected faults found, against 46.1 % with simple limits. Neither raised a false alarm', kind: 'Simulation' },
       { value: '3.6 vs 14.0 mm', label: 'level deviation after a demand step: PI with feedforward against plain PI, median of 60 runs', kind: 'Simulation' },
       { value: '0', label: 'interlock violations, forbidden outputs or forbidden state changes in 1,440 random runs', kind: 'Simulation' },
       { value: '0.755 vs 0.758', label: 'F1 of residuals against simple limits on 23 recordings of a real water rig: no advantage', kind: 'Public recordings' },
     ],
     limitations: [
       'The plant is simulated and its parameters are invented. No real equipment was connected.',
-      'Detector and simulator share the same physics, so the detection rate is optimistic. On measured data the method was not better than simple limits.',
+      'Detector and simulator share the same physics, so the detection rate is optimistic. On measured data the method was not better than simple limits. Limits on averaged signals are recommended there (F1 0.80).',
       'A constant error of the valve position sensor is found, but named as another fault in 7 of 8 runs.',
       'One failed level switch is covered. If the level transmitter is wrong at the same time, nothing trips. Nothing was assessed against a safety standard.',
       'The Structured Text never ran on a PLC, and Python on a desktop computer gives no real-time guarantee.',
@@ -419,7 +424,7 @@ export const projects: Project[] = [
     ],
     limitations: [
       'For engineering evaluation and education, not for diagnosis. It is not a medical device and was not tested in a clinic.',
-      'In strong noise no version is better than the simple detector. The robust one misses a fifth of the beats of one patient whose signal always counts as noisy.',
+      'In strong noise no version is better than the simple detector. The robust one misses a fifth of the beats of one patient whose signal always counts as noisy. Six other rules were tried on development data and none was better, so this stays.',
       'The filter changes slow parts of the signal such as the ST segment.',
       'The database is famous and its difficult records are described in the literature, so the held-out half is not unseen in the strict sense.',
       'No ECG hardware was used. The online page replays recordings, it is no live monitor.',

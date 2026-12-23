@@ -1,5 +1,5 @@
 {
-  "pages": 47,
+  "pages": 48,
   "status": {
     "/headstarterai.github.io/": 200,
     "/headstarterai.github.io/about/": 200,
@@ -17,6 +17,7 @@
     "/headstarterai.github.io/lab/fmcw-radar/": 200,
     "/headstarterai.github.io/lab/kalman-tracker/": 200,
     "/headstarterai.github.io/lab/pid-motor/": 200,
+    "/headstarterai.github.io/lab/radar-replay/": 200,
     "/headstarterai.github.io/lab/vehicle-replay/": 200,
     "/headstarterai.github.io/leadership/": 200,
     "/headstarterai.github.io/projects/": 200,
@@ -52,17 +53,17 @@
   "broken": [
     {
       "page": "/headstarterai.github.io/projects/battery-management-system/",
-      "url": "http://localhost:4321/headstarterai.github.io/documents/I%26M%20Project%20Report.pdf",
+      "url": "http://localhost:4377/headstarterai.github.io/documents/I%26M%20Project%20Report.pdf",
       "status": 404
     },
     {
       "page": "/headstarterai.github.io/projects/graphic-equalizer/",
-      "url": "http://localhost:4321/headstarterai.github.io/documents/S%26S_Project_Report.pdf",
+      "url": "http://localhost:4377/headstarterai.github.io/documents/S%26S_Project_Report.pdf",
       "status": 404
     },
     {
       "page": "/headstarterai.github.io/projects/patch-antenna/",
-      "url": "http://localhost:4321/headstarterai.github.io/documents/WP%26A%20Project%20Report.pdf",
+      "url": "http://localhost:4377/headstarterai.github.io/documents/WP%26A%20Project%20Report.pdf",
       "status": 404
     }
   ],
@@ -83,7 +84,7 @@
     "projects_focus_biomedical": "2 of 24 projects",
     "old_sipga_url_redirects_to": "/research/astar-brain-age-mri/",
     "holter_page": {
-      "images": 2,
+      "images": 4,
       "signal_chain_stages": 10,
       "results": 4
     },
