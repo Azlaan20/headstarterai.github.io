@@ -1,4 +1,4 @@
-"""Explanatory diagrams for projects without public photos or figures.
+"""Explanatory diagrams: for projects without public photos, and for structures that no figure shows.
 
     python scripts/make-diagrams.py            # writes SVG files to scripts/diagrams/
     python scripts/make-diagrams.py --render   # and WebP files for the pages, needs Edge or Chrome and Pillow
@@ -117,7 +117,59 @@ def follower():
     return page('Line follower: steering by the difference of the wheel speeds', b)
 
 
-DIAGRAMS = {'holter-monitor': holter, 'buck-converter': buck, 'risc-fpga': risc, 'pic18-embedded-system': pic, 'line-follower': follower}
+def battery():
+    y, y2 = 300, 600
+    def resistor(x, n, sub):
+        return f'<rect x="{x}" y="{y - 22}" width="150" height="44" fill="{WHITE}" stroke="{INK}" stroke-width="4"/>' + text(x + 75, y - 40, n, 30, INK, 700) + text(x + 75, y + 9, sub, 20, INK2)
+    b = line((190, y2), (190, 470)) + line((150, 470), (230, 470), w=5) + line((165, 445), (215, 445), w=9) + line((190, 445), (190, y), (330, y))
+    b += text(250, 440, 'open-circuit voltage', 24, AMBER, 700, 'start') + text(250, 474, 'depends on charge', 22, INK2, 500, 'start')
+    b += resistor(330, 'R0', 'falls with I') + line((480, y), (590, y))
+    for x, n in ((590, '1'), (880, '2')):
+        b += line((x, y), (x + 30, y)) + resistor(x + 30, 'R' + n, '') + line((x + 180, y), (x + 210, y))
+        b += line((x + 10, y), (x + 10, y + 95), (x + 90, y + 95)) + line((x + 90, y + 68), (x + 90, y + 122), w=5) + line((x + 112, y + 68), (x + 112, y + 122), w=5) + line((x + 112, y + 95), (x + 200, y + 95), (x + 200, y))
+        b += text(x + 101, y + 158, 'C' + n, 30, INK, 700)
+    b += text(695, 215, 'fast: seconds', 24, INK2) + text(985, 215, 'slow: minutes', 24, INK2)
+    b += line((800, y), (880, y)) + line((1090, y), (1450, y)) + line((190, y2), (1450, y2)) + line((1270, y - 26), (1200, y - 26), color=COBALT, arrow=True) + text(1235, y - 45, 'current I', 26, COBALT, 700)
+    b += ''.join(f'<circle cx="1450" cy="{q}" r="9" fill="{WHITE}" stroke="{INK}" stroke-width="4"/>' for q in (y, y2)) + text(1450, 460, 'measured', 26, COBALT, 700) + text(1450, 494, 'voltage', 26, COBALT, 700)
+    b += box(70, 690, 420, 160, 'Prediction', ['charge from the current,', 'voltage from the model']) + line((490, 770), (585, 770), arrow=True)
+    b += box(590, 690, 420, 160, 'Comparison', ['measured minus', 'predicted voltage'], COBALT) + line((1010, 770), (1105, 770), arrow=True)
+    b += box(1110, 690, 420, 160, 'Correction', ['charge, resistance scale,', 'current sensor offset'], AMBER)
+    return page('Battery cell model and state-of-charge filter', b)
+
+
+def states():
+    c = {'OFF': (90, 210), 'INITIALISING': (470, 210), 'READY': (850, 210), 'RUNNING': (1230, 210), 'STOPPING': (850, 450), 'HOLD': (1230, 450), 'RECOVERY': (470, 700), 'FAULT': (1040, 700)}
+    b = ''
+    for n, (x, y) in c.items():
+        b += box(x, y, 280, 100, n, [], COBALT if n == 'RUNNING' else AMBER if n in ('FAULT', 'RECOVERY') else INK)
+    b += text(1370, 196, 'the only state with outputs on', 21, COBALT, 700)
+    def arrow(p, t, x, y, color=INK, anchor='middle'): return line(*p, color=color, arrow=True) + text(x, y, t, 22, INK2, 500, anchor)
+    b += arrow([(370, 260), (465, 260)], 'power', 418, 245) + arrow([(750, 260), (845, 260)], '2 s fine', 798, 245) + arrow([(1130, 260), (1225, 260)], 'start', 1177, 245)
+    b += arrow([(1330, 310), (1330, 445)], 'hold', 1318, 385, INK, 'end') + arrow([(1420, 450), (1420, 315)], 'start', 1434, 385, INK, 'start')
+    b += arrow([(1240, 310), (1125, 445)], 'stop', 1165, 375, INK, 'end') + arrow([(1230, 500), (1135, 500)], 'stop', 1182, 485) + arrow([(960, 450), (960, 315)], 'pump', 974, 372, INK, 'start') + text(974, 400, 'stopped', 22, INK2, 500, 'start')
+    b += line((1510, 260), (1560, 260), (1560, 750), (1325, 750), color=AMBER, arrow=True) + text(1545, 640, 'trip, from every state except OFF', 23, AMBER, 700, 'end')
+    b += arrow([(1040, 750), (755, 750)], 'reset, if no trip is left', 897, 735, AMBER) + arrow([(610, 700), (610, 400), (880, 400), (880, 315)], '5 s fine', 625, 560, INK, 'start')
+    b += text(70, 870, 'After a fault nothing starts alone: reset, wait, start. Power off is refused while running, holding or stopping.', 24, INK, 600, 'start')
+    b += text(70, 905, 'The same table exists in Python and in Structured Text. CI compares both.', 24, INK2, 500, 'start')
+    return page('Controller states', b)
+
+
+def approval():
+    b = box(70, 190, 300, 150, 'Report', ['free words']) + line((370, 265), (445, 265), arrow=True)
+    b += box(450, 190, 330, 150, 'Assessment', ['category, sources,', 'fixed safety rules'], COBALT) + line((780, 265), (855, 265), arrow=True)
+    b += box(860, 190, 320, 150, 'Person 1', ['reads, writes an order', 'from the closed list'], AMBER) + line((1180, 265), (1255, 265), arrow=True)
+    b += box(1260, 190, 270, 150, 'Person 2', ['approves or', 'rejects'], AMBER)
+    b += line((220, 340), (220, 455), color=AMBER, arrow=True) + box(70, 460, 480, 130, 'No approval possible', ['for a report, by any role'], AMBER)
+    b += line((615, 340), (615, 400), (1020, 400), (1020, 455), arrow=True) + text(800, 390, 'hazard or unclear', 22, INK2) + box(830, 460, 380, 130, 'Safety reviewer', ['must decide'], AMBER)
+    b += line((1395, 340), (1395, 675), arrow=True) + text(1380, 640, 'approval, bound to order and version', 22, INK2, 500, 'end')
+    b += box(1130, 680, 400, 170, 'Check again', ['still valid? same version?', 'role still active?'], COBALT) + line((1130, 765), (1055, 765), arrow=True)
+    b += box(640, 680, 410, 170, 'Simulated dispatch', ['retries, dead letters,', 'at most once per approval'], COBALT) + line((640, 765), (565, 765), arrow=True)
+    b += box(70, 680, 490, 170, 'Audit trail', ['every step, linked by hashes,', 'changes are noticed'])
+    return page('Incident triage: two people, one closed list', b)
+
+
+DIAGRAMS = {'holter-monitor': holter, 'buck-converter': buck, 'risc-fpga': risc, 'pic18-embedded-system': pic, 'line-follower': follower,
+            'battery-soc-estimation': battery, 'industrial-process-validation': states, 'industrial-ai-ops': approval}
 
 
 def main():
