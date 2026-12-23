@@ -112,6 +112,7 @@ def markdown(rows: list[dict]) -> str:
     text = ["# Closure register", "",
             "Every criterion that was missed or added in the work packages WP00 to WP08, with its first and its latest result. "
             "Criteria that belong together share a row. The same content is in [register.json](register.json).", "",
+            (pathlib.Path(__file__).parent / "UPDATE.md").read_text(encoding="utf-8").strip(), "",
             "- **CLOSED — VERIFIED:** met, with evidence that can be repeated. This covers software and simulation unless the row names recordings.",
             "- **PARTIAL — REVIEW REQUIRED:** built, but not shown on unseen data or not checked by a person.",
             "- **FAIL:** measured and missed.",
