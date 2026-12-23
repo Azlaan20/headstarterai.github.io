@@ -168,7 +168,17 @@ def approval():
     return page('Incident triage: two people, one closed list', b)
 
 
-DIAGRAMS = {'holter-monitor': holter, 'buck-converter': buck, 'risc-fpga': risc, 'pic18-embedded-system': pic, 'line-follower': follower,
+def ecg():
+    b = box(70, 430, 250, 140, 'Samples', ['block by block,', 'gaps are noticed']) + line((320, 470), (360, 470), (360, 265), (405, 265), arrow=True) + line((320, 500), (405, 500), arrow=True) + line((320, 530), (360, 530), (360, 775), (405, 775), arrow=True)
+    b += box(410, 190, 700, 150, 'Display filter', ['high pass 0.5 Hz, notch 50 or 60 Hz, low pass 40 Hz']) + line((1110, 265), (1255, 265), arrow=True) + box(1260, 190, 270, 150, 'Curve', ['on the screen'])
+    b += box(410, 425, 200, 150, 'Band pass', ['8 to 20 Hz'], COBALT) + line((610, 500), (655, 500), color=COBALT, arrow=True) + box(660, 425, 200, 150, 'Slope', ['and energy:', 'a hump per beat'], COBALT) + line((860, 500), (905, 500), color=COBALT, arrow=True)
+    b += box(910, 425, 290, 150, 'Decision', ['calm or noisy signal:', 'two sets of rules'], COBALT) + line((1200, 500), (1255, 500), color=COBALT, arrow=True) + box(1260, 425, 270, 150, 'Beats', ['and heart rate'], COBALT)
+    b += box(410, 700, 700, 150, 'Quality rating', ['every 2 s: good, noisy or unusable']) + line((1110, 775), (1255, 775), arrow=True) + box(1260, 700, 270, 150, 'Warning', ['do not trust the', 'beats of this window'], AMBER)
+    b += text(760, 635, 'Only samples that have already arrived are used, about 0.3 s delay', 24, COBALT, 700)
+    return page('ECG: from samples to beats', b)
+
+
+DIAGRAMS = {'ecg-signal-validation': ecg, 'holter-monitor': holter, 'buck-converter': buck, 'risc-fpga': risc, 'pic18-embedded-system': pic, 'line-follower': follower,
             'battery-soc-estimation': battery, 'industrial-process-validation': states, 'industrial-ai-ops': approval}
 
 
