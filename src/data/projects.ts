@@ -488,7 +488,7 @@ export const projects: Project[] = [
     ],
     media: [
       { src: 'replay.webp', alt: 'Hand landmarks of an open hand in a recorded video, and bars comparing truth, single frames and stabilised output', caption: 'Replay of a recorded video. The program first still reports a fist, then the open hand, after the temporal step a little later. Data: Porcu et al., doi:10.21227/43mn-bb52, CC BY 4.0.', kind: 'screenshot' },
-      { src: 'failure.webp', alt: 'The same view of a clip in which the open hand is not recognised', caption: 'The worst of 12 disturbed clips: the open hand is never recognised.', kind: 'screenshot' },
+      { src: 'failure.webp', alt: 'The same view of a clip in which the open hand is not recognised', caption: 'The worst of 12 disturbed clips: the open hand is never recognised. Landmarks from HaGRID photos, CC BY-SA 4.0, movement simulated.', kind: 'screenshot' },
       { src: 'videos.webp', alt: 'Share of right frames per gesture in real videos, before and after the change', caption: 'Real video clips of 16 people not seen before, old against new version. The short open hand stays the weak spot.', kind: 'plot' },
       { src: 'stages.webp', alt: 'Five hands cut out of photos, input above, landmarks and result below, the last one wrong', caption: 'Input and result. Darkness and covering are simulated. The last one is a mistake: three fingers taken for an open hand. HaGRID, CC BY-SA 4.0, landmarks added.', kind: 'screenshot' },
       { src: 'depth-matching.webp', alt: 'Photo of a motor and a circuit board with matched image points, and its relative depth in colours', caption: 'Feature matching between a photo and its shifted copy, and relative depth. The depth has no unit.', kind: 'screenshot' },
