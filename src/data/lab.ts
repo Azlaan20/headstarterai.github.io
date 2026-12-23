@@ -1,4 +1,4 @@
-// Interactive demos. Four are educational simulations written for this site. The two with `recorded`
+// Interactive demos. Four are educational simulations written for this site. Those with `recorded`
 // replay runs on public recordings, calculated in advance by scripts/replay_*.py.
 export const demos = [
   {
@@ -43,6 +43,14 @@ export const demos = [
     short: 'Replay 20 seconds of recorded driving and see where the sideslip estimate holds and where it misses.',
     concepts: ['Sideslip', 'Kalman filter', 'With and without GNSS'],
     related: 'vehicle-state-estimation',
+    recorded: true,
+  },
+  {
+    slug: 'radar-replay',
+    title: 'Radar tracks on a recorded street scene',
+    short: 'Watch the tracker follow road users in 30 seconds of a public radar recording, with its misses.',
+    concepts: ['Clusters', 'Tracks', 'Camera labels'],
+    related: 'fmcw-radar-pipeline',
     recorded: true,
   },
 ] as const;

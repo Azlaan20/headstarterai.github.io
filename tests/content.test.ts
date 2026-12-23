@@ -42,6 +42,11 @@ describe('content consistency', () => {
       if (p.cover) expect(existsSync(`public/media/projects/${p.slug}/${p.cover}`)).toBe(true);
     });
   });
+  it('shows a picture for every project and says which ones are only drawings', () => {
+    projects.forEach((p) => expect(p.media?.length && p.cover, p.slug).toBeTruthy());
+    const drawn = projects.filter((p) => p.media!.some((m) => m.kind === 'diagram'));
+    drawn.forEach((p) => p.media!.filter((m) => m.kind === 'diagram').forEach((m) => expect(m.caption, p.slug).toMatch(/[Dd]rawn/)));
+  });
   it('links to local documents that exist', () => {
     const local = [...projects.flatMap((p) => (p.links ?? []).map((l) => l.href)), ...reports.map((r) => r.file)].filter((h) => h.startsWith('documents/'));
     local.forEach((h) => expect(existsSync(`public/${h}`), h).toBe(true));
@@ -90,9 +95,8 @@ describe('content consistency', () => {
   });
   it('publishes no final-year project figures and claims no individual FYP role or award', () => {
     const holter = projects.find((p) => p.slug === 'holter-monitor')!;
-    expect(holter.media ?? []).toHaveLength(0);
-    expect(holter.cover).toBeUndefined();
-    expect(existsSync('public/media/projects/holter-monitor')).toBe(false);
+    expect(holter.media!.map((m) => m.kind)).toEqual(['diagram']);
+    expect(readdirSync('public/media/projects/holter-monitor')).toEqual(['diagram.webp']);
     expect(JSON.stringify(holter)).not.toMatch(/gold medal|my focus/i);
   });
   it('describes flagship authorship with the agreed AI-assistance wording', () => {
@@ -117,10 +121,19 @@ it('identifies the live Clerk configuration and keeps the demo disclaimer', () =
   expect(app.summary).toContain('Clerk production authentication');
   expect(app.summary).toContain('Use sample notes only');
 });
+it('replays the radar recording that the tracking score belongs to', () => {
+  const r = JSON.parse(readFileSync('public/data/replay-radar.json', 'utf8'));
+  expect([r.recording, r.mota, r.mota_all, r.frames.length]).toEqual(['2019_04_30_pcms001', 0.636, 0.618, 449]);
+  expect(r.source).toMatch(/CC BY 4\.0/);
+  // a label counts as found only if a track lies within the gate
+  for (const f of r.frames) for (const [, x, y, , found] of f.labels) if (found) {
+    expect(Math.min(...f.tracks.map((t: number[]) => Math.hypot(t[1] - x, t[2] - y)))).toBeLessThanOrEqual(r.gate_m + 0.02);
+  }
+});
 it('labels recorded replays and names the source of their data', () => {
   const recorded = demos.filter(d => 'recorded' in d);
-  expect(recorded.map(d => d.slug)).toEqual(['battery-replay', 'vehicle-replay']);
-  for (const d of recorded) {
+  expect(recorded.map(d => d.slug)).toEqual(['battery-replay', 'vehicle-replay', 'radar-replay']);
+  for (const d of recorded.filter(d => d.slug !== 'radar-replay')) {
     const { clips } = JSON.parse(readFileSync(`public/data/replay-${d.slug.split('-')[0]}.json`, 'utf8'));
     for (const c of clips) {
       for (const k of ['truth', 'estimate', 'sd', 'simple', 'extra']) expect(c[k].length).toBe(c.t.length);
