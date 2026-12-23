@@ -12,5 +12,10 @@
 | 2026-12-15 | Flagship authorship | "I designed and wrote …" | "Independent engineering project developed with AI-assisted programming tools…" (wording agreed with Azlaan) | Azlaan's instruction |
 | 2026-12-15 | Flagship projects | Results without baselines | Each result names its baseline and is marked "Simulation" | `reproducibility.md` |
 | 2026-12-15 | Home figures | Certificate and repository counts | Three pipelines, one ECG prototype, months at EPCL (computed), two research outputs | Evidence on the linked pages |
+| 2026-12-23 | DC motor: motor constant 0.688 | "Measured the motor at 24 V and 1 A" (project page and PID lab) | Calculated from the data sheet | Report, "Mathematical Calculation": "Using the datasheet" |
+| 2026-12-23 | DC motor: step response | "Simulated closed-loop step response" | Simulated step response of controller and motor in series, without feedback | Report calls `step(G*C)`; the end value 9.68 is 6.667 × 1.4522 |
+| 2026-12-23 | DC motor: scope picture | "Measured angle on the Simulink scope" | Output of the simulated model, first 0.08 s | Report shows it as the output of the Simulink model, which holds transfer functions only |
+| 2026-12-23 | Patch antenna | "compared against the simulation" | Etched on FR4, all figures from the simulation, no measurement in the report | Report |
+| 2026-12-23 | Triage results | Fifth test set, version 2.0.0 | Sixth test set, version 2.1.0. The older results stay in the repository | `evaluation/results/holdout_6_first_score.json` |
 
 ECG and Holter terminology was not replaced: those pages are about cardiac signals and remain correct.

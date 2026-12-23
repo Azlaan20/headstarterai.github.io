@@ -1,6 +1,6 @@
 """Figures on the project pages that no project repository draws itself.
 
-    python scripts/make-figures.py confusion RESULTS_JSON       triage: evaluation/results/holdout_5_final.json
+    python scripts/make-figures.py confusion RESULTS_JSON       triage: evaluation/results/holdout_6_first_score.json
     python scripts/make-figures.py level OLD.npz NEW.npz        tank 2 in scenario H11, see below
 
 H11: Simulation(load()["H11"].config()).run() of industrial-process-validation, once at commit c708379 (first
@@ -35,7 +35,7 @@ def confusion(path):
     ax.set(xticks=range(4), yticks=range(4), xticklabels=[n.capitalize() for n in names], yticklabels=[n.capitalize() for n in names],
            xlabel='Assigned by the system', ylabel='Label', title=f'{m.sum()} new tickets, {np.trace(m)} assigned correctly')
     ax.tick_params(length=0); ax.spines[:].set_visible(False)
-    save(fig, 'industrial-ai-ops/confusion.webp', 'Synthetic tickets, fifth test set, scored once')
+    save(fig, 'industrial-ai-ops/confusion.webp', 'Synthetic tickets, sixth test set, scored once')
 
 
 def level(old, new):

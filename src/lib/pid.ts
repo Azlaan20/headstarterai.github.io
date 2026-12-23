@@ -1,6 +1,6 @@
 // PID position control of a DC motor, theta/V = K / (s (tau s + 1)).
-// K = 1/0.688 rad/(V s) uses the motor constant measured in the NUST control
-// project; tau is illustrative. Forward-Euler integration at DT, which is
+// K = 1/0.688 rad/(V s) uses the motor constant calculated from the data sheet
+// in the NUST control project; tau is illustrative. Forward-Euler integration at DT, which is
 // small (0.5 ms) compared with tau (80 ms) and the derivative filter (20 ms).
 export const MOTOR = { K: 1 / 0.688, TAU: 0.08, VMAX: 24, DT: 0.0005, TEND: 2, NF: 50 };
 

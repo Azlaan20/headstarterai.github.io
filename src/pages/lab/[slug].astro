@@ -145,7 +145,7 @@ const next = demos[(i + 1) % demos.length];
               <button type="button" class="pbtn" data-replay>Replay</button>
               <div class="tools"><button type="button" class="pbtn" data-reset>Reset</button><button type="button" class="pbtn" data-export>Download CSV</button></div>
               <div class="explain">
-                <p>The motor is modelled as θ/V = K / (s(τs + 1)). K uses the motor constant I measured in the NUST control project (0.688 V·s/rad); τ = 0.08 s is an illustrative value, not a measurement.</p>
+                <p>The motor is modelled as θ/V = K / (s(τs + 1)). K uses the motor constant that our team calculated from the data sheet in the NUST control project (0.688 V·s/rad); τ = 0.08 s is an illustrative value, not a measurement.</p>
                 <p>Because the motor already integrates speed into angle, a P controller alone has no steady-state error for a step. Turn the voltage limit off to see how unrealistic high gains become.</p>
               </div>
               <details class="eq"><summary>Model and equations</summary>
