@@ -157,6 +157,27 @@ const next = demos[(i + 1) % demos.length];
             </div>
           </>
         )}
+        {d.slug === 'radar-replay' && (
+          <>
+            <div class="stage"><canvas class="c-main still" data-plot aria-label="View from above in front of the radar: radar clusters as amber dots, tracks as numbered blue squares, camera labels as circles, missed ones in red"></canvas></div>
+            <div class="panel">
+              <Range name="pos" label="Position" min={0} max={1000} step={1} value={0} />
+              <button type="button" class="pbtn" data-pause>Play</button>
+              <dl class="stats">
+                <div><dt>Moving road users with a track</dt><dd data-stat="found">–</dd></div>
+                <div><dt>Tracks shown</dt><dd data-stat="tracks">–</dd></div>
+                <div><dt>Tracking accuracy (MOTA), this recording</dt><dd data-stat="mota">–</dd></div>
+                <div><dt>All twelve recordings</dt><dd data-stat="all">–</dd></div>
+              </dl>
+              <div class="explain">
+                <p>Amber dots: groups of radar detections. Blue squares: tracks with number and path. Circles: road users that a camera method found. White is moving and tracked, <strong>red is moving and missed</strong>, dashed is standing still, which this radar chain cannot see.</p>
+                <p>Raw data of a 77 GHz radar, run through the whole chain. The recording is a typical one: its score is closest to the total. Nothing was tuned on it. A blue square without a circle can be a false track, or a road user without a label.</p>
+                <p>Data: X. Gao et al., University of Washington, <a href="https://doi.org/10.21227/xm40-jx59">doi:10.21227/xm40-jx59</a>, CC BY 4.0, reduced to clusters, tracks and labels.</p>
+              </div>
+              <p class="explain">The numbers were calculated in advance with the <a href={`https://github.com/Azlaan20/${rel.slug}`}>project code</a>. This page only draws them.</p>
+            </div>
+          </>
+        )}
         {(d.slug === 'battery-replay' || d.slug === 'vehicle-replay') && (
           <>
             <div class="stage stack">
@@ -209,6 +230,7 @@ const next = demos[(i + 1) % demos.length];
     'pid-motor': () => import('../../scripts/lab/pid'),
     'battery-replay': () => import('../../scripts/lab/replay'),
     'vehicle-replay': () => import('../../scripts/lab/replay'),
+    'radar-replay': () => import('../../scripts/lab/radar-replay'),
   };
   loaders[el.dataset.demo!]?.().then((m) => m.mount(el)).catch((e) => console.error(e));
 </script>
@@ -223,6 +245,7 @@ const next = demos[(i + 1) % demos.length];
   .stage { background: var(--graphite-2); border: 1px solid var(--line-dark); border-radius: var(--radius-m); overflow: hidden; }
   .stage canvas { width: 100%; display: block; }
   .c-main { height: min(68vh, 620px); touch-action: none; cursor: crosshair; }
+  .c-main.still { touch-action: auto; cursor: default; }
   .stack { display: grid; gap: 1px; background: var(--line-dark); }
   .stack canvas { background: var(--graphite-2); }
   .c-map { height: min(52vh, 460px); }

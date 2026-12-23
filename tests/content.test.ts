@@ -121,10 +121,19 @@ it('identifies the live Clerk configuration and keeps the demo disclaimer', () =
   expect(app.summary).toContain('Clerk production authentication');
   expect(app.summary).toContain('Use sample notes only');
 });
+it('replays the radar recording that the tracking score belongs to', () => {
+  const r = JSON.parse(readFileSync('public/data/replay-radar.json', 'utf8'));
+  expect([r.recording, r.mota, r.mota_all, r.frames.length]).toEqual(['2019_04_30_pcms001', 0.636, 0.618, 449]);
+  expect(r.source).toMatch(/CC BY 4\.0/);
+  // a label counts as found only if a track lies within the gate
+  for (const f of r.frames) for (const [, x, y, , found] of f.labels) if (found) {
+    expect(Math.min(...f.tracks.map((t: number[]) => Math.hypot(t[1] - x, t[2] - y)))).toBeLessThanOrEqual(r.gate_m + 0.02);
+  }
+});
 it('labels recorded replays and names the source of their data', () => {
   const recorded = demos.filter(d => 'recorded' in d);
-  expect(recorded.map(d => d.slug)).toEqual(['battery-replay', 'vehicle-replay']);
-  for (const d of recorded) {
+  expect(recorded.map(d => d.slug)).toEqual(['battery-replay', 'vehicle-replay', 'radar-replay']);
+  for (const d of recorded.filter(d => d.slug !== 'radar-replay')) {
     const { clips } = JSON.parse(readFileSync(`public/data/replay-${d.slug.split('-')[0]}.json`, 'utf8'));
     for (const c of clips) {
       for (const k of ['truth', 'estimate', 'sd', 'simple', 'extra']) expect(c[k].length).toBe(c.t.length);

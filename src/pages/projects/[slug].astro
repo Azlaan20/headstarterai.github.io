@@ -14,7 +14,7 @@ const idx = projects.indexOf(p);
 const prev = projects[(idx - 1 + projects.length) % projects.length];
 const next = projects[(idx + 1) % projects.length];
 const related = projects.filter((x) => x !== p && x.categories.some((c) => p.categories.includes(c))).slice(0, 3);
-const demo = demos.find((d) => d.related === p.slug);
+const lab = demos.filter((d) => d.related === p.slug).sort((a, b) => Number('recorded' in b) - Number('recorded' in a));
 const img = (src: string) => u(`media/projects/${p.slug}/${src}`);
 const href = (h: string) => (h.startsWith('documents/') ? file(h) : h);
 const level = p.evidence.startsWith('Code') || p.evidence.startsWith('Live') ? 'code' : p.evidence.startsWith('Report') || p.evidence.startsWith('Final') ? 'report' : 'desc';
@@ -108,13 +108,13 @@ const ld = {
         )}
       </div>
       <aside class="side">
-        {demo && (
+        {lab.map((demo) => (
           <a class="demo" href={u(`lab/${demo.slug}/`)}>
-            <span class="d-k">Try it in the lab</span>
+            <span class="d-k">{'recorded' in demo ? 'Replay in the lab' : 'Try it in the lab'}</span>
             <span class="d-t">{demo.title}</span>
             <span class="d-s">{demo.short}</span>
           </a>
-        )}
+        ))}
       </aside>
     </div>
   </article>
@@ -184,13 +184,13 @@ const ld = {
   .steps li { padding-left: 0.4em; margin-bottom: 0.7em; }
   .steps li::marker { color: var(--cobalt-ink); font-weight: 700; }
   .note { margin-top: 0.8rem; }
-  .side { position: relative; }
-  .demo { position: sticky; top: 6rem; display: grid; gap: 0.4rem; padding: 1.2rem; border-radius: var(--radius-m); background: var(--graphite); color: var(--platinum); text-decoration: none; }
+  .side { position: sticky; top: 6rem; display: grid; gap: 1rem; align-self: start; }
+  .demo { display: grid; gap: 0.4rem; padding: 1.2rem; border-radius: var(--radius-m); background: var(--graphite); color: var(--platinum); text-decoration: none; }
   .d-k { color: var(--amber); font-size: var(--step--1); }
   .d-t { font-weight: 700; font-size: var(--step-1); color: var(--white); }
   .d-s { color: var(--muted-dark); font-size: var(--step--1); }
   .demo:hover .d-t { text-decoration: underline; text-decoration-color: var(--amber); }
-  @media (max-width: 900px) { .body { grid-template-columns: 1fr; } .demo { position: static; } }
+  @media (max-width: 900px) { .body { grid-template-columns: 1fr; } .side { position: static; } }
   .gal-h { font-size: var(--step-2); margin-bottom: 1.4rem; }
   .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
   .gallery img { aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
