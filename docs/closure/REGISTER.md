@@ -1,5 +1,7 @@
 # Closure register
 
+Every criterion that was missed or added in the work packages WP00 to WP08, with its first and its latest result. Criteria that belong together share a row. The same content is in [register.json](register.json).
+
 > **State of 22 December 2026, kept as it was.** A second check on 23 December changed several entries:
 >
 > | Entry | Then | Now |
@@ -18,8 +20,6 @@
 > | NOISE | FAIL | level with the simple detector, not better. 9 of 10 limits met on 78 new recordings |
 >
 > The current results are in the repositories.
-
-Every criterion that was missed or added in the work packages WP00 to WP08, with its first and its latest result. Criteria that belong together share a row. The same content is in [register.json](register.json).
 
 - **CLOSED — VERIFIED:** met, with evidence that can be repeated. This covers software and simulation unless the row names recordings.
 - **PARTIAL — REVIEW REQUIRED:** built, but not shown on unseen data or not checked by a person.
