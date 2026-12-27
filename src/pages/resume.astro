@@ -6,8 +6,20 @@ import { education, research, honours, tests } from '../data/content';
 import { projects } from '../data/projects';
 import { u, range } from '../lib/util';
 const shown = roles.filter((r) => r.kind !== 'training' && r.id !== 'filder');
-const training = roles.filter((r) => r.kind === 'training');
-const top = ['holter-monitor', 'fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation', 'dc-motor-pid'].map((s) => projects.find((p) => p.slug === s)!);
+// One result per project, worded like the PDF. The case studies hold all results, also the missed limits.
+const lines: Record<string, string> = {
+  'embedded-dsp-engine': 'Error below 0.005 % against SciPy for 500 random filters, about 380 instructions per sample in fixed point on an emulated Cortex-M4F. No timing on real hardware yet.',
+  'line-follower-firmware': 'All 1,400 fault-free simulated tracks completed. Version 1.0 met 22 of 23 limits, version 1.1 all 23. Run on an emulated ATmega328P, not yet on a robot.',
+  'fmcw-radar-pipeline': 'Finds 92 % of moving objects within 2 m on twelve public recordings. Tracking score (MOTA) 0.618, limit 0.60, after a first test had missed it with 0.598.',
+  'vehicle-state-estimation': 'All limits met in simulation. On six real race-car drives the sideslip error was 0.58° without satellite positioning, so the target of 0.30° was missed.',
+  'battery-soc-estimation': 'Mean error on two real cells not seen before: 1.09 percentage points (all 9 limits met) and 1.24 on a harder cell (7 of 9 met). Weakest in the cold.',
+  'ecg-signal-validation': '99.9 % of 53,617 annotated beats found in public recordings. In strong noise a simple detector is as good or better. Not a medical device.',
+  'industrial-process-validation': '28 of 28 limits met and 99.6 % of 672 injected faults found in simulation. No advantage over simple limits on recordings of a real water rig.',
+  'industrial-ai-ops': 'Macro-F1 0.878 on 103 new synthetic reports, keyword search reaches 0.383. All 24 safety cases escalated.',
+  'hand-gestures': 'On public videos of 16 people not seen before, 91 % of single frames were right and 77 % after smoothing. Continues 2025 coursework with Adnan Sami.',
+};
+const own = Object.keys(lines).map((s) => projects.find((p) => p.slug === s)!);
+const team = ['holter-monitor', 'dc-motor-pid', 'buck-converter', 'patch-antenna'].map((s) => projects.find((p) => p.slug === s)!);
 ---
 <Base title="Résumé" description="Résumé of Azlaan Ranjha, M.Sc. Electrical Engineering student at the University of Stuttgart: experience, projects, education and skills." current="">
   <div class="wrap tools no-print">
@@ -48,15 +60,25 @@ const top = ['holter-monitor', 'fmcw-radar-pipeline', 'vehicle-state-estimation'
           <ul>{r.points.slice(0, 3).map((p) => <li>{p}</li>)}</ul>
         </div>
       ))}
-      <p class="i-small"><strong>Project-based internships (2023):</strong> {training.map((t) => `${t.org} (${t.discipline[0] ?? t.title})`).join(', ')}.</p>
     </section>
 
     <section>
-      <h2>Selected projects</h2>
-      {top.map((p) => (
+      <h2>Independent projects, 2026</h2>
+      <p class="i-small">Own projects, developed with AI-assisted programming tools and not independently reviewed.</p>
+      {own.map((p) => (
         <div class="item">
-          <p class="i-head"><b><strong>{p.title}</strong></b><span>{p.year}</span></p>
-          <p class="i-text">{p.short}{p.validation === 'Simulation only' && p.results ? ((r) => ` In simulation: ${r.value}, ${r.label}.`)(p.results.find((x) => x.value.includes('→')) ?? p.results[1]) : p.validation === 'Simulation and public recordings' && p.results ? ` On public recordings: ${p.results[0].value}, ${p.results[0].label}.` : ''}</p>
+          <p class="i-head"><b><strong><a href={u(`projects/${p.slug}/`)}>{p.title}</a></strong></b><span>{p.validation ?? 'Synthetic data'}</span></p>
+          <p class="i-text">{lines[p.slug]}</p>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h2>University team projects</h2>
+      {team.map((p) => (
+        <div class="item">
+          <p class="i-head"><b><strong><a href={u(`projects/${p.slug}/`)}>{p.title}</a></strong></b><span>{p.year}</span></p>
+          <p class="i-text">{p.short}</p>
         </div>
       ))}
     </section>
@@ -82,8 +104,9 @@ const top = ['holter-monitor', 'fmcw-radar-pipeline', 'vehicle-state-estimation'
       <div>
         <h2>Skills</h2>
         <ul class="tight">
-          <li><strong>Methods:</strong> Kalman, EKF and UKF filtering, CFAR and FFT processing, filter design, PID and root locus</li>
-          <li><strong>Software:</strong> Python (NumPy, SciPy, pytest), MATLAB and Simulink, C++, ROS 2, Git, Linux, Docker</li>
+          <li><strong>Methods:</strong> FIR/IIR filter design, FFT, Kalman filters (EKF, UKF), CFAR, PID and root locus</li>
+          <li><strong>Software:</strong> Python (NumPy, SciPy, pytest), MATLAB and Simulink, C/C++, ROS 2, CMake, Git and GitHub Actions, Linux, Docker basics</li>
+          <li><strong>Embedded and automation:</strong> fixed-point arithmetic, processor emulation, ABB 800xA, PLC and SCADA basics, Structured Text, Modbus TCP</li>
           <li><strong>Hardware:</strong> ESP32, Arduino, PIC18, Proteus, HFSS, breadboard and PCB prototyping</li>
           <li><strong>Languages:</strong> English (IELTS 8.0), German (A1), Urdu and Punjabi (native)</li>
           <li><strong>Tests:</strong> {tests.map((t) => `${t.name} ${t.result.split(' ')[0]}`).join(', ')}</li>

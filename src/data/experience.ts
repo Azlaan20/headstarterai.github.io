@@ -56,7 +56,7 @@ export const roles: Role[] = [
     orgShort: 'University of Stuttgart',
     unit: 'Faculty 5, “Moderne E-Technik” outreach project',
     start: '2026-09',
-    end: null,
+    end: '2026-12',
     place: 'Stuttgart, Germany',
     mode: 'Part-time',
     kind: 'other',

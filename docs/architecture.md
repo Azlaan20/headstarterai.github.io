@@ -44,7 +44,8 @@ github.json ───┼─> Astro pages ─> dist/*.html ─> GitHub Pages
 public/media ──┘        │
                         └─ islands: hero.ts (three), lab/*.ts, filter scripts
 scripts/fetch-github.mjs ─(weekly, GITHUB_TOKEN; validated, atomic write; keeps the last snapshot on failure)─> src/data/github.json
-scripts/make-assets.py ─(after build)─> public/media/site/og.jpg, public/documents/Azlaan_Ranjha_CV.pdf
+scripts/make-assets.py ─(after build)─> public/media/site/og.jpg
+LaTeX source (kept outside the repo) ─────> public/documents/Azlaan_Ranjha_CV.pdf
 ```
 
 ## Security headers
