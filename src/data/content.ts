@@ -197,6 +197,7 @@ export const expertise = [
     skills: ['FFT-based spectral analysis', 'FIR and IIR filter design', 'CFAR detection', 'Range-Doppler processing', 'Adaptive and statistical signal processing (M.Sc.)'],
     evidence: [
       { label: 'FMCW radar pipeline', href: 'projects/fmcw-radar-pipeline/' },
+      { label: 'Filter library in C++', href: 'projects/embedded-dsp-engine/' },
       { label: 'EEG filtering', href: 'projects/eeg-filtering/' },
       { label: 'Graphic equalizer', href: 'projects/graphic-equalizer/' },
     ],

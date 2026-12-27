@@ -1,3 +1,12 @@
+// Demos that live with their own project, outside of this site.
+export const external = [
+  { title: 'Line follower with faults', short: 'Drive a simulated robot with the real control code. Break a sensor, push it off the line or cut the line.', href: 'https://azlaan20.github.io/line-follower-firmware/', related: 'line-follower-firmware' },
+  { title: 'Filters for microcontrollers', short: 'Filter a public EEG recording in float and fixed point, and see where textbook forms fail.', href: 'https://azlaan20.github.io/embedded-dsp-engine/', related: 'embedded-dsp-engine' },
+  { title: 'ECG replay', short: 'Follow a beat detector through public recordings with noise and gaps. Not for diagnosis.', href: 'https://azlaan20.github.io/ecg-signal-validation/', related: 'ecg-signal-validation' },
+  { title: 'Process control runs', short: 'Replay recorded simulations of a tank process with faults and alarms.', href: 'https://azlaan20.github.io/industrial-process-validation/', related: 'industrial-process-validation' },
+  { title: 'Incident triage', short: 'See how a report becomes a cited proposal that a person approves. Synthetic data.', href: 'https://azlaan20.github.io/industrial-ai-ops-validation/', related: 'industrial-ai-ops' },
+] as const;
+
 // Interactive demos. Four are educational simulations written for this site. Those with `recorded`
 // replay runs on public recordings, calculated in advance by scripts/replay_*.py.
 export const demos = [

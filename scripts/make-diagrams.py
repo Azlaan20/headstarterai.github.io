@@ -178,7 +178,24 @@ def ecg():
     return page('ECG: from samples to beats', b)
 
 
-DIAGRAMS = {'ecg-signal-validation': ecg, 'holter-monitor': holter, 'buck-converter': buck, 'risc-fpga': risc, 'pic18-embedded-system': pic, 'line-follower': follower,
+def dsp():
+    b = box(560, 200, 480, 150, 'lib/edsp', ['one set of C++ files:', 'filters, stream, spectrum'], AMBER)
+    for i, (t, l) in enumerate((('Tests', ['37 cases, with checks', 'for overflow']), ('Comparison', ['with SciPy in', 'double precision']), ('Cortex-M4F', ['emulated, instructions', 'are counted']), ('Browser', ['WebAssembly,', 'the public demo']))):
+        x = 70 + i * 385
+        b += line((800, 350), (800, 450), (x + 152, 450), (x + 152, 535), arrow=True) + box(x, 540, 305, 170, t, l, COBALT if i != 1 else INK)
+    b += text(800, 790, 'Tests, chip and browser use the same bits.', 26, COBALT, 700) + text(800, 830, 'SciPy designs its filters itself, no coefficient is shared.', 24, INK2)
+    return page('Filter library: one source, four places', b)
+
+def firmware():
+    b = box(70, 420, 260, 150, 'Wait', ['for the line']) + line((330, 495), (455, 495), arrow=True) + box(460, 420, 300, 150, 'Follow', ['steer every 5 ms'], COBALT)
+    b += box(960, 190, 330, 150, 'Junction', ['take the planned way'], COBALT) + line((700, 420), (700, 235), (955, 235), color=COBALT, arrow=True) + line((960, 305), (740, 305), (740, 415), color=COBALT, arrow=True)
+    b += box(960, 420, 330, 150, 'Search', ['turn to where the', 'line was last seen'], COBALT) + line((760, 465), (955, 465), arrow=True) + line((960, 535), (765, 535), arrow=True) + text(857, 450, 'line lost', 22, INK2) + text(857, 570, 'found', 22, INK2)
+    b += box(560, 720, 630, 150, 'Stop', ['motors off: end of the line, no sensor data,', 'too many searches, main loop too late'], AMBER) + line((610, 570), (610, 715), color=AMBER, arrow=True) + line((1125, 570), (1125, 715), color=AMBER, arrow=True)
+    b += text(200, 640, 'A hardware watchdog', 23, INK2) + text(200, 672, 'restarts a hung program', 23, INK2) + text(200, 704, 'with the motors off', 23, INK2)
+    return page('Line follower firmware: states of the robot', b)
+
+
+DIAGRAMS = {'embedded-dsp-engine': dsp, 'line-follower-firmware': firmware, 'ecg-signal-validation': ecg, 'holter-monitor': holter, 'buck-converter': buck, 'risc-fpga': risc, 'pic18-embedded-system': pic, 'line-follower': follower,
             'battery-soc-estimation': battery, 'industrial-process-validation': states, 'industrial-ai-ops': approval}
 
 

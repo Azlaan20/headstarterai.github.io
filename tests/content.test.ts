@@ -5,7 +5,7 @@ import { roles } from '../src/data/experience';
 import { research, reports, credentials, journey, places } from '../src/data/content';
 import { pathways } from '../src/data/pathways';
 import { profile } from '../src/data/profile';
-import { demos } from '../src/data/lab';
+import { demos, external } from '../src/data/lab';
 
 const ym = /^\d{4}-(0[1-9]|1[0-2])$/;
 const all = JSON.stringify({ projects, roles, research, profile });
@@ -81,6 +81,18 @@ describe('content consistency', () => {
   it('shows the missed limits of the flagship projects', () => {
     ['fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation'].forEach((s) =>
       expect(JSON.stringify(projects.find((p) => p.slug === s)!.results), s).toMatch(/missed/));
+  });
+  it('shows the limits of the embedded projects: nothing ran on real hardware, and one limit was missed', () => {
+    const [line, dsp] = ['line-follower-firmware', 'embedded-dsp-engine'].map((s) => projects.find((p) => p.slug === s)!);
+    expect(JSON.stringify(line.results)).toMatch(/Missed/);
+    expect(line.team).toBeUndefined();
+    expect(line.contribution).toMatch(/Laiba Jabbar and Muneeb Arshad/);
+    [line, dsp].forEach((p) => {
+      expect(p.contribution).toMatch(/AI-assisted programming tools/);
+      expect(p.limitations![0]).toMatch(/emulated/);
+      expect(p.results!.some((r) => r.kind === 'Measured')).toBe(false);
+    });
+    external.forEach((d) => expect(projects.some((p) => p.slug === d.related && p.links!.some((l) => l.href === d.href)), d.href).toBe(true));
   });
   it('keeps the preprint separate from the Holter prototype results', () => {
     const holter = projects.find((p) => p.slug === 'holter-monitor')!;
