@@ -804,6 +804,9 @@ export const projects: Project[] = [
       'Closed the loop in hardware with a PID on an Arduino Uno that drives the motor by PWM through an H-bridge.',
     ],
     pipeline: ['Set-point', 'PID', 'PWM (Arduino)', 'H-bridge', 'DC motor', 'Encoder'],
+    limitations: [
+      'The step responses shown here are simulated. The page has no measured response of the closed loop.',
+    ],
     links: [{ label: 'Project report (PDF)', href: 'documents/LCS_Project_Report.pdf' }],
     media: [
       { src: 'hardware.webp', alt: 'Arduino Uno, motor driver board and geared DC motor wired on a bench', caption: 'Test bench: Arduino Uno, H-bridge and encoder motor.', kind: 'photo' },
@@ -830,6 +833,10 @@ export const projects: Project[] = [
     team: 'Three-person team with Bilal Younas Chaudhary and Rana Abdullah Azhar.',
     contribution: 'Shared filter design and analysis; co-author of the report.',
     pipeline: ['Raw EEG, 500 Hz', 'Welch PSD', 'IIR notch', 'Band-pass bank', 'δ θ α σ β'],
+    limitations: [
+      'The filters run forwards and backwards over the whole recording. This works only afterwards, not on a live signal.',
+      'The effect was judged from spectra, without an error figure.',
+    ],
     links: [
       { label: 'Source code', href: GH + 'DSP_Semester_Project' },
       { label: 'Project report (PDF)', href: 'documents/DSP_Project_Report.pdf' },
@@ -891,6 +898,9 @@ export const projects: Project[] = [
     team: 'Three-student transmitter sub-group.',
     contribution: 'Shared design, build and testing; co-author of the report.',
     pipeline: ['Microphone', 'Transistor stage', 'LC tank (air coil, trimmer)', 'FM carrier 88–108 MHz', 'Antenna'],
+    limitations: [
+      'A breadboard circuit for a course, checked in the lab and not made for permanent use.',
+    ],
     links: [{ label: 'Project report (PDF)', href: 'documents/CS_Project_Report.pdf' }],
     media: [
       { src: 'hardware.webp', alt: 'Breadboard FM transmitter next to a phone tuned to an FM station', caption: 'Breadboard transmitter during testing.', kind: 'photo' },
@@ -943,6 +953,10 @@ export const projects: Project[] = [
     team: 'Course team.',
     contribution: 'Shared stage design, simulation and build; co-author of the report.',
     pipeline: ['Condenser mic', 'Pre-amp stage 1', 'Stage 2', 'Stage 3', 'Class AB output', '8 Ω speaker'],
+    limitations: [
+      'The frequency response shown here is simulated.',
+      'A breadboard build for a course, no finished product.',
+    ],
     links: [{ label: 'Project report (PDF)', href: 'documents/ECD_Project_Report.pdf' }],
     media: [
       { src: 'hardware.webp', alt: 'Breadboard with transistors, capacitors, potentiometers and a heat sink', caption: 'Breadboard build with heat-sunk output stage.', kind: 'photo' },
@@ -968,6 +982,9 @@ export const projects: Project[] = [
     team: 'Course team.',
     contribution: 'Shared sensing, firmware and testing; co-author of the report.',
     pipeline: ['3 Li-ion cells', 'Voltage / current sensing', 'Arduino', 'Relay balancing', 'Protection cut-off', 'LCD'],
+    limitations: [
+      'A breadboard prototype for a course. It is no certified protection for a battery.',
+    ],
     links: [{ label: 'Project report (PDF)', href: 'documents/I&M Project Report.pdf' }],
     media: [
       { src: 'hardware.webp', alt: 'Breadboard BMS prototype with relay module, Arduino and LCD', caption: 'Working prototype with relay bank and LCD.', kind: 'photo' },
@@ -1034,12 +1051,16 @@ export const projects: Project[] = [
     team: 'With Laiba Jabbar and Muneeb Arshad.',
     contribution: 'Shared build and firmware.',
     pipeline: ['IR array', 'Error from line', 'Steering control', 'Motor driver'],
+    limitations: [
+      'The route and the waiting times are fixed in the code, one sketch per track.',
+      'The program has no stop: if the line ends, the robot drives on. The new firmware from 2026 changes both.',
+    ],
     links: [
-      { label: 'Source code and videos', href: GH + 'Arduino_Self_Driving_Car' },
+      { label: 'Source code', href: GH + 'Arduino_Self_Driving_Car' },
       { label: 'New firmware from 2026', href: GH + 'line-follower-firmware' },
     ],
     media: [
-      { src: 'diagram.webp', alt: 'Three positions of a robot on a line and the wheel speeds that follow, with the signal chain below', caption: 'How the robot steers. Drawn for this page. The videos of the real robot are in the repository.', kind: 'diagram' },
+      { src: 'diagram.webp', alt: 'Three positions of a robot on a line and the wheel speeds that follow, with the signal chain below', caption: 'How the robot steers. Drawn for this page. Two videos of the real robot can be shown on request.', kind: 'diagram' },
     ],
     cover: 'diagram.webp',
     evidence: 'Code',
