@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { demos } from '../../data/lab';
+import { demos, external } from '../../data/lab';
 import { projects } from '../../data/projects';
 import { u } from '../../lib/util';
 ---
 <Base title="Engineering lab" description="Interactive browser demos by Azlaan Ranjha: Kalman tracking, FMCW radar, biosignal filters, PID control, and replays of battery and race-car recordings." theme="dark" current="lab/">
-  <PageHead dark title="Engineering lab" lede="Four small simulations that show the ideas behind my projects, and two replays of public recordings. Everything runs in your browser." crumbs={[{ href: 'lab/', label: 'Lab' }]} />
+  <PageHead dark title="Engineering lab" lede="Four small simulations that show the ideas behind my projects, three replays of public recordings, and links to five larger demos. Everything runs in your browser." crumbs={[{ href: 'lab/', label: 'Lab' }]} />
   <section class="band labs-sec">
     <div class="wrap">
       <ol class="labs">
@@ -25,6 +25,18 @@ import { u } from '../../lib/util';
         })}
       </ol>
       <p class="note">The first four are educational simulations written for this site, not a source of results. Where a parameter comes from one of my projects, the demo says so; everything else uses standard textbook values. The three replays show results on public recordings that were calculated in advance.</p>
+      <h2 class="more-h">Demos in the project repositories</h2>
+      <ul class="labs">
+        {external.map((d) => (
+          <li>
+            <a href={d.href}>
+              <span class="t">{d.title}</span>
+              <span class="s">{d.short}</span>
+              <span class="r">Related project: {projects.find((p) => p.slug === d.related)!.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
@@ -32,8 +44,10 @@ import { u } from '../../lib/util';
   .labs-sec { padding: 0 0 clamp(4rem, 8vw, 6rem); }
   .labs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1px; background: var(--line-dark); border: 1px solid var(--line-dark); border-radius: var(--radius-m); overflow: hidden; }
   .labs li { margin: 0; background: var(--graphite); }
+  .labs li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .labs a { display: grid; gap: 0.55rem; padding: 2rem; height: 100%; text-decoration: none; transition: background-color 0.2s; }
   .labs a:hover { background: var(--graphite-2); }
+  .more-h { color: var(--white); font-size: var(--step-2); margin: 3.5rem 0 1.2rem; }
   .n { color: var(--amber); }
   .t { font-size: var(--step-2); font-weight: 700; color: var(--white); letter-spacing: -0.015em; line-height: 1.15; }
   .s { color: var(--platinum); }

@@ -15,7 +15,7 @@ export const pathways: Pathway[] = [
     slug: 'estimation',
     label: 'Signal processing and state estimation',
     blurb: 'Kalman filters, CFAR, FFT processing and filter design, tested against theory.',
-    projects: ['fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation', 'holter-monitor', 'eeg-filtering', 'graphic-equalizer'],
+    projects: ['fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation', 'embedded-dsp-engine', 'holter-monitor', 'eeg-filtering', 'graphic-equalizer'],
     roles: ['rennteam'],
   },
   {
@@ -29,14 +29,14 @@ export const pathways: Pathway[] = [
     slug: 'autonomy',
     label: 'Autonomous systems and robotics',
     blurb: 'Formula Student Driverless work, multi-target tracking and a competition robot.',
-    projects: ['fmcw-radar-pipeline', 'vehicle-state-estimation', 'line-follower', 'pose-estimation'],
+    projects: ['line-follower-firmware', 'fmcw-radar-pipeline', 'vehicle-state-estimation', 'line-follower', 'pose-estimation'],
     roles: ['rennteam'],
   },
   {
     slug: 'control',
     label: 'Control engineering',
     blurb: 'PID and root-locus design on real motors and converters.',
-    projects: ['dc-motor-pid', 'buck-converter', 'vehicle-state-estimation', 'line-follower'],
+    projects: ['line-follower-firmware', 'dc-motor-pid', 'buck-converter', 'vehicle-state-estimation', 'line-follower'],
     roles: [],
   },
   {
@@ -57,7 +57,7 @@ export const pathways: Pathway[] = [
     slug: 'scientific-software',
     label: 'Scientific Python and C++',
     blurb: 'Tested, reproducible Python packages with CI, and C++ for the race team.',
-    projects: ['fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation', 'holter-monitor'],
+    projects: ['fmcw-radar-pipeline', 'vehicle-state-estimation', 'battery-soc-estimation', 'embedded-dsp-engine', 'holter-monitor'],
     roles: ['rennteam', 'astar'],
   },
   {
@@ -70,8 +70,8 @@ export const pathways: Pathway[] = [
   {
     slug: 'embedded',
     label: 'Embedded systems',
-    blurb: 'ESP32, Arduino, PIC18 and FPGA work, from firmware to custom PCB.',
-    projects: ['holter-monitor', 'battery-management-system', 'pic18-embedded-system', 'risc-fpga', 'dc-motor-pid', 'line-follower'],
+    blurb: 'C++ firmware tested on emulated chips, and ESP32, Arduino, PIC18 and FPGA work up to a custom PCB.',
+    projects: ['line-follower-firmware', 'embedded-dsp-engine', 'holter-monitor', 'battery-management-system', 'pic18-embedded-system', 'risc-fpga', 'dc-motor-pid', 'line-follower'],
     roles: [],
   },
   {
