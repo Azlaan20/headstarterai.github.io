@@ -83,7 +83,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. False-alarm rate and detection probability are compared with the closed-form expressions.',
+    contribution: 'Own project. False-alarm rate and detection probability are compared with the closed-form expressions.',
     problem:
       'A radar data sheet lists resolution and range, but whether a detection chain actually meets them depends on the threshold logic, the MIMO timing and the tracker. The aim was to build each stage, then check it against theory instead of eyeballing plots.',
     approach: [
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. Both filters are compared with a second vehicle model of higher detail and with recorded race-car drives.',
+    contribution: 'Own project. Both filters are compared with a second vehicle model of higher detail and with recorded race-car drives.',
     problem:
       'Sideslip angle decides how close a car is to its grip limit, but no affordable sensor measures it. It has to be estimated, and the estimate breaks when the road friction changes and the model does not know.',
     approach: [
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. The cell model is identified from pulse tests and then used on drive cycles it has not seen.',
+    contribution: 'Own project. The cell model is identified from pulse tests and then used on drive cycles it has not seen.',
     problem:
       'State of charge cannot be measured directly. Counting current drifts, and a model-based filter is only as good as its parameters, which change as the cell ages.',
     approach: [
@@ -280,7 +280,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'I provided the brief, the safety limits and the starter project. Built with AI-assisted programming tools. An outside review of code and labels is still missing.',
+    contribution: 'I provided the brief, the safety limits and the starter project. An outside review of code and labels is still missing.',
     problem:
       'A wrong answer about a protective device can injure someone, so a language model alone must not decide. The aim was a system in which the model sorts and finds evidence, plain code sets the limits, and a person decides.',
     approach: [
@@ -337,7 +337,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Own project, built with AI-assisted programming tools. An outside review is still missing.',
+    contribution: 'Own project. An outside review is still missing.',
     problem:
       'A good controller hides faults. It holds the measured level at its setpoint, so a leak or a drifting sensor stays invisible until something overflows. Lost or old data are just as dangerous when the controller goes on using them.',
     approach: [
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Own project, built with AI-assisted programming tools. An outside review is still missing.',
+    contribution: 'Own project. An outside review is still missing.',
     problem:
       'A beat detector looks perfect on a clean signal. The hard parts are noise, gaps, tall T waves and irregular beats, and a program for a data stream cannot look into the future.',
     approach: [
@@ -461,7 +461,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Own project, built with AI-assisted programming tools. An outside review is still missing.',
+    contribution: 'Own project. An outside review is still missing.',
     problem:
       'A filter that works in MATLAB can fail on a microcontroller. With a corner far below the sample rate, the rounding of its coefficients in 32-bit float is enough to make it unstable.',
     approach: [
@@ -517,7 +517,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Own project, built with AI-assisted programming tools. The robot itself was built in 2023 with Laiba Jabbar and Muneeb Arshad.',
+    contribution: 'Own project. The robot itself was built in 2023 with Laiba Jabbar and Muneeb Arshad.',
     problem:
       'The sketch from 2023 has its route and its waiting times written into the code. When the line ends or a sensor breaks, the robot drives on.',
     approach: [
@@ -573,7 +573,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'My extension from December 2026, built with AI-assisted programming tools. The 2025 coursework in the same repository is joint work with Adnan Sami. The landmark and depth models are ready-made models by others.',
+    contribution: 'Extension from December 2026. The 2025 coursework in the same repository is joint work with Adnan Sami. The landmark and depth models are ready-made models by others.',
     problem:
       'A gesture demo works for the person who built it. The question is how often it is right for other people, in the dark or with a partly covered hand, and how to stop the output from flickering.',
     approach: [

@@ -111,9 +111,10 @@ describe('content consistency', () => {
     expect(readdirSync('public/media/projects/holter-monitor')).toEqual(['diagram.webp']);
     expect(JSON.stringify(holter)).not.toMatch(/gold medal|my focus/i);
   });
-  it('describes flagship authorship with the agreed AI-assistance wording', () => {
+  it('states AI-assisted development once, on the CV page, and claims no solo authorship', () => {
+    expect(readFileSync('src/pages/resume.astro', 'utf8').match(/AI-assisted programming tools/g)).toHaveLength(1);
     projects.filter((p) => p.flagship).forEach((p) => {
-      expect(p.contribution).toMatch(/^Independent engineering project developed with AI-assisted programming tools\./);
+      expect(p.contribution).toMatch(/^Own project\./);
       expect(p.contribution).not.toMatch(/I designed and wrote/);
     });
   });
