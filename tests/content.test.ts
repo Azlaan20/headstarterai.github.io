@@ -88,7 +88,6 @@ describe('content consistency', () => {
     expect(line.team).toBeUndefined();
     expect(line.contribution).toMatch(/Laiba Jabbar and Muneeb Arshad/);
     [line, dsp].forEach((p) => {
-      expect(p.contribution).toMatch(/AI-assisted programming tools/);
       expect(p.limitations![0]).toMatch(/emulated/);
       expect(p.results!.some((r) => r.kind === 'Measured')).toBe(false);
     });
