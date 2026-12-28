@@ -9,7 +9,7 @@ export const profile = {
   availability: 'Looking for technical Werkstudent and HiWi positions in Stuttgart and the surrounding region, up to 20 hours a week, from January 2027.',
   availabilityShort: 'Werkstudent and HiWi roles in the Stuttgart region, up to 20 h/week, from January 2027',
   shortBio:
-    'I develop engineering systems that turn noisy measurements into reliable estimates and usable information: filters, estimators, detection chains, and the software and tests that check them.',
+    'I work on filters and estimators: software that gets position, charge level or a heartbeat out of noisy sensor data, and the tests that show where it fails.',
   links: {
     github: 'https://github.com/Azlaan20',
     linkedin: 'https://www.linkedin.com/in/azlaan-ranjha',

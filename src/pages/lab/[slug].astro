@@ -145,7 +145,7 @@ const next = demos[(i + 1) % demos.length];
               <button type="button" class="pbtn" data-replay>Replay</button>
               <div class="tools"><button type="button" class="pbtn" data-reset>Reset</button><button type="button" class="pbtn" data-export>Download CSV</button></div>
               <div class="explain">
-                <p>The motor is modelled as θ/V = K / (s(τs + 1)). K uses the motor constant that our team calculated from the data sheet in the NUST control project (0.688 V·s/rad); τ = 0.08 s is an illustrative value, not a measurement.</p>
+                <p>The motor is modelled as θ/V = K / (s(τs + 1)). K uses the motor constant that our team calculated from the data sheet in the NUST control project (0.688 V·s/rad); τ = 0.08 s is an example value.</p>
                 <p>Because the motor already integrates speed into angle, a P controller alone has no steady-state error for a step. Turn the voltage limit off to see how unrealistic high gains become.</p>
               </div>
               <details class="eq"><summary>Model and equations</summary>
@@ -197,7 +197,7 @@ const next = demos[(i + 1) % demos.length];
               {d.slug === 'battery-replay' ? (
                 <div class="explain">
                   <p>Current, voltage and temperature were measured on a Panasonic 18650PF cell. Sensor errors were added by calculation, and both methods start with a wrong charge of 70 % instead of 100 %. Counting never recovers from that. The filter corrects itself with the voltage.</p>
-                  <p>Shown are the held-out cycles with the smallest, the middle and the largest error. The last one, at -20 °C, is colder than the range of the main test (-10 to 25 °C). There the band is too narrow, and the truth leaves it at times. Errors count after the first 10 minutes. The reference is counted charge, not a direct measurement.</p>
+                  <p>Shown are the held-out cycles with the smallest, the middle and the largest error. The last one, at -20 °C, is colder than the range of the main test (-10 to 25 °C). There the band is too narrow, and the truth leaves it at times. Errors count after the first 10 minutes. The reference is counted charge, because the charge level cannot be measured directly.</p>
                   <p>Data: P. Kollmeyer, Panasonic 18650PF Li-ion Battery Data, <a href="https://doi.org/10.17632/wykht8y7tg.1">doi:10.17632/wykht8y7tg.1</a>, CC BY 4.0, reduced to 500 points per cycle.</p>
                 </div>
               ) : (
