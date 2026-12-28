@@ -68,31 +68,28 @@ def buck():
 
 
 def risc():
-    b = box(70, 210, 290, 170, 'Program memory', ['instructions only'], AMBER) + box(470, 210, 290, 170, 'Instruction decode', ['fetch, decode, execute'])
-    b += box(70, 560, 290, 130, 'Program counter', ['next address, jumps']) + line((215, 560), (215, 385), arrow=True) + line((360, 295), (465, 295), arrow=True)
-    b += line((615, 380), (615, 625), (365, 625), arrow=True) + text(630, 600, 'jumps', 22, INK2, 500, 'start')
-    b += box(880, 210, 270, 170, 'Register file', ['operands']) + line((760, 295), (875, 295), arrow=True)
-    b += '<path d="M1250 200 L1420 245 L1420 345 L1250 390 L1250 325 L1285 295 L1250 265 Z" fill="#fbfcfd" stroke="#2c4bd1" stroke-width="3"/>' + text(1355, 305, 'ALU', 30, COBALT, 700)
-    b += line((1150, 235), (1245, 235), arrow=True) + line((1150, 355), (1245, 355), arrow=True)
-    b += box(880, 560, 270, 130, 'Data memory', ['data only'], AMBER) + box(1250, 560, 270, 130, 'I/O ports', ['inputs and outputs'])
-    b += line((1420, 295), (1550, 295), (1550, 470), (1015, 470), (1015, 385), color=COBALT, arrow=True) + text(1290, 455, '16-bit result', 23, COBALT, 600)
-    b += line((1015, 470), (1015, 555), color=COBALT, arrow=True) + line((1385, 470), (1385, 555), color=COBALT, arrow=True)
-    b += text(795, 800, 'Harvard architecture: instructions and data have separate memories,', 26, INK2) + text(795, 838, 'so both can be read in the same clock cycle.', 26, INK2)
-    return page('16-bit RISC microcontroller: datapath', b)
+    b = box(70, 230, 330, 170, 'Program memory', ['from the assembler'], AMBER) + box(560, 200, 420, 230, 'PicoBlaze core', ['ready-made by Xilinx,', '8 bits, separate memories for', 'instructions and data'])
+    b += line((400, 290), (555, 290), arrow=True) + text(478, 270, 'instruction', 21, INK2) + line((560, 345), (405, 345), arrow=True) + text(482, 380, 'address', 21, INK2)
+    b += box(1160, 180, 340, 110, 'Counter output', ['8 bits'], COBALT) + box(1160, 340, 340, 110, 'Waveform output', ['8 bits'], COBALT)
+    b += line((980, 235), (1155, 235), color=COBALT, arrow=True) + line((980, 395), (1155, 395), color=COBALT, arrow=True)
+    b += box(560, 600, 420, 160, 'Interrupt logic', ['stores the event until', 'the core has answered'], AMBER) + line((770, 600), (770, 435), color=AMBER, arrow=True)
+    b += box(70, 600, 330, 160, 'Testbench', ['clock and interrupts,', 'also at random']) + line((400, 680), (555, 680), arrow=True)
+    b += text(1330, 660, 'Synthesised and simulated,', 26, INK2) + text(1330, 698, 'not run on a board', 26, INK2)
+    return page('PicoBlaze soft processor with interrupt test', b)
 
 
 def pic():
     b = ''
     for r in range(4):
-        for c in range(4): b += f'<rect x="{90 + 72 * c}" y="{300 + 72 * r}" width="58" height="58" rx="8" fill="{WHITE}" stroke="{AMBER}" stroke-width="3"/>' + text(119 + 72 * c, 338 + 72 * r, '123A456B789C*0#D'[4 * r + c], 26, AMBER, 600)
-    b += text(227, 270, 'Keypad', 28, AMBER, 700) + line((390, 440), (520, 440), arrow=True)
+        for c in range(3): b += f'<rect x="{90 + 72 * c}" y="{300 + 72 * r}" width="58" height="58" rx="8" fill="{WHITE}" stroke="{AMBER}" stroke-width="3"/>' + text(119 + 72 * c, 338 + 72 * r, '123456789*0#'[3 * r + c], 26, AMBER, 600)
+    b += text(192, 270, 'Keypad', 28, AMBER, 700) + line((310, 440), (520, 440), arrow=True)
     b += box(525, 330, 300, 220, 'PIC18F452', ['reads the keypad,', 'runs the selected mode'])
-    b += f'<rect x="1050" y="210" width="450" height="130" rx="8" fill="{WHITE}" stroke="{COBALT}" stroke-width="3"/>' + text(1275, 268, 'character display', 28, COBALT, 700) + text(1275, 306, 'menu, results, game board', 22, INK2)
+    b += f'<rect x="1050" y="210" width="450" height="130" rx="8" fill="{WHITE}" stroke="{COBALT}" stroke-width="3"/>' + text(1275, 268, 'character display', 28, COBALT, 700) + text(1275, 306, 'menu, PIN entry, winner', 22, INK2)
     b += line((825, 390), (930, 390), (930, 275), (1045, 275), arrow=True) + line((825, 490), (930, 490), (930, 560), (1045, 560), arrow=True)
-    b += box(1050, 490, 180, 140, 'PWM', ['pulses']) + line((1230, 560), (1315, 560), arrow=True) + box(1320, 490, 180, 140, 'Filter', ['smooth wave'], COBALT)
-    for i, (t, l) in enumerate((('Calculator', 'arithmetic'), ('Tic-Tac-Toe', 'two players'), ('Waveforms', 'PWM and filter'), ('PIN lock', 'four digits'))):
-        b += box(90 + 365 * i, 730, 315, 120, t, [l])
-    b += line((675, 550), (675, 680), dash='8 8') + line((247, 680), (1342, 680), dash='8 8') + ''.join(line((247 + 365 * i, 680), (247 + 365 * i, 725), arrow=True) for i in range(4)) + text(700, 625, 'four modes', 23, INK2, 500, 'start')
+    b += box(1050, 490, 180, 140, 'PWM', ['pulses']) + line((1230, 560), (1315, 560), arrow=True) + box(1320, 490, 180, 140, 'Filter', ['four RC stages'], COBALT)
+    for i, (t, l) in enumerate((('PIN lock', 'four digits, stays stored'), ('Tic-Tac-Toe', 'two players, nine LEDs'), ('Sine wave', '1 kHz, PWM and filters'))):
+        b += box(90 + 510 * i, 730, 390, 120, t, [l])
+    b += line((675, 550), (675, 680), dash='8 8') + line((285, 680), (1305, 680), dash='8 8') + ''.join(line((285 + 510 * i, 680), (285 + 510 * i, 725), arrow=True) for i in range(3)) + text(700, 625, 'three modes', 23, INK2, 500, 'start')
     return page('PIC18F452 multi-function system', b)
 
 
