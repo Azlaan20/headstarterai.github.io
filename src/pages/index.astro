@@ -25,7 +25,7 @@ const maxN = Math.max(...counts.map((x) => x.n));
 
 const epcl = roles.find((r) => r.id === 'epcl')!;
 const epclMonths = (Number(epcl.end!.slice(0, 4)) - Number(epcl.start.slice(0, 4))) * 12 + Number(epcl.end!.slice(5)) - Number(epcl.start.slice(5)) + 1;
-// Evidence, not volume: each figure points to something a reviewer can open.
+// Each figure links to the page behind it.
 const stats = [
   { value: String(flagship.length), label: 'estimation pipelines in Python with tests and CI, evaluated in simulation and on public recordings', href: 'projects/?focus=estimation' },
   { value: '1', label: 'ECG hardware prototype built, measured and documented by a four-person team', href: 'projects/holter-monitor/' },
@@ -58,7 +58,7 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
     <div class="wrap disc">
       <div>
         <h2 id="disc-h">Range of work</h2>
-        <p class="muted measure">Signal processing and estimation are where I am heading. The path there runs through circuits, machines, RF, embedded systems, a petrochemical plant and a biomedical prototype. Bar length is the number of projects in each area, so the weighting reflects the evidence, not a wish list.</p>
+        <p class="muted measure">I want to work in signal processing and estimation. Before that I built circuits, an antenna and an ECG monitor, and worked in a petrochemical plant. The bars count the projects in each area.</p>
         <a class="textlink" href={u('expertise/')}>How each skill was used</a>
       </div>
       <ul class="bars">
@@ -129,7 +129,7 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
     <div class="wrap">
       <div class="section-title">
         <h2 id="path-h">Browse by focus</h2>
-        <p>Each link opens only the projects and roles that contain evidence for that area.</p>
+        <p>Pick an area to see the projects and jobs that belong to it.</p>
       </div>
       <ul class="paths">
         {pathways.map((pw) => (
@@ -177,7 +177,7 @@ const langs = Object.entries(langTotals).sort((a, b) => b[1] - a[1]).slice(0, 5)
     <div class="wrap">
       <div class="section-title">
         <h2 id="res-h">Research</h2>
-        <p>One first-author preprint and a funded research attachment. Status is stated as it is: the preprint is not peer reviewed.</p>
+        <p>One first-author preprint and a funded research attachment. The preprint has not been peer reviewed.</p>
       </div>
       <div class="grid2">
         {research.map((r) => (

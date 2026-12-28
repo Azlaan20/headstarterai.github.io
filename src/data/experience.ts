@@ -61,7 +61,7 @@ export const roles: Role[] = [
     mode: 'Part-time',
     kind: 'other',
     discipline: ['Technical communication'],
-    summary: 'Engineering communication, not a research role: turning electrical engineering topics into short stories for prospective B.Sc. students.',
+    summary: 'I turn electrical engineering topics into short videos and podcasts for people who are thinking about a B.Sc.',
     points: [
       'Fixed-term contract from 15 October to 31 December 2026; preparatory work from September 2026.',
       'Write scripts, interview questions and short-form video concepts for the faculty’s outreach project.',

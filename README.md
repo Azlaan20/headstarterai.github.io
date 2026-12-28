@@ -4,9 +4,9 @@
 
 [![Deploy site](https://github.com/Azlaan20/headstarterai.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Azlaan20/headstarterai.github.io/actions/workflows/deploy.yml)
 
-I am an M.Sc. Electrical Engineering student at the University of Stuttgart, with interests in signal processing, state estimation, autonomous systems and scientific software. This repository contains the source of my professional portfolio and interactive engineering demonstrations.
+Source of my website. I study electrical engineering (M.Sc.) in Stuttgart and work on signal processing and state estimation.
 
-## Selected engineering work
+## Three of the projects
 
 | Project | Technical focus | Source |
 | --- | --- | --- |
@@ -14,15 +14,15 @@ I am an M.Sc. Electrical Engineering student at the University of Stuttgart, wit
 | Vehicle state and road-friction estimation | Nonlinear vehicle modelling, EKF/UKF, sensor fusion and uncertainty evaluation | [Repository](https://github.com/Azlaan20/vehicle-state-estimation) |
 | Li-ion battery SOC estimation | HPPC identification, equivalent-circuit modelling and adaptive EKF | [Repository](https://github.com/Azlaan20/battery-soc-estimation) |
 
-These independent projects are tested in simulation and offline on public recordings made by others. Their reported results describe the evaluated scenarios and recordings, not the performance of a radar, vehicle or battery system in use. See the individual repositories and portfolio case studies for methods, assumptions and limitations.
+All three are tested in simulation and on public recordings made by others. None has run in a real radar, car or battery system. Each repository says how it was tested and what it missed.
 
-The portfolio also covers hardware and coursework projects, professional experience, research, education and credentials. Project entries distinguish individual contributions, team work and the available supporting evidence.
+The site has 26 projects in total, including team projects in hardware from my bachelor's degree. Each page says who did what.
 
 ## About this website
 
-The site is a static, multi-page Astro application with structured TypeScript content, reusable layouts, a Three.js Kalman-filter hero and four educational browser simulations covering PID control, Kalman tracking, signal filtering and radar detection. It includes a GitHub repository explorer, searchable project catalogue and printable résumé.
+Static pages built with Astro. The moving curve on the home page is a real Kalman filter running in Three.js. The lab has four small simulations (PID, Kalman tracking, filters, radar) and replays of public recordings.
 
-The simulations illustrate engineering principles using synthetic data; they are not production control or estimation software.
+The simulations use made-up data and are meant for learning.
 
 ## Development
 

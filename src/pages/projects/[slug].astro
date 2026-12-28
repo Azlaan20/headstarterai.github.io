@@ -36,7 +36,7 @@ const ld = {
         <div>
           <ul class="tags">{p.categories.map((c) => <li>{c}</li>)}</ul>
           <h1>{p.title}</h1>
-          {p.validation && <p class:list={['vbadge', { sim: p.validation === 'Simulation only' }]}>{p.validation === 'Simulation only' ? 'Validated in simulation only, not on hardware or real data' : p.validation === 'Simulation and public recordings' ? 'Tested in simulation and offline on public recordings, not on own hardware' : p.validation === 'Hardware prototype' ? 'Built and measured as a bench prototype' : p.validation}</p>}
+          {p.validation && <p class:list={['vbadge', { sim: p.validation === 'Simulation only' }]}>{p.validation === 'Simulation only' ? 'Tested in simulation only' : p.validation === 'Simulation and public recordings' ? 'Tested in simulation and on public recordings, no hardware test' : p.validation === 'Hardware prototype' ? 'Built and measured as a bench prototype' : p.validation}</p>}
           <p class="lede">{p.summary}</p>
           {p.links && (
             <p class="plinks">
@@ -99,7 +99,7 @@ const ld = {
         )}
         {p.limitations && (
           <>
-            <h2>Limits and honest caveats</h2>
+            <h2>Limits</h2>
             <ul>{p.limitations.map((l) => <li>{l}</li>)}</ul>
           </>
         )}

@@ -83,7 +83,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. The implementation is supported by documented mathematical models, automated tests, reproducible experiments and comparisons against theoretical expectations.',
+    contribution: 'Independent engineering project developed with AI-assisted programming tools. False-alarm rate and detection probability are compared with the closed-form expressions.',
     problem:
       'A radar data sheet lists resolution and range, but whether a detection chain actually meets them depends on the threshold logic, the MIMO timing and the tracker. The aim was to build each stage, then check it against theory instead of eyeballing plots.',
     approach: [
@@ -101,7 +101,7 @@ export const projects: Project[] = [
       { value: '0.618', label: 'tracking accuracy (MOTA) on twelve new recordings, limit 0.60, so met. It varies a lot: 0.20 to 0.81 is the 95 % interval over recordings', kind: 'Public recordings' },
       { value: '0.92', label: 'recall of moving road users within 2 m on the same recordings (limit 0.80), with 0.44 unmatched clusters per frame', kind: 'Public recordings' },
       { value: '0.598', label: 'tracking accuracy in the first test: just below the limit of 0.60 set before, so missed. That result stays', kind: 'Public recordings' },
-      { value: '0.34 m, 2.9°', label: 'RMS difference in range and azimuth to the camera labels, which are not a survey', kind: 'Public recordings' },
+      { value: '0.34 m, 2.9°', label: 'RMS difference in range and azimuth to the camera labels', kind: 'Public recordings' },
       { value: '3 % → 100 %', label: 'of the time a simulated person who stops walking is still tracked, before and after the slow background. On recordings it reaches only 28 %', kind: 'Simulation' },
       { value: '14 ms', label: 'computing time per recorded frame on a laptop, longest 28 ms. The first version took 151 ms', kind: 'Public recordings' },
       { value: '0.005', label: 'largest gap between Monte Carlo CA-CFAR detection probability and the closed-form value', kind: 'Simulation' },
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       { value: '1.29 m vs 1.38 m', label: 'mean OSPA on the simulated urban scene: Doppler-aided EKF against a position-only Kalman filter', kind: 'Simulation' },
     ],
     limitations: [
-      'The reference for the recordings is a camera method, not a survey. An unmatched cluster can be a road user without a label.',
+      'The reference positions come from cameras, so they have errors of their own. An unmatched cluster can be a road user without a label.',
       'On the recordings, parked and waiting road users are mostly lost, because the chain removes static echoes. The slow background solves this in simulation but not on recordings, where it adds seven times more tracks without a label.',
       'Keeping the last position of a stopped object for 10 s was tested too and missed two of three limits: 11 % more tracks without a label and a tracking accuracy of 0.587. It is off.',
       'The computing time leaves out the sensor, the transfer and the pauses of an ordinary operating system, so it is no real-time claim.',
@@ -149,13 +149,13 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. The implementation is supported by documented mathematical models, automated tests, reproducible experiments and comparisons against theoretical expectations.',
+    contribution: 'Independent engineering project developed with AI-assisted programming tools. Both filters are compared with a second vehicle model of higher detail and with recorded race-car drives.',
     problem:
       'Sideslip angle decides how close a car is to its grip limit, but no affordable sensor measures it. It has to be estimated, and the estimate breaks when the road friction changes and the model does not know.',
     approach: [
       'Nonlinear single-track model with Pacejka tyres, simulated through a dry-to-wet transition with realistic accelerometer bias and roll.',
       'EKF and UKF with friction as a state. The friction update is frozen when the tyres are barely loaded, because then the measurements carry no information about it.',
-      'Tuned with Monte Carlo NEES so the filters report honest uncertainty, then stressed with a GNSS outage and ±20 % tyre-stiffness error.',
+      'Tuned with Monte Carlo NEES so the stated uncertainty matches the real error, then stressed with a GNSS outage and ±20 % tyre-stiffness error.',
       'Built a second truth model with another structure (two-track, combined slip, load transfer), so the filter no longer knows the shape of the truth.',
       'Replayed recorded drives with a GNSS/INS unit as reference. Splits and limits were committed before the held-out data were scored once.',
       'Told the filter that its vehicle data can be wrong (a Schmidt-Kalman filter), and scored it on a second car and a second track.',
@@ -180,7 +180,7 @@ export const projects: Project[] = [
       'All recordings are on dry road. Large sideslip, wet road and a Formula Student car were not tested with recorded data.',
       'The sensors of a normal car do not hold enough information for 0.30°: a direct fit of sideslip to their signals reaches only 0.46° to 0.57° on new drives.',
       'On real drives the filter is surer than it should be. Its interval must not be used for safety decisions.',
-      'The second version is more honest about its uncertainty in simulation, but with exactly known vehicle data it is less accurate (0.22° instead of 0.15° in simulation).',
+      'The second version states its uncertainty more accurately in simulation, but with exactly known vehicle data it is less accurate (0.22° instead of 0.15° in simulation).',
       'The recordings hold no friction reference. Estimating friction made sideslip worse there (0.50° instead of 0.15°) unless it was limited to hard cornering.',
       'The reference unit also supplied the yaw rate and accelerations that the filter uses.',
       'Friction is observable only during cornering or braking; on straights the estimate holds its last value by design.',
@@ -193,7 +193,7 @@ export const projects: Project[] = [
       { src: 'beta-mu-timeseries.webp', alt: 'Time series of sideslip and friction estimates against truth through a dry-to-wet change', caption: 'Simulation: sideslip and friction estimates through a dry-to-wet transition.', kind: 'plot' },
       { src: 'gnss-outage.webp', alt: 'Sideslip error of three filters during a GNSS outage', caption: 'Simulation: behaviour during a 10 s GNSS outage.', kind: 'plot' },
       { src: 'nees-consistency.webp', alt: 'Average NEES over time with 95 % confidence bounds', caption: 'Simulation: average NEES over 25 runs with its 95 % bounds.', kind: 'plot' },
-      { src: 'regimes.webp', alt: 'Coverage and sideslip error of two filter versions in thirteen simulated situations', caption: 'Simulation: with uncertain vehicle data the stated uncertainty is honest in all situations. The price is a slightly larger error in normal driving.', kind: 'plot' },
+      { src: 'regimes.webp', alt: 'Coverage and sideslip error of two filter versions in thirteen simulated situations', caption: 'Simulation: with uncertain vehicle data the stated uncertainty fits in all situations. The price is a slightly larger error in normal driving.', kind: 'plot' },
     ],
     cover: 'recorded-drive.webp',
     evidence: 'Code and reproducible figures',
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. The implementation is supported by documented mathematical models, automated tests, reproducible experiments and comparisons against theoretical expectations.',
+    contribution: 'Independent engineering project developed with AI-assisted programming tools. The cell model is identified from pulse tests and then used on drive cycles it has not seen.',
     problem:
       'State of charge cannot be measured directly. Counting current drifts, and a model-based filter is only as good as its parameters, which change as the cell ages.',
     approach: [
@@ -254,7 +254,7 @@ export const projects: Project[] = [
     links: [{ label: 'Source code', href: GH + 'battery-soc-estimation' }, { label: 'Evaluation', href: GH + 'battery-soc-estimation/blob/main/docs/EVALUATION.md' }, { label: 'Datasets', href: GH + 'battery-soc-estimation/blob/main/docs/DATASET.md' }, { label: 'How to reproduce it', href: GH + 'battery-soc-estimation/blob/main/docs/REPRODUCIBILITY.md' }],
     media: [
       { src: 'measured-temperature.webp', alt: 'SOC error of each held-out drive cycle against temperature for several estimators', caption: 'Held-out drive cycles of a real cell; each point is one cycle. Data: LG 18650HG2 Li-ion Battery Data, doi:10.17632/b5mj79w5w9.2, CC BY 4.0.', kind: 'plot' },
-      { src: 'third-cell.webp', alt: 'Error and coverage on Samsung drive cycles with and without the offset state', caption: 'Third cell with sensor errors added by calculation: the offset state lowers the error and makes the band honest. Data: Samsung INR21700 30T, McMaster University, CC BY 4.0.', kind: 'plot' },
+      { src: 'third-cell.webp', alt: 'Error and coverage on Samsung drive cycles with and without the offset state', caption: 'Third cell with sensor errors added by calculation: with the offset state the error is lower and the 95 % band holds 91 % of the time instead of 86 %. Data: Samsung INR21700 30T, McMaster University, CC BY 4.0.', kind: 'plot' },
       { src: 'fourth-cell.webp', alt: 'Error and coverage of three filters on Turnigy drive cycles by temperature', caption: 'Fourth cell, sensor errors added by calculation: all three filters stay under the limit, and the newest is not better. Data: Turnigy Graphene 5000mAh 65C, P. Kollmeyer and M. Skells, doi:10.17632/4fx8cjprxm.1, CC BY 4.0.', kind: 'plot' },
       { src: 'measured-ageing.webp', alt: 'SOC and capacity error of six ageing cells against remaining capacity', caption: 'Six ageing cells at constant current. Contains information from the Oxford Battery Degradation Dataset 1, ODbL 1.0.', kind: 'plot' },
       { src: 'soc-aged-cell.webp', alt: 'SOC error of four estimators on an aged cell with 3-sigma bounds', caption: 'Simulated aged cell: only the adaptive EKF stays inside its bounds.', kind: 'plot' },
@@ -280,7 +280,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'I provided the brief, the safety limits and the starter project. Developed with AI-assisted programming tools. No independent person has reviewed the code or the labels yet.',
+    contribution: 'I provided the brief, the safety limits and the starter project. Built with AI-assisted programming tools. An outside review of code and labels is still missing.',
     problem:
       'A wrong answer about a protective device can injure someone, so a language model alone must not decide. The aim was a system in which the model sorts and finds evidence, plain code sets the limits, and a person decides.',
     approach: [
@@ -337,7 +337,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. No independent person has reviewed it yet.',
+    contribution: 'Own project, built with AI-assisted programming tools. An outside review is still missing.',
     problem:
       'A good controller hides faults. It holds the measured level at its setpoint, so a leak or a drifting sensor stays invisible until something overflows. Lost or old data are just as dangerous when the controller goes on using them.',
     approach: [
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. No independent person has reviewed it yet.',
+    contribution: 'Own project, built with AI-assisted programming tools. An outside review is still missing.',
     problem:
       'A beat detector looks perfect on a clean signal. The hard parts are noise, gaps, tall T waves and irregular beats, and a program for a data stream cannot look into the future.',
     approach: [
@@ -461,7 +461,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. No independent person has reviewed it yet.',
+    contribution: 'Own project, built with AI-assisted programming tools. An outside review is still missing.',
     problem:
       'A filter that works in MATLAB can fail on a microcontroller. With a corner far below the sample rate, the rounding of its coefficients in 32-bit float is enough to make it unstable.',
     approach: [
@@ -482,7 +482,7 @@ export const projects: Project[] = [
       { value: '0', label: 'wrong decisions in 100 streams with gaps, repeats, clipping and invalid values', kind: 'Simulation' },
     ],
     limitations: [
-      'It ran on an emulated Cortex-M4F, not on real hardware. The emulator counts instructions, not time.',
+      'It has only run on an emulated Cortex-M4F. The emulator counts instructions, so the time on a real chip is unknown.',
       'The filters delay the signal. Filtering without delay needs the whole recording and is not included.',
       'The limits were set after looking at development data. They are no requirement from outside.',
       'The EEG is only an example of a real signal. Nothing here is a medical statement.',
@@ -517,7 +517,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent engineering project developed with AI-assisted programming tools. The robot itself was built in 2023 with Laiba Jabbar and Muneeb Arshad.',
+    contribution: 'Own project, built with AI-assisted programming tools. The robot itself was built in 2023 with Laiba Jabbar and Muneeb Arshad.',
     problem:
       'The sketch from 2023 has its route and its waiting times written into the code. When the line ends or a sensor breaks, the robot drives on.',
     approach: [
@@ -573,7 +573,7 @@ export const projects: Project[] = [
     status: 'Complete',
     featured: true,
     org: 'Independent, during M.Sc. at the University of Stuttgart',
-    contribution: 'Independent extension developed with AI-assisted programming tools. The 2025 coursework in the same repository is joint work with Adnan Sami. The landmark and depth models are ready-made models by others.',
+    contribution: 'My extension from December 2026, built with AI-assisted programming tools. The 2025 coursework in the same repository is joint work with Adnan Sami. The landmark and depth models are ready-made models by others.',
     problem:
       'A gesture demo works for the person who built it. The question is how often it is right for other people, in the dark or with a partly covered hand, and how to stop the output from flickering.',
     approach: [
@@ -724,7 +724,7 @@ export const projects: Project[] = [
     team: 'Two-person team with Adnan Sami.',
     contribution: 'Shared implementation of the landmark, depth and gesture pipeline and the report.',
     pipeline: ['Webcam frame', 'MediaPipe landmarks', 'MiDaS depth', 'Gesture rules', 'Overlay'],
-    limitations: ['Gestures are recognised with hand-written rules, so new gestures need new rules rather than training data.'],
+    limitations: ['Gestures are recognised with hand-written rules, so every new gesture needs a new rule.'],
     links: [
       { label: 'Source code', href: GH + 'Computer_Vision_Project' },
       { label: 'Reproduce the CPU benchmark', href: GH + 'Computer_Vision_Project/blob/main/docs/COURSEWORK_2025.md#reproduce-the-cpu-benchmark' },
@@ -783,7 +783,7 @@ export const projects: Project[] = [
     ],
     pipeline: ['Assembler program', 'Program memory', 'PicoBlaze core', 'Output registers', 'Testbench'],
     limitations: [
-      'The processor core is from Xilinx, not a design of the team. The course task asked for four 16-bit registers with multiplication and division; PicoBlaze has 8 bits and neither of the two.',
+      'The processor core was designed by Xilinx. The course task asked for four 16-bit registers with multiplication and division; PicoBlaze has 8 bits and neither of the two.',
       'The report shows synthesis and simulation only, no run on a real FPGA board.',
     ],
     media: [
