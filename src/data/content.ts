@@ -163,7 +163,7 @@ export const leadership = [
   { role: 'Operations Team Member', org: 'Humanity Alliance Organisation, Islamabad', period: 'May 2023 to June 2025', detail: 'Volunteer in the Islamabad operations team.', type: 'Volunteering' },
   { role: 'Volunteer, radiology and ultrasound', org: 'Pakistan Red Crescent, Sargodha', period: 'July to August 2021', detail: '75 hours supporting the radiology and ultrasound department.', type: 'Volunteering' },
   { role: 'Volunteer', org: 'SOS Children’s Villages Pakistan', period: 'July 2019; April to May 2020', detail: 'Volunteer.', type: 'Volunteering' },
-  { role: 'Content and engineering communication', org: 'University of Stuttgart, Faculty 5', period: 'September 2026 to present', detail: 'Writing and planning outreach videos and podcasts for prospective students.', type: 'Communication' },
+  { role: 'Content and engineering communication', org: 'University of Stuttgart, Faculty 5', period: 'Contract from 15 October to 31 December 2026', detail: 'Writing and planning outreach videos and podcasts for prospective students. Preparatory work from September 2026.', type: 'Communication' },
 ];
 
 // Places on the journey map. Coordinates are city centres, not addresses.

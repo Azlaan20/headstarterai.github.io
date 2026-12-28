@@ -17,5 +17,8 @@
 | 2026-12-23 | DC motor: scope picture | "Measured angle on the Simulink scope" | Output of the simulated model, first 0.08 s | Report shows it as the output of the Simulink model, which holds transfer functions only |
 | 2026-12-23 | Patch antenna | "compared against the simulation" | Etched on FR4, all figures from the simulation, no measurement in the report | Report |
 | 2026-12-23 | Triage results | Fifth test set, version 2.0.0 | Sixth test set, version 2.1.0. The older results stay in the repository | `evaluation/results/holdout_6_first_score.json` |
+| 2026-12-28 | HiWi, University of Stuttgart | September to December 2026 | Contract from 15 October to 31 December 2026; preparatory work from September is named separately | Azlaan's statement |
+| 2026-12-28 | RISC microcontroller | Own 16-bit processor described in HDL | Xilinx's ready-made 8-bit PicoBlaze core, integrated, synthesised and simulated. Not run on a board | Course report, December 2024 |
+| 2026-12-28 | PIC18F452 system | 2024, no team named, with calculator | 2023, team of three. The calculator was removed because the program was too large for the chip | Course report, June 2023 |
 
 ECG and Holter terminology was not replaced: those pages are about cardiac signals and remain correct.

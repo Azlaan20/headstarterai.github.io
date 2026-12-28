@@ -55,7 +55,7 @@ export const roles: Role[] = [
     org: 'University of Stuttgart',
     orgShort: 'University of Stuttgart',
     unit: 'Faculty 5, “Moderne E-Technik” outreach project',
-    start: '2026-09',
+    start: '2026-10',
     end: '2026-12',
     place: 'Stuttgart, Germany',
     mode: 'Part-time',
@@ -63,6 +63,7 @@ export const roles: Role[] = [
     discipline: ['Technical communication'],
     summary: 'Engineering communication, not a research role: turning electrical engineering topics into short stories for prospective B.Sc. students.',
     points: [
+      'Fixed-term contract from 15 October to 31 December 2026; preparatory work from September 2026.',
       'Write scripts, interview questions and short-form video concepts for the faculty’s outreach project.',
       'Coordinate student participation and prepare video and podcast recordings with faculty staff and the production team.',
     ],
