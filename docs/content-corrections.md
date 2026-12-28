@@ -10,6 +10,7 @@
 | 2026-12-15 | ECG preprint | AUC 0.946 quoted as a headline | Removed as a headline; the preprint's separation limitation stated | Preprint text |
 | 2026-12-15 | Vehicle state estimation | Wet-section sideslip error 0.08° | 1.44° → 0.11° (about 92 % lower; 92.4 % from the rounded values, 92.2 % from the unrounded 1.441° and 0.112°). 0.08° is the dry-section value and is now stated as such | `results.json`, re-run |
 | 2026-12-15 | Flagship authorship | "I designed and wrote …" | "Independent engineering project developed with AI-assisted programming tools…" (wording agreed with Azlaan) | Azlaan's instruction |
+| 2026-12-28 | AI-assistance note | On nine project pages | Once, on the CV page | Azlaan's instruction |
 | 2026-12-15 | Flagship projects | Results without baselines | Each result names its baseline and is marked "Simulation" | `reproducibility.md` |
 | 2026-12-15 | Home figures | Certificate and repository counts | Three pipelines, one ECG prototype, months at EPCL (computed), two research outputs | Evidence on the linked pages |
 | 2026-12-23 | DC motor: motor constant 0.688 | "Measured the motor at 24 V and 1 A" (project page and PID lab) | Calculated from the data sheet | Report, "Mathematical Calculation": "Using the datasheet" |
