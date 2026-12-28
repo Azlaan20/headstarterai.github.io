@@ -20,5 +20,6 @@
 | 2026-12-28 | HiWi, University of Stuttgart | September to December 2026 | Contract from 15 October to 31 December 2026; preparatory work from September is named separately | Azlaan's statement |
 | 2026-12-28 | RISC microcontroller | Own 16-bit processor described in HDL | Xilinx's ready-made 8-bit PicoBlaze core, integrated, synthesised and simulated. Not run on a board | Course report, December 2024 |
 | 2026-12-28 | PIC18F452 system | 2024, no team named, with calculator | 2023, team of three. The calculator was removed because the program was too large for the chip | Course report, June 2023 |
+| 2026-12-28 | IBM Data Analysis with Python | Link to Cognitive Class | Link to the Credly badge. The old address no longer finds the certificate | Badge issued 26 July 2023 |
 
 ECG and Holter terminology was not replaced: those pages are about cardiac signals and remain correct.
