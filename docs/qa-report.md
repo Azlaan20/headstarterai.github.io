@@ -149,7 +149,7 @@ Desktop, tablet and mobile full-page screenshots of every page are in the delive
 2. Private Holter repository: publish or keep private? The case study does not link it.
 3. Three public forks are hidden on the site but still public on GitHub; deleting them is irreversible and left for approval.
 4. The Holter case study now uses 19 figures from the defence slides; no photo of the fabricated PCB or enclosure exists in the documents.
-5. Buck converter, RISC/FPGA and PIC18 projects have descriptions only; schematics, waveforms or code would upgrade them.
+5. The buck converter project has a description only. The original reports of the PIC18 and PicoBlaze projects were found on 28 December 2026, and both pages follow them now.
 6. NUST honours, test scores and the NERC result rest on LinkedIn statements; no documents were checked.
 7. The GitHub snapshot was taken through the browser because the build sandbox could not reach the user endpoints; the weekly workflow takes over after publication.
 8. CSP is a meta tag (GitHub Pages cannot send headers), so `frame-ancestors` is not enforced. Lighthouse numbers are lab measurements, not field data.

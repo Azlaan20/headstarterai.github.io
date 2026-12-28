@@ -9,7 +9,7 @@ Verification status: **V** verified against a primary source (repository output,
 | Item | Org | Dates | Contribution | Evidence / source | Status | Shown on |
 | --- | --- | --- | --- | --- | --- | --- |
 | Autonomous Systems Student Team Member | Rennteam Uni Stuttgart | 10/2026– | Python/ROS simulation workflows, C++ components | LinkedIn | L | Experience, home, leadership |
-| HiWi, content and engineering communication | University of Stuttgart, Faculty 5 | 09/2026– | Scripts, interviews, recordings | LinkedIn | L | Experience, leadership |
+| HiWi, content and engineering communication | University of Stuttgart, Faculty 5 | 15/10/2026–31/12/2026, preparatory work from 09/2026 | Scripts, interviews, recordings | LinkedIn | L | Experience, leadership |
 | Warehouse worker (Klett) | Filder-Personal | 06–07/2026 | Palletising | LinkedIn | L | Experience only (not on résumé) |
 | Graduate Engineering Trainee | Engro Polymer & Chemicals | 07/2025–02/2026 | Utilities, protection, MOC, Power BI, ETP commissioning | LinkedIn, selection letter (redacted), Spot Award letter | V | Experience, home, résumé |
 | Software Engineering Fellow | Headstarter AI | 07–09/2024 | Three web apps | LinkedIn, public repositories | V | Experience, projects |
@@ -29,7 +29,7 @@ Verification status: **V** verified against a primary source (repository output,
 | Holter monitor (FYP) | 2024–25 | Final-year team of four | Final report (118 pp.), defence slides (77), LinkedIn, arXiv | 19 slide-native figures, see `fyp-evidence.md` | V (report and slides), team result |
 | Pose estimation | 2025 | Course team | Public repository and report | Depth map only (no face) | V |
 | Buck converter | 2024 | Course team | LinkedIn description | None | L |
-| RISC microcontroller on FPGA | 2024 | Course team | LinkedIn | None | L |
+| PicoBlaze RISC microcontroller for an FPGA | 2024 | Course team | Course report, December 2024 (not published) | RTL view, simulation | V (report) |
 | DC motor position control | 2024 | Course team | Report | Bench photo, step response, Simulink, scope | V |
 | EEG filtering | 2024 | Course team | Repository and report | 3 plots | V |
 | 2.4 GHz patch antenna | 2024 | Course team | Report | Fabricated board, HFSS model, S11, gain, E-field | V |
@@ -38,7 +38,7 @@ Verification status: **V** verified against a primary source (repository output,
 | Discrete audio amplifier | 2024 | Course team | Report | Breadboard photo, schematic, simulated response | V |
 | Battery management system | 2023–24 | Course team | Report | Prototype photo, schematic, simulation | V |
 | Tapped transformer | 2024 | Course team | Report | Photo | V |
-| PIC18F452 system | 2024 | Course | LinkedIn | None | L (year not documented) |
+| PIC18F452 system | 2023 | Course team | Course report, June 2023 (not published) | Photo, simulation | V (report) |
 | Line-follower robot | 2023 | Competition team | Repository, NERC volunteering entry | None (repository image is a stock render) | V |
 | PantryTracker, flashcards, support chatbot | 2024 | Fellowship | Repositories, live Vercel demos | None | V |
 | Guided training archive (17) | 2023–24 | Training | LinkedIn, old Netlify portfolio, certificates | None | L |

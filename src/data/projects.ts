@@ -62,7 +62,7 @@ export interface Project {
   links?: { label: string; href: string }[];
   media?: Media[];
   cover?: string;
-  evidence: 'Code and reproducible figures' | 'Code' | 'Report with photos' | 'Report' | 'Live demo and code' | 'Description only' | 'Final report and slides (not published)';
+  evidence: 'Code and reproducible figures' | 'Code' | 'Report with photos' | 'Report' | 'Report (not published)' | 'Report with photos (not published)' | 'Live demo and code' | 'Description only' | 'Final report and slides (not published)';
 }
 
 const GH = 'https://github.com/Azlaan20/';
@@ -763,25 +763,36 @@ export const projects: Project[] = [
   },
   {
     slug: 'risc-fpga',
-    title: 'RISC microcontroller on an FPGA',
-    short: 'A 16-bit Harvard-architecture processor described in HDL and verified with testbenches.',
+    title: 'PicoBlaze RISC microcontroller for an FPGA',
+    short: 'Xilinx’s 8-bit PicoBlaze soft processor built into an FPGA design and simulated with a Verilog testbench.',
     summary:
-      'Design of a 16-bit Harvard-architecture RISC microcontroller inspired by PicoBlaze, described in HDL and verified with Xilinx ISE testbenches.',
+      'Course project on soft processors. The team took the ready-made PicoBlaze core (KCPSM3) from Xilinx, assembled a test program for its memory, synthesised the design in Xilinx ISE and checked counter, output ports and interrupt in simulation.',
     year: 2024,
     period: 'December 2024',
     type: 'Course team project',
     categories: ['Digital design', 'Embedded systems'],
-    tech: ['Verilog', 'Xilinx ISE', 'FPGA'],
+    tech: ['Verilog', 'PicoBlaze', 'Xilinx ISE', 'FPGA'],
     status: 'Complete',
     org: 'NUST, Digital System Design (EE421)',
-    team: 'With Bilal Younas and Rana Abdullah.',
-    contribution: 'Shared datapath design and testbench verification.',
-    pipeline: ['Program memory', 'Instruction decode', 'Register file', 'ALU', 'Data memory', 'I/O ports'],
-    media: [
-      { src: 'diagram.webp', alt: 'Datapath with program memory, decoder, register file, arithmetic unit, data memory and ports', caption: 'The datapath with separate memories for instructions and data. Drawn for this page.', kind: 'diagram' },
+    team: 'Three-person team with Bilal Younas Chaudhary and Rana Abdullah Azhar.',
+    contribution: 'Shared integration of the core, testbench and simulation; co-author of the report.',
+    approach: [
+      'Assembled a program for PicoBlaze and joined the resulting program memory with the processor core.',
+      'Synthesised the design in Xilinx ISE and examined the circuit it produced.',
+      'Wrote a Verilog testbench that triggers interrupts, singly and at random, and looked at counter and outputs in the ISim simulator.',
     ],
-    cover: 'diagram.webp',
-    evidence: 'Description only',
+    pipeline: ['Assembler program', 'Program memory', 'PicoBlaze core', 'Output registers', 'Testbench'],
+    limitations: [
+      'The processor core is from Xilinx, not a design of the team. The course task asked for four 16-bit registers with multiplication and division; PicoBlaze has 8 bits and neither of the two.',
+      'The report shows synthesis and simulation only, no run on a real FPGA board.',
+    ],
+    media: [
+      { src: 'rtl.webp', alt: 'Synthesised circuit with program memory, processor core, interrupt logic and two output registers', caption: 'Circuit from Xilinx ISE: program memory, PicoBlaze core, interrupt logic and output registers.', kind: 'schematic' },
+      { src: 'waveform.webp', alt: 'Simulator window with clock, interrupt, counter and waveform signals over 200 nanoseconds', caption: 'Simulation in ISim with clock, interrupt, counter and outputs.', kind: 'simulation' },
+      { src: 'diagram.webp', alt: 'Program memory, PicoBlaze core, output registers and testbench', caption: 'What the team added around the ready-made core. Drawn for this page.', kind: 'diagram' },
+    ],
+    cover: 'rtl.webp',
+    evidence: 'Report (not published)',
   },
   {
     slug: 'dc-motor-pid',
@@ -1018,23 +1029,35 @@ export const projects: Project[] = [
   {
     slug: 'pic18-embedded-system',
     title: 'PIC18F452 multi-function embedded system',
-    short: 'Keypad and LCD system with a calculator, two-player Tic-Tac-Toe, PWM waveforms and a PIN lock.',
+    short: 'Keypad and LCD system with a two-player Tic-Tac-Toe on LEDs, a sine wave from PWM and a PIN lock, built on a breadboard.',
     summary:
-      'Firmware for a PIC18F452 board with keypad and LCD: arithmetic, a two-player Tic-Tac-Toe game, waveform generation by PWM and filtering, and a four-digit PIN lock, written in Embedded C.',
-    year: 2024,
-    period: '2024',
-    type: 'Course project',
+      'Firmware and circuit for a PIC18F452 with keypad and LCD: a PIN lock whose code stays stored without power, a two-player Tic-Tac-Toe on nine LEDs, and a 1 kHz sine wave made from PWM and four low-pass filters.',
+    year: 2023,
+    period: 'May to June 2023',
+    type: 'Course team project',
     categories: ['Embedded systems'],
-    tech: ['Embedded C', 'PIC18F452', 'MikroC Pro', 'MPLAB X'],
+    tech: ['Embedded C', 'PIC18F452', 'MikroC Pro', 'MPLAB X', 'Proteus'],
     status: 'Complete',
-    org: 'NUST',
-    contribution: 'Firmware and testing.',
-    pipeline: ['Keypad', 'PIC18F452', 'Mode logic', 'LCD / PWM out'],
-    media: [
-      { src: 'diagram.webp', alt: 'Keypad, microcontroller, display and four modes: calculator, game, waveforms and lock', caption: 'Inputs, outputs and the four modes. Drawn for this page.', kind: 'diagram' },
+    org: 'NUST, Microprocessor Systems (EE222)',
+    team: 'Three-person team with Rana Abdullah Azhar and Bilal Younas Chaudhary.',
+    contribution: 'Shared firmware, circuit and testing; co-author of the report.',
+    approach: [
+      'Simulated the circuit in Proteus, then built it on breadboards and programmed the chip with a PICkit 3.',
+      'Stored the PIN in the EEPROM of the chip, so that a changed code survives a power cut.',
+      'Turned a 1 kHz square wave from the PWM unit into a sine wave with four RC low-pass filters of 50 kΩ and 6.36 nF (500 Hz).',
     ],
-    cover: 'diagram.webp',
-    evidence: 'Description only',
+    pipeline: ['Keypad', 'PIC18F452', 'Mode logic', 'LCD, LEDs, PWM out'],
+    limitations: [
+      'A calculator for two-digit numbers was planned and is in the flow chart. The program became too large for the chip, so the team removed it.',
+      'The sine wave shown here comes from the simulation. The report has no measurement on the real circuit.',
+    ],
+    media: [
+      { src: 'hardware.webp', alt: 'Two breadboards with microcontroller, red LEDs, membrane keypad, potentiometer and LCD', caption: 'The circuit on breadboards, 2023.', kind: 'photo' },
+      { src: 'sine.webp', alt: 'Virtual oscilloscope in Proteus with a square wave above a sine wave', caption: 'Simulation in Proteus: square wave from the chip and the filtered sine wave.', kind: 'simulation' },
+      { src: 'diagram.webp', alt: 'Keypad, microcontroller, display and three modes: PIN lock, game and sine wave', caption: 'Inputs, outputs and the three modes. Drawn for this page.', kind: 'diagram' },
+    ],
+    cover: 'hardware.webp',
+    evidence: 'Report with photos (not published)',
   },
   {
     slug: 'line-follower',

@@ -139,7 +139,7 @@ export const credentials: { title: string; issuer: string; date: string; area: A
   { title: 'MATLAB Fundamentals', issuer: 'MathWorks', date: '2023-08', area: 'Software and data', note: 'Listed on LinkedIn.' },
   { title: 'Simulink Onramp', issuer: 'MathWorks', date: '2023-08', area: 'Software and data', note: 'Listed on LinkedIn.' },
   { title: 'Object-Oriented Programming Onramp', issuer: 'MathWorks', date: '2023-08', area: 'Software and data', note: 'Listed on LinkedIn.' },
-  { title: 'Data Analysis with Python', issuer: 'IBM (Cognitive Class)', date: '2023-07', area: 'Software and data', verify: 'https://courses.cognitiveclass.ai/certificates/a92d60888f85402aa422458ce9e4d4ac' },
+  { title: 'Data Analysis with Python', issuer: 'IBM (Cognitive Class)', date: '2023-07', area: 'Software and data', verify: 'https://www.credly.com/badges/e2a750eb-ca52-4322-a479-dc6ed8fe9690' },
   { title: 'Process Safety Management and Permit to Work', issuer: 'Engro Polymer & Chemicals', date: '2025-08', area: 'Safety', note: 'Internal plant training.' },
 ];
 
@@ -163,7 +163,7 @@ export const leadership = [
   { role: 'Operations Team Member', org: 'Humanity Alliance Organisation, Islamabad', period: 'May 2023 to June 2025', detail: 'Volunteer in the Islamabad operations team.', type: 'Volunteering' },
   { role: 'Volunteer, radiology and ultrasound', org: 'Pakistan Red Crescent, Sargodha', period: 'July to August 2021', detail: '75 hours supporting the radiology and ultrasound department.', type: 'Volunteering' },
   { role: 'Volunteer', org: 'SOS Children’s Villages Pakistan', period: 'July 2019; April to May 2020', detail: 'Volunteer.', type: 'Volunteering' },
-  { role: 'Content and engineering communication', org: 'University of Stuttgart, Faculty 5', period: 'September 2026 to present', detail: 'Writing and planning outreach videos and podcasts for prospective students.', type: 'Communication' },
+  { role: 'Content and engineering communication', org: 'University of Stuttgart, Faculty 5', period: 'Contract from 15 October to 31 December 2026', detail: 'Writing and planning outreach videos and podcasts for prospective students. Preparatory work from September 2026.', type: 'Communication' },
 ];
 
 // Places on the journey map. Coordinates are city centres, not addresses.
